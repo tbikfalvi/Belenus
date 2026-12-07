@@ -53,6 +53,7 @@ QUrl WebCommunication::endpoint(QUrl server, const QString &file)
 // Aszinkron GET. A válasz törzsét egyszer olvassa ki, és a technikai státusszal adja tovább.
 void WebCommunication::get(const QUrl &url, QObject *context, std::function<void(const Response &)> finished)
 {
+    // A kérés friss választ kér, az átirányítást azonos eredetre korlátozza.
     QNetworkRequest request(url);
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::SameOriginRedirectPolicy);
     request.setAttribute(QNetworkRequest::CacheLoadControlAttribute, QNetworkRequest::AlwaysNetwork);
@@ -66,6 +67,7 @@ void WebCommunication::get(const QUrl &url, QObject *context, std::function<void
             messages.append(error.errorString());
         reply->setProperty("certificateErrors", messages.join(QStringLiteral("; ")));
     });
+    // A Qt-válasz mindig felszabadul. Az üzleti visszahívás a megadott context élettartamához kötött.
     QObject::connect(reply, &QNetworkReply::finished, reply, &QObject::deleteLater);
     QObject::connect(reply, &QNetworkReply::finished, context, [this, reply, finished] {
         if (stopping)
@@ -97,6 +99,7 @@ void WebCommunication::requestToken(const QUrl &server, QObject *context,
 // A WebSync protokollban a token az első sor első 16 karaktere.
 WebCommunication::TokenResult WebCommunication::parseToken(const Response &response)
 {
+    // Először a TLS-, HTTP- és hálózati hibákat vizsgálja, csak utána értelmezi a választ tokenként.
     if (!response.certificateErrors.isEmpty())
         return {false, {}, UiMessage([details = response.certificateErrors] {
             return QObject::tr("TLS certificate verification failed: %1").arg(details);

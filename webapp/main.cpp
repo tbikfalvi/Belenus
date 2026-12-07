@@ -16,6 +16,7 @@
 #include "logger.h"
 #include "mainwindow.h"
 #include "traycontroller.h"
+#include "usermanager.h"
 #include "webcommunication.h"
 
 #include <QApplication>
@@ -24,42 +25,60 @@
 // A központi komponenseket a főablak előtt hozza létre, így azok tovább élnek az ablaknál.
 int main(int argc, char *argv[])
 {
+    // A szervezet és az alkalmazás neve a helyi beállítások útvonalát is meghatározza.
     QApplication app(argc, argv);
+    app.setOrganizationName(QStringLiteral("KiwiSun"));
+    app.setApplicationName(QStringLiteral("BelenusWebApp"));
     app.setApplicationVersion(QStringLiteral(APPLICATION_VERSION_NUMBER));
 
+    // A napló már az indulási beállítások és a modulok inicializálása előtt elérhető.
     Logger logger;
     logger.open();
     logger.write("INFO", QStringLiteral("WebApp started"));
 
+    // Az induló nyelvet a felület létrehozása előtt töltjük be.
     LanguageManager language(logger);
     language.install();
 
+    // Minden SQL-művelet ugyanazt a központi kapcsolatot használja.
     DatabaseManager database(logger);
+    // A parancssori meghajtópróba az eredménnyel kilép, ablak és kapcsolatfigyelés nélkül.
     if (app.arguments().contains(QStringLiteral("--check-qmysql"))) {
         QTextStream(stdout) << database.driverMessage().text() << Qt::endl;
         return database.driverAvailable() ? 0 : 1;
     }
 
+    // A licencmodul a közös adatbázis-, HTTPS-, fájl- és naplókezelőre épül.
     FileManager files;
     WebCommunication web(logger);
-    LicenceManager licences(database, web, files, logger);
-    ApplicationSettings settings(database, logger);
+    UserManager users(database);
+    // A láthatóság adatbázis-beállítás, az ablak geometriája helyi fájlból érkezik.
+    ApplicationSettings settings(database, logger, users);
+    LicenceManager licences(database, web, files, logger, users, settings);
     const bool showAtStartup = settings.loadShowWindow();
-    ConnectionMonitor monitor(database, web);
-    MainWindow window(licences, logger, language, settings, monitor, showAtStartup);
-    TrayController tray(window, monitor);
+    ConnectionMonitor monitor(database, web, settings);
+    MainWindow window(licences, logger, language, settings, monitor, users, showAtStartup);
+    window.restoreWindowGeometry(files.loadWindowGeometry(logger), logger);
+    // A tálca vissza tudja nyitni az ablakot, ezért az elrejtés nem állítja le a programot.
+    TrayController tray(window, monitor, users);
     window.setTrayAvailable(tray.available());
     QApplication::setQuitOnLastWindowClosed(false);
 
+    // Kézi HTTPS-művelet közben az időzítő nem indít párhuzamos tokenpróbát.
     QObject::connect(&licences, &LicenceManager::networkBusyChanged, &monitor, &ConnectionMonitor::setManualBusy);
+    // A geometriát és az erőforrásokat a tényleges leállításkor kezeljük, amíg a modulok még élnek.
     QObject::connect(&app, &QCoreApplication::aboutToQuit, &app, [&] {
+        files.saveWindowGeometry(window.windowGeometryForSave(), logger);
         monitor.stop();
         web.shutdown();
+        window.saveWebServerAddress();
         tray.stop();
         database.close();
     });
+    // Ha nincs használható tálca, a főablak a rejtett indulási beállítás mellett is megjelenik.
     if (showAtStartup || !tray.available())
         window.show();
+    // A kapcsolatfigyelés rejtett induláskor is fut. Az eseményciklus kézbesíti az időzítő és a HTTPS jelzéseit.
     monitor.start();
     return app.exec();
 }

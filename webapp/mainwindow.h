@@ -8,6 +8,7 @@
 
 #include "database.h"
 
+#include <QByteArray>
 #include <QDialog>
 #include <QCoreApplication>
 
@@ -16,26 +17,32 @@
 
 class QEvent;
 class QCloseEvent;
+class QHideEvent;
 class QLabel;
 class ApplicationSettings;
 class ConnectionMonitor;
 class LanguageManager;
 class LicenceManager;
 class Logger;
+class UserManager;
 struct Licence;
 namespace Ui { class WebAppWindow; }
 
 // A Designer-felület vezérlőit a LicenceManager műveleteihez és jelzéseihez köti.
+// A főablak kezeli a nyelvváltás utáni megjelenítést, a geometriát és az ablak életciklusát.
 class MainWindow : public QDialog {
     Q_OBJECT
 
 public:
     MainWindow(LicenceManager &licences, const Logger &logger, LanguageManager &languages,
-               ApplicationSettings &settings, ConnectionMonitor &monitor, bool showAtStartup);
+               ApplicationSettings &settings, ConnectionMonitor &monitor, UserManager &users, bool showAtStartup);
     ~MainWindow() override;
     void setTrayAvailable(bool available);
     void bringToFront();
     void quitApplication();
+    void saveWebServerAddress();
+    void restoreWindowGeometry(const QByteArray &saved, Logger &logger);
+    QByteArray windowGeometryForSave() const;
 
 signals:
     void languageChanged();
@@ -43,13 +50,22 @@ signals:
 protected:
     void changeEvent(QEvent *event) override;
     void closeEvent(QCloseEvent *event) override;
+    void hideEvent(QHideEvent *event) override;
     void reject() override;
 
 private:
     enum class ServerStatus { Unchecked, Connecting, Connected, Failed, NotStarted };
 
     void retranslateWindow();
+    void fitRestoredGeometryToScreens();
     void syncLanguageSelection();
+    void authenticate();
+    void refreshUserNames();
+    void applyPermissions();
+    void readWebSettings(bool enabled, const QString &address);
+    void editWebServerAddress(const QString &address);
+    void renderSession();
+    void updateWindowTitle();
     static void showConnection(QLabel *light, QLabel *status, const char *icon, const QString &message);
     void showDatabaseResult(DatabaseManager::Status status, const UiMessage &details);
     void renderDatabaseStatus();
@@ -63,6 +79,8 @@ private:
 
     std::unique_ptr<Ui::WebAppWindow> ui;
     LanguageManager &languages;
+    UserManager &users;
+    ApplicationSettings &settings;
     QString logError;
     std::optional<DatabaseManager::Status> databaseStatus;
     UiMessage databaseDetails;
@@ -70,6 +88,11 @@ private:
     UiMessage serverDetails;
     UiMessage localMessage;
     UiMessage onlineMessage;
+    bool manualNetworkBusy = false;
+    bool backgroundNetworkBusy = false;
+    bool onlineResultVisible = false;
+    bool serverAddressChanged = false;
+    QByteArray lastWindowGeometry;
     bool trayAvailable = false;
     bool confirmingQuit = false;
     bool quitting = false;

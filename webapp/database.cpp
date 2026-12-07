@@ -31,6 +31,7 @@ QString safeConnectionError(QString text, const QString &password)
 
 } // namespace
 
+// A Qt-kapcsolat regisztrálásakor betölti a meghajtót és megadja a helyi elérési feltételeket.
 DatabaseManager::DatabaseManager(Logger &logger)
     : logger(logger),
       connection(QSqlDatabase::addDatabase(QStringLiteral("QMYSQL"), connectionName))
@@ -47,6 +48,7 @@ DatabaseManager::DatabaseManager(Logger &logger)
                                                 "MYSQL_OPT_SSL_VERIFY_SERVER_CERT=0"));
 }
 
+// A kapcsolat eltávolítása előtt a saját QSqlDatabase-hivatkozást is elengedi.
 DatabaseManager::~DatabaseManager()
 {
     close();
@@ -59,6 +61,7 @@ bool DatabaseManager::driverAvailable() const
     return connection.isValid();
 }
 
+// Az elérhető meghajtók listája segíti a QMYSQL betöltési hibájának diagnosztikáját.
 UiMessage DatabaseManager::driverMessage() const
 {
     if (driverAvailable())
@@ -133,6 +136,7 @@ QSqlQuery DatabaseManager::execute(const QString &sql)
     return query;
 }
 
+// Csak számjegyekből álló natív hibakódot ad tovább. Hiányzó kódnál üres szöveget ad.
 QString DatabaseManager::errorCodeSuffix(const QSqlError &error)
 {
     const auto code = error.nativeErrorCode();

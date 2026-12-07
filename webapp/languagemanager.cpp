@@ -7,6 +7,7 @@
 #include "languagemanager.h"
 
 #include "logger.h"
+#include "usermanager.h"
 
 #include <QCoreApplication>
 #include <QDir>
@@ -78,6 +79,12 @@ QString LanguageManager::currentLanguage() const
     return activeLanguage;
 }
 
+// A konfigurációból betöltött nyelvhez nem kell munkamenet, a kézi váltáshoz igen.
+bool LanguageManager::changeLanguage(const QString &language, const UserManager &users)
+{
+    return users.has(UserManager::Group::Operator) && setLanguage(language);
+}
+
 // A futás közbeni választás csak memóriában él. A régi fordítót sikeres betöltésig megtartjuk.
 bool LanguageManager::setLanguage(const QString &language)
 {
@@ -88,6 +95,7 @@ bool LanguageManager::setLanguage(const QString &language)
 
     const auto catalog = QStringLiteral(":/i18n/webapp_%1.qm").arg(language);
     auto next = std::make_unique<QTranslator>();
+    // A Qt a fordító telepítésekor nyelvváltási eseményt küldhet, ezért már az új kód legyen elérhető.
     const auto previousLanguage = activeLanguage;
     activeLanguage = language;
     if (next->load(catalog) && QCoreApplication::installTranslator(next.get())) {

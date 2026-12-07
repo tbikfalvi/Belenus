@@ -9,6 +9,7 @@
 #include <QFile>
 
 // Az alkalmazás közös fájlnaplója. A hívók csak naplózható eseményadatokat adnak át.
+// A fájlhibát megőrzi a főablak számára, hogy a hibajelzéshez ne kelljen működő napló.
 class Logger {
 public:
     bool open();

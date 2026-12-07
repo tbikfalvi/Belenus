@@ -18,6 +18,7 @@ class QSqlError;
 // A feladatmodulok adják az SQL szövegét, a végrehajtást ez az osztály végzi.
 class DatabaseManager {
 public:
+    // Az állapot külön jelzi a meghajtó és a kapcsolat hibáját.
     enum class Status { Connected, DriverUnavailable, OpenFailed };
 
     explicit DatabaseManager(Logger &logger);

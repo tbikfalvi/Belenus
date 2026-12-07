@@ -15,27 +15,39 @@ namespace {
 constexpr int checkIntervalMs = 10000;
 }
 
-ConnectionMonitor::ConnectionMonitor(DatabaseManager &database, WebCommunication &web)
-    : database(database), web(web)
+ConnectionMonitor::ConnectionMonitor(DatabaseManager &database, WebCommunication &web, ApplicationSettings &settings)
+    : database(database), web(web), settings(settings)
 {
     timer.setInterval(checkIntervalMs);
     connect(&timer, &QTimer::timeout, this, &ConnectionMonitor::check);
 }
 
+// Az első próbát az eseményciklus elejére ütemezi, majd az időzítő ismétli.
 void ConnectionMonitor::start()
 {
     timer.start();
     QTimer::singleShot(0, this, &ConnectionMonitor::check);
 }
 
+// Az új ciklusokat leállítja. A függő hálózati kérések megszakítását a WebCommunication végzi.
 void ConnectionMonitor::stop()
 {
     timer.stop();
 }
 
+// A licencmodul kézi művelete alatt csak az időzített HTTPS-próba szünetel.
 void ConnectionMonitor::setManualBusy(bool busy)
 {
     manualBusy = busy;
+}
+
+// Kézi adatbázispróba a licencadatok megnyitása nélkül.
+void ConnectionMonitor::refreshDatabase()
+{
+    UiMessage details;
+    const auto status = checkDatabase(details);
+    database.close();
+    emit databaseChecked(status, details);
 }
 
 // A nyitott kapcsolat mellé tényleges SQL-választ is megkövetel.
@@ -65,28 +77,36 @@ void ConnectionMonitor::check()
     UiMessage databaseDetails;
     const auto status = checkDatabase(databaseDetails);
     UiMessage serverDetails;
-    if (status == DatabaseManager::Status::Connected) {
+    if (status == DatabaseManager::Status::Connected && settings.refreshWebConnectionSettings()) {
+        const auto &config = settings.webConnectionSettings();
         QUrl address;
-        serverDetails = ApplicationSettings::readServerAddress(database, address);
+        serverDetails = ApplicationSettings::parseServerAddress(config.serverAddress, address);
         lastServer = serverDetails.isEmpty() ? address : QUrl();
+        emit webSettingsRead(config.communicationEnabled, config.serverAddress);
     }
     database.close();
     emit databaseChecked(status, databaseDetails);
+    if (!settings.webConnectionSettings().communicationEnabled) {
+        emit serverUnavailable(ApplicationSettings::httpDisabledMessage());
+        return;
+    }
     if (manualBusy || probeBusy)
         return;
 
+    // Ha az adatbázis kiesett, a legutóbb kiolvasott szervercímet még használhatjuk.
     if (lastServer.isEmpty()) {
-        // Ha már van ismert cím, adatbázishiba mellett is folytatható a valódi HTTPS-próba.
         emit serverUnavailable(serverDetails);
         return;
     }
+    // A visszahívás oldja fel a foglaltságot, így a következő időzített kérés sem torlódik fel.
     probeBusy = true;
     emit probeBusyChanged(true);
     web.requestToken(lastServer, this, [this](const WebCommunication::TokenResult &result) {
         probeBusy = false;
         if (!timer.isActive())
             return;
-        emit serverChecked(result.ok);
+        if (settings.webConnectionSettings().communicationEnabled)
+            emit serverChecked(result.ok);
         emit probeBusyChanged(false);
     });
 }

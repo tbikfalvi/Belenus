@@ -9,13 +9,15 @@
 #include "applicationsettings.h"
 #include "filemanager.h"
 #include "logger.h"
+#include "usermanager.h"
 
 #include <QSqlError>
 #include <QUrlQuery>
 #include <QVariant>
 
-LicenceManager::LicenceManager(DatabaseManager &database, WebCommunication &web, FileManager &files, Logger &logger)
-    : database(database), web(web), files(files), logger(logger)
+LicenceManager::LicenceManager(DatabaseManager &database, WebCommunication &web, FileManager &files, Logger &logger,
+                               const UserManager &users, const ApplicationSettings &settings)
+    : database(database), web(web), files(files), logger(logger), users(users), settings(settings)
 {
 }
 
@@ -71,6 +73,7 @@ UiMessage LicenceManager::loadLocalLicence(Licence &licence)
     return error;
 }
 
+// A konfigurált alapcímet beolvassa, és a beállítási mezőt is az eredményhez igazítja.
 UiMessage LicenceManager::loadServer(QUrl &server)
 {
     const auto error = ApplicationSettings::readServerAddress(database, server);
@@ -81,6 +84,9 @@ UiMessage LicenceManager::loadServer(QUrl &server)
 // Induláskor és kézi frissítéskor csak a helyi licencadatokat olvassa.
 void LicenceManager::refreshLocalLicence()
 {
+    if (!users.has(UserManager::Group::KiwiAdministrator))
+        return;
+
     Licence licence;
     auto error = openDatabase();
     if (error.isEmpty())
@@ -93,6 +99,13 @@ void LicenceManager::refreshLocalLicence()
 // A Státusz fül külön szerverpróbája a konfigurált címről próbál tokent kérni.
 void LicenceManager::checkServer()
 {
+    if (!users.has(UserManager::Group::Operator))
+        return;
+    if (!settings.webConnectionSettings().communicationEnabled) {
+        emit serverCheckNotStarted(ApplicationSettings::httpDisabledMessage());
+        return;
+    }
+
     QUrl server;
     auto error = openDatabase();
     if (error.isEmpty())
@@ -105,7 +118,8 @@ void LicenceManager::checkServer()
 
     emit networkBusyChanged(true);
     web.requestToken(server, this, [this](const WebCommunication::TokenResult &result) {
-        emit serverTokenResult(result.ok);
+        if (settings.webConnectionSettings().communicationEnabled)
+            emit serverTokenResult(result.ok);
         emit networkBusyChanged(false);
     });
 }
@@ -113,6 +127,13 @@ void LicenceManager::checkServer()
 // 1. A licencet és a szervercímet egy helyi kapcsolaton olvassa, majd bezárja a kapcsolatot.
 void LicenceManager::checkOnline()
 {
+    if (!users.has(UserManager::Group::KiwiAdministrator))
+        return;
+    if (!settings.webConnectionSettings().communicationEnabled) {
+        emit onlineFinished(ApplicationSettings::httpDisabledMessage());
+        return;
+    }
+
     Licence licence;
     QUrl server;
     auto error = openDatabase();
@@ -135,9 +156,16 @@ void LicenceManager::checkOnline()
 }
 
 // 2. Friss tokent kér. Tokenhiba esetén nem küld licenckérést.
+// A tokenkérés visszahívása vagy a sendLicenceCheck() lépésre adja át a vezérlést, vagy lezárja a folyamatot.
 void LicenceManager::requestLicenceToken(const QUrl &server, const Licence &licence)
 {
     web.requestToken(server, this, [this, server, licence](const WebCommunication::TokenResult &token) {
+        // A már elindított tokenkérés után tiltott kommunikációval nem küldünk licenckérést.
+        if (!settings.webConnectionSettings().communicationEnabled) {
+            logMissingLicenceResponse();
+            finishOnline(ApplicationSettings::httpDisabledMessage());
+            return;
+        }
         emit serverTokenResult(token.ok);
         if (!token.ok) {
             logMissingLicenceResponse();
@@ -164,17 +192,20 @@ void LicenceManager::sendLicenceCheck(const QUrl &server, const Licence &licence
     add(QStringLiteral("ClientCode"), licence.clientCode);
     add(QStringLiteral("ServerCode"), licence.serverCode);
     url.setQuery(query);
+    // A HTTPS-válasz beérkezése indítja a feldolgozást, utána a folyamat ugyanebben a visszahívásban lezárul.
     web.get(url, this, [this](const WebCommunication::Response &response) {
         finishOnline(processResponse(response));
     });
 }
 
+// Új válasz hiányában a korábbi diagnosztikai fájl megmarad, és a napló jelzi, hogy régi.
 void LicenceManager::logMissingLicenceResponse()
 {
     logger.write("WARN", QStringLiteral("No LICENCE_CHECK response received; any existing %1 is from a previous attempt")
                              .arg(files.applicationFilePath(QStringLiteral("licence-response.txt"))));
 }
 
+// A nyers választ külön diagnosztikai fájlba menti. A napló a mentés helyét és méretét rögzíti.
 void LicenceManager::saveLicenceResponse(const QByteArray &body)
 {
     const auto path = files.applicationFilePath(QStringLiteral("licence-response.txt"));
@@ -241,6 +272,7 @@ UiMessage LicenceManager::processResponse(const WebCommunication::Response &resp
         });
     }
 
+    // A kapcsolat- és HTTP-hibák kezelése után csak az első sor ismert licencjelzéseit értelmezzük.
     const auto lineEnd = body.indexOf('\n');
     const auto line = body.first(lineEnd < 0 ? body.size() : lineEnd).trimmed();
     if (line.contains("LICENCE_OK")) {

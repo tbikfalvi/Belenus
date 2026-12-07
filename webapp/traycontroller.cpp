@@ -8,22 +8,27 @@
 
 #include "connectionmonitor.h"
 #include "mainwindow.h"
+#include "usermanager.h"
 
 #include <QAction>
 #include <QIcon>
 #include <QPainter>
 #include <QPixmap>
 
-TrayController::TrayController(MainWindow &window, ConnectionMonitor &monitor)
+TrayController::TrayController(MainWindow &window, ConnectionMonitor &monitor, const UserManager &users)
     : openAction(menu.addAction(QString())),
       databaseAction(menu.addAction(QString())),
       serverAction(menu.addAction(QString())),
       exitAction(nullptr),
       trayAvailable(QSystemTrayIcon::isSystemTrayAvailable())
 {
+    // A menü az ablakműveleteket a két csak olvasható állapotjelzéstől választja el.
     menu.insertSeparator(databaseAction);
     menu.addSeparator();
     exitAction = menu.addAction(QIcon(QStringLiteral(":/icons/exit.png")), QString());
+    const auto updateExit = [this, &users] { exitAction->setEnabled(users.has(UserManager::Group::Operator)); };
+    QObject::connect(&users, &UserManager::sessionChanged, &icon, updateExit);
+    updateExit();
     databaseAction->setEnabled(false);
     serverAction->setEnabled(false);
     icon.setContextMenu(&menu);
@@ -34,6 +39,7 @@ TrayController::TrayController(MainWindow &window, ConnectionMonitor &monitor)
         if (reason == QSystemTrayIcon::DoubleClick)
             window.bringToFront();
     });
+    // A nyelvváltás és az ellenőrzési eredmény ugyanazt a menü- és ikonfrissítést indítja.
     QObject::connect(&window, &MainWindow::languageChanged, &icon, [this] { updatePresentation(); });
     QObject::connect(&monitor, &ConnectionMonitor::databaseChecked, &icon, [this](DatabaseManager::Status status) {
         databaseStatus = status == DatabaseManager::Status::Connected;
@@ -57,12 +63,14 @@ bool TrayController::available() const
     return trayAvailable;
 }
 
+// Szabályos leállításkor eltávolítja az ikont, és leválasztja a menüt.
 void TrayController::stop()
 {
     icon.hide();
     icon.setContextMenu(nullptr);
 }
 
+// Az eredmény hiánya külön állapot. Csak a tényleges próba eredménye lehet siker vagy hiba.
 QString TrayController::statusText(std::optional<bool> status)
 {
     if (!status)
@@ -91,6 +99,7 @@ QIcon TrayController::statusIcon(std::optional<bool> database, std::optional<boo
     return QIcon(pixmap);
 }
 
+// A menü és az eszköztipp ugyanazokból az állapotokból és az aktuális fordításból épül fel.
 void TrayController::updatePresentation()
 {
     const auto databaseText = tr("Database: %1").arg(statusText(databaseStatus));

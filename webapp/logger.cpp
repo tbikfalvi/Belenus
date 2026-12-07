@@ -21,6 +21,7 @@ bool Logger::open()
 }
 
 // A level a naplózási szint, az event a hívó által összeállított eseményszöveg.
+// A rekordot azonnal kiírja. Írási hiba után bezárja a fájlt és megőrzi a hibaleírást.
 void Logger::write(const char *level, const QString &event)
 {
     if (!file.isOpen())

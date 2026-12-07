@@ -18,6 +18,7 @@ public:
     UiMessage() = default;
     explicit UiMessage(std::function<QString()> render) : render(std::move(render)) {}
 
+    // Az üres példányhoz nem tartozik megjelenítendő üzenet.
     bool isEmpty() const { return !render; }
     QString text() const { return render ? render() : QString(); }
 

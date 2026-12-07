@@ -20,6 +20,7 @@ class Logger;
 // A HTTPS és a közös tokenprotokoll technikai rétege. Az üzleti válaszokat a hívó értelmezi.
 class WebCommunication {
 public:
+    // A GET technikai eredménye. HTTP-státusz hálózati hiba esetén hiányozhat.
     struct Response {
         std::optional<int> status;
         QNetworkReply::NetworkError networkError;
@@ -32,6 +33,7 @@ public:
         bool tlsFailed() const;
     };
 
+    // Siker esetén a token, hiba esetén a felületen újrafordítható üzenet használható.
     struct TokenResult {
         bool ok;
         QString value;

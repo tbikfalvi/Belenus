@@ -14,7 +14,8 @@ SOURCES += main.cpp \
            languagemanager.cpp \
            applicationsettings.cpp \
            connectionmonitor.cpp \
-           traycontroller.cpp
+           traycontroller.cpp \
+           usermanager.cpp
 
 HEADERS += mainwindow.h \
            database.h \
@@ -26,7 +27,8 @@ HEADERS += mainwindow.h \
            uimessage.h \
            applicationsettings.h \
            connectionmonitor.h \
-           traycontroller.h
+           traycontroller.h \
+           usermanager.h
 
 TRANSLATIONS += translations/webapp_en.ts \
                 translations/webapp_hu.ts

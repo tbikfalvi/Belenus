@@ -4,6 +4,18 @@
     <context>
         <name>WebAppWindow</name>
         <message>
+            <source>Username</source>
+            <translation>Felhasználónév</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>Jelszó</translation>
+        </message>
+        <message>
+            <source>Sign in</source>
+            <translation>Bejelentkezés</translation>
+        </message>
+        <message>
             <source>Exit</source>
             <translation>Kilépés</translation>
         </message>
@@ -203,6 +215,22 @@
     <context>
         <name>MainWindow</name>
         <message>
+            <source>&lt;no user signed in&gt;</source>
+            <translation>&lt;nincs bejelentkezett felhasználó&gt;</translation>
+        </message>
+        <message>
+            <source>Sign in</source>
+            <translation>Bejelentkezés</translation>
+        </message>
+        <message>
+            <source>Sign out</source>
+            <translation>Kijelentkezés</translation>
+        </message>
+        <message>
+            <source>Sign-in failed. Check your credentials and try again.</source>
+            <translation>A bejelentkezés sikertelen. Ellenőrizd az adatokat, és próbáld újra.</translation>
+        </message>
+        <message>
             <source>Exit application</source>
             <translation>Kilépés az alkalmazásból</translation>
         </message>
@@ -305,6 +333,10 @@
     </context>
     <context>
         <name>QObject</name>
+        <message>
+            <source>HTTP communication is disabled.</source>
+            <translation>A HTTP-kommunikáció le van tiltva.</translation>
+        </message>
         <message>
             <source>QMYSQL loaded.</source>
             <translation>A QMYSQL-meghajtó betöltve.</translation>

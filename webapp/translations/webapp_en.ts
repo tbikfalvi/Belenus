@@ -4,6 +4,18 @@
     <context>
         <name>WebAppWindow</name>
         <message>
+            <source>Username</source>
+            <translation>Username</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>Password</translation>
+        </message>
+        <message>
+            <source>Sign in</source>
+            <translation>Sign in</translation>
+        </message>
+        <message>
             <source>Exit</source>
             <translation>Exit</translation>
         </message>
@@ -203,6 +215,22 @@
     <context>
         <name>MainWindow</name>
         <message>
+            <source>&lt;no user signed in&gt;</source>
+            <translation>&lt;no user signed in&gt;</translation>
+        </message>
+        <message>
+            <source>Sign in</source>
+            <translation>Sign in</translation>
+        </message>
+        <message>
+            <source>Sign out</source>
+            <translation>Sign out</translation>
+        </message>
+        <message>
+            <source>Sign-in failed. Check your credentials and try again.</source>
+            <translation>Sign-in failed. Check your credentials and try again.</translation>
+        </message>
+        <message>
             <source>Exit application</source>
             <translation>Exit application</translation>
         </message>
@@ -305,6 +333,10 @@
     </context>
     <context>
         <name>QObject</name>
+        <message>
+            <source>HTTP communication is disabled.</source>
+            <translation>HTTP communication is disabled.</translation>
+        </message>
         <message>
             <source>QMYSQL loaded.</source>
             <translation>QMYSQL loaded.</translation>

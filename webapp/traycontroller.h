@@ -15,13 +15,15 @@
 class ConnectionMonitor;
 class MainWindow;
 class QAction;
+class UserManager;
 
 // A WebSync felhőikonját és a két kapcsolat jelzőjét jeleníti meg az értesítési területen.
+// A menü műveleteit a MainWindow kezeli, az állapotokat a ConnectionMonitor szolgáltatja.
 class TrayController {
     Q_DECLARE_TR_FUNCTIONS(TrayController)
 
 public:
-    TrayController(MainWindow &window, ConnectionMonitor &monitor);
+    TrayController(MainWindow &window, ConnectionMonitor &monitor, const UserManager &users);
     bool available() const;
     void stop();
 

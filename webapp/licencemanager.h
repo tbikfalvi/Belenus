@@ -13,7 +13,10 @@
 
 class FileManager;
 class Logger;
+class UserManager;
+class ApplicationSettings;
 
+// Az éles helyi licencrekordból betöltött adatok. A kódokat az online kérés használja.
 struct Licence {
     QString serial;
     QString clientCode;
@@ -28,7 +31,8 @@ class LicenceManager : public QObject {
     Q_OBJECT
 
 public:
-    LicenceManager(DatabaseManager &database, WebCommunication &web, FileManager &files, Logger &logger);
+    LicenceManager(DatabaseManager &database, WebCommunication &web, FileManager &files, Logger &logger,
+                   const UserManager &users, const ApplicationSettings &settings);
 
 public slots:
     void refreshLocalLicence();
@@ -42,6 +46,7 @@ signals:
     void serverAddressChanged(const QString &address);
     void serverCheckNotStarted(const UiMessage &message);
     void serverTokenResult(bool ok);
+    // A főablak tiltja a kézi gombokat, a kapcsolatfigyelő halasztja a saját HTTPS-próbáját.
     void networkBusyChanged(bool busy);
     void onlineStarted();
     void onlineFinished(const UiMessage &message);
@@ -63,4 +68,6 @@ private:
     WebCommunication &web;
     FileManager &files;
     Logger &logger;
+    const UserManager &users;
+    const ApplicationSettings &settings;
 };
