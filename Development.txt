@@ -255,3 +255,8 @@ Version 2.3.3.99
 ================
 - HIBAJAVITAS: Kikapcsolhato lett a liszenszkulcs ellenorzes
 
+WebApp
+================
+- FEJLESZTES:  WebApp forraskod 
+
+
