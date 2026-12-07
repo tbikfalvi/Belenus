@@ -13,6 +13,7 @@
 #include <QRegularExpression>
 #include <QSslError>
 #include <QStringList>
+#include <QUrlQuery>
 #include <QVariant>
 
 WebCommunication::WebCommunication(Logger &logger) : logger(logger)
@@ -59,6 +60,27 @@ void WebCommunication::get(const QUrl &url, QObject *context, std::function<void
     request.setAttribute(QNetworkRequest::CacheLoadControlAttribute, QNetworkRequest::AlwaysNetwork);
     request.setTransferTimeout(12000);
 
+    // A tényleges kérésből vesszük az útvonalat és a paramétereket. Csak az ismert
+    // protokollparancs értéke kerülhet a naplóba, a többi értéket maszkoljuk.
+    const auto path = request.url().path();
+    const auto endpoint = path.endsWith(QStringLiteral("/kiwi_ticket/licence.php"))
+        ? QStringLiteral("/kiwi_ticket/licence.php")
+        : (path.endsWith(QStringLiteral("/kiwi_ticket/token.php"))
+           ? QStringLiteral("/kiwi_ticket/token.php") : QStringLiteral("[other endpoint]"));
+    const QUrlQuery query(request.url());
+    QStringList parameters;
+    for (const auto &[name, value] : query.queryItems(QUrl::FullyEncoded)) {
+        const bool knownName = name == QStringLiteral("Cmd") || name == QStringLiteral("token") ||
+                               name == QStringLiteral("StudioId") || name == QStringLiteral("ClientCode") ||
+                               name == QStringLiteral("ServerCode");
+        const auto loggedValue = name == QStringLiteral("Cmd") &&
+            (value == QStringLiteral("LICENCE_CHECK") || value == QStringLiteral("LICENCE_REACTIVATE"))
+            ? value : (value.isEmpty() ? QStringLiteral("[empty]") : QStringLiteral("[redacted]"));
+        parameters.append((knownName ? name : QStringLiteral("[parameter]")) + QLatin1Char('=') + loggedValue);
+    }
+    logger.write(Logger::Level::Debug, "WebCommunication", QStringLiteral("Outgoing GET ") + endpoint +
+                 (parameters.isEmpty() ? QString() : QStringLiteral("?") + parameters.join(QLatin1Char('&'))));
+
     auto *reply = network.get(request);
     // A tanúsítványhibákat rögzíti a válaszhoz, a Qt ellenőrzését nem bírálja felül.
     QObject::connect(reply, &QNetworkReply::sslErrors, reply, [reply](const QList<QSslError> &errors) {
@@ -69,10 +91,14 @@ void WebCommunication::get(const QUrl &url, QObject *context, std::function<void
     });
     // A Qt-válasz mindig felszabadul. Az üzleti visszahívás a megadott context élettartamához kötött.
     QObject::connect(reply, &QNetworkReply::finished, reply, &QObject::deleteLater);
-    QObject::connect(reply, &QNetworkReply::finished, context, [this, reply, finished] {
+    QObject::connect(reply, &QNetworkReply::finished, context, [this, reply, finished, endpoint] {
         if (stopping)
             return;
         const auto status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute);
+        logger.write(Logger::Level::Debug, "WebCommunication",
+                     QStringLiteral("GET completed for %1; HTTP=%2; networkError=%3")
+                         .arg(endpoint, status.isValid() ? QString::number(status.toInt()) : QStringLiteral("unavailable"))
+                         .arg(static_cast<int>(reply->error())));
         finished(Response{
             status.isValid() ? std::optional<int>(status.toInt()) : std::nullopt,
             reply->error(), reply->errorString(), reply->property("certificateErrors").toString(),
@@ -87,7 +113,7 @@ void WebCommunication::requestToken(const QUrl &server, QObject *context,
 {
     get(endpoint(server, QStringLiteral("token.php")), context, [this, finished](const Response &response) {
         const auto token = parseToken(response);
-        logger.write(token.ok ? "INFO" : "ERROR",
+        logger.write(token.ok ? Logger::Level::Debug : Logger::Level::Error, "WebCommunication",
                      QStringLiteral("Token request %1; HTTP=%2; networkError=%3")
                          .arg(token.ok ? QStringLiteral("succeeded") : QStringLiteral("failed"))
                          .arg(response.statusText())

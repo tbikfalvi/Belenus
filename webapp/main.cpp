@@ -34,7 +34,8 @@ int main(int argc, char *argv[])
     // A napló már az indulási beállítások és a modulok inicializálása előtt elérhető.
     Logger logger;
     logger.open();
-    logger.write("INFO", QStringLiteral("WebApp started"));
+    ApplicationSettings::loadLogLevel(logger);
+    logger.write(Logger::Level::Info, "WebApp", QStringLiteral("WebApp started"));
 
     // Az induló nyelvet a felület létrehozása előtt töltjük be.
     LanguageManager language(logger);
@@ -51,12 +52,13 @@ int main(int argc, char *argv[])
     // A licencmodul a közös adatbázis-, HTTPS-, fájl- és naplókezelőre épül.
     FileManager files;
     WebCommunication web(logger);
-    UserManager users(database);
+    UserManager users(database, logger);
     // A láthatóság adatbázis-beállítás, az ablak geometriája helyi fájlból érkezik.
     ApplicationSettings settings(database, logger, users);
+    settings.loadSyncIntervals();
     LicenceManager licences(database, web, files, logger, users, settings);
     const bool showAtStartup = settings.loadShowWindow();
-    ConnectionMonitor monitor(database, web, settings);
+    ConnectionMonitor monitor(database, web, settings, logger);
     MainWindow window(licences, logger, language, settings, monitor, users, showAtStartup);
     window.restoreWindowGeometry(files.loadWindowGeometry(logger), logger);
     // A tálca vissza tudja nyitni az ablakot, ezért az elrejtés nem állítja le a programot.
@@ -69,16 +71,21 @@ int main(int argc, char *argv[])
     // A geometriát és az erőforrásokat a tényleges leállításkor kezeljük, amíg a modulok még élnek.
     QObject::connect(&app, &QCoreApplication::aboutToQuit, &app, [&] {
         files.saveWindowGeometry(window.windowGeometryForSave(), logger);
+        settings.saveSyncIntervals();
+        settings.saveLogLevel();
         monitor.stop();
+        licences.stopCounterMonitoring();
         web.shutdown();
         window.saveWebServerAddress();
         tray.stop();
         database.close();
+        logger.write(Logger::Level::Info, "WebApp", QStringLiteral("WebApp stopped"));
     });
     // Ha nincs használható tálca, a főablak a rejtett indulási beállítás mellett is megjelenik.
     if (showAtStartup || !tray.available())
         window.show();
     // A kapcsolatfigyelés rejtett induláskor is fut. Az eseményciklus kézbesíti az időzítő és a HTTPS jelzéseit.
     monitor.start();
+    licences.startCounterMonitoring();
     return app.exec();
 }

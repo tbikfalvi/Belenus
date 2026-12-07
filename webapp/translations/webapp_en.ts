@@ -16,6 +16,10 @@
             <translation>Sign in</translation>
         </message>
         <message>
+            <source>Current session log</source>
+            <translation>Current session log</translation>
+        </message>
+        <message>
             <source>Exit</source>
             <translation>Exit</translation>
         </message>
@@ -172,16 +176,8 @@
             <translation>Client code:</translation>
         </message>
         <message>
-            <source>Validation countdown:</source>
-            <translation>Validation countdown:</translation>
-        </message>
-        <message>
-            <source>Refresh countdown</source>
-            <translation>Refresh countdown</translation>
-        </message>
-        <message>
-            <source>Licence check …</source>
-            <translation>Licence check …</translation>
+            <source>Refresh licence check timing</source>
+            <translation>Refresh licence check timing</translation>
         </message>
         <message>
             <source>Licence actions</source>
@@ -204,8 +200,8 @@
             <translation>Replace current licence key</translation>
         </message>
         <message>
-            <source>Online licence check</source>
-            <translation>Online licence check</translation>
+            <source>Immediate licence check</source>
+            <translation>Immediate licence check</translation>
         </message>
         <message>
             <source>No check has been run yet.</source>
@@ -214,6 +210,48 @@
     </context>
     <context>
         <name>MainWindow</name>
+        <message>
+            <source>No check scheduled</source>
+            <translation>No check scheduled</translation>
+        </message>
+        <message>
+            <source>Time until licence check is unavailable.</source>
+            <translation>Time until licence check is unavailable.</translation>
+        </message>
+        <message>
+            <source>Licence check required</source>
+            <translation>Licence check required</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n hour(s)</source>
+            <translation>
+                <numerusform>%n hour</numerusform>
+                <numerusform>%n hours</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n minute(s)</source>
+            <translation>
+                <numerusform>%n minute</numerusform>
+                <numerusform>%n minutes</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Next licence check: in %1</source>
+            <translation>Next licence check: in %1</translation>
+        </message>
+        <message>
+            <source>Next database check: %1</source>
+            <translation>Next database check: %1</translation>
+        </message>
+        <message>
+            <source>The synchronization intervals were saved.</source>
+            <translation>The synchronization intervals were saved.</translation>
+        </message>
+        <message>
+            <source>Could not save the synchronization intervals.</source>
+            <translation>Could not save the synchronization intervals.</translation>
+        </message>
         <message>
             <source>&lt;no user signed in&gt;</source>
             <translation>&lt;no user signed in&gt;</translation>
@@ -269,6 +307,10 @@
         <message>
             <source>The server check did not start.</source>
             <translation>The server check did not start.</translation>
+        </message>
+        <message>
+            <source>Reactivating current licence key…</source>
+            <translation>Reactivating current licence key…</translation>
         </message>
         <message>
             <source>Checking licence online…</source>
@@ -362,6 +404,10 @@
             <translation>No live licence record was found (licenceId &gt; 1).</translation>
         </message>
         <message>
+            <source>No licence record was found.</source>
+            <translation>No licence record was found.</translation>
+        </message>
+        <message>
             <source>Database error while reading the server address%1.</source>
             <translation>Database error while reading the server address%1.</translation>
         </message>
@@ -417,8 +463,36 @@
     <context>
         <name>LicenceManager</name>
         <message>
+            <source>The licence reactivation timed out.</source>
+            <translation>The licence reactivation timed out.</translation>
+        </message>
+        <message>
+            <source>The reactivation response did not contain a new server code.</source>
+            <translation>The reactivation response did not contain a new server code.</translation>
+        </message>
+        <message>
+            <source>The licence key was reactivated.</source>
+            <translation>The licence key was reactivated.</translation>
+        </message>
+        <message>
+            <source>Licence reactivation: %1</source>
+            <translation>Licence reactivation: %1</translation>
+        </message>
+        <message>
             <source>Token request: %1</source>
             <translation>Token request: %1</translation>
+        </message>
+        <message>
+            <source>The current licence status does not allow automatic validation.</source>
+            <translation>The current licence status does not allow automatic validation.</translation>
+        </message>
+        <message>
+            <source>The online licence check timed out.</source>
+            <translation>The online licence check timed out.</translation>
+        </message>
+        <message>
+            <source>%1 The local licence data could not be fully updated.</source>
+            <translation>%1 The local licence data could not be fully updated.</translation>
         </message>
     </context>
     <context>

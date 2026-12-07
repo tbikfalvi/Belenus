@@ -7,6 +7,7 @@
 #include "connectionmonitor.h"
 
 #include "applicationsettings.h"
+#include "logger.h"
 #include "webcommunication.h"
 
 #include <QVariant>
@@ -15,8 +16,9 @@ namespace {
 constexpr int checkIntervalMs = 10000;
 }
 
-ConnectionMonitor::ConnectionMonitor(DatabaseManager &database, WebCommunication &web, ApplicationSettings &settings)
-    : database(database), web(web), settings(settings)
+ConnectionMonitor::ConnectionMonitor(DatabaseManager &database, WebCommunication &web,
+                                     ApplicationSettings &settings, Logger &logger)
+    : database(database), web(web), settings(settings), logger(logger)
 {
     timer.setInterval(checkIntervalMs);
     connect(&timer, &QTimer::timeout, this, &ConnectionMonitor::check);
@@ -25,6 +27,8 @@ ConnectionMonitor::ConnectionMonitor(DatabaseManager &database, WebCommunication
 // Az első próbát az eseményciklus elejére ütemezi, majd az időzítő ismétli.
 void ConnectionMonitor::start()
 {
+    logger.write(Logger::Level::Debug, "ConnectionMonitor",
+                 QStringLiteral("Connection monitor started; interval=%1 ms.").arg(timer.interval()));
     timer.start();
     QTimer::singleShot(0, this, &ConnectionMonitor::check);
 }
@@ -105,8 +109,16 @@ void ConnectionMonitor::check()
         probeBusy = false;
         if (!timer.isActive())
             return;
-        if (settings.webConnectionSettings().communicationEnabled)
+        if (settings.webConnectionSettings().communicationEnabled) {
+            // A sikeres és sikertelen szerverpróba közötti átmenetet naplózzuk.
+            if (lastServerProbeOk != result.ok) {
+                lastServerProbeOk = result.ok;
+                logger.write(result.ok ? Logger::Level::Info : Logger::Level::Warning, "ConnectionMonitor",
+                             result.ok ? QStringLiteral("Web server probe succeeded.")
+                                       : QStringLiteral("Web server probe failed."));
+            }
             emit serverChecked(result.ok);
+        }
         emit probeBusyChanged(false);
     });
 }

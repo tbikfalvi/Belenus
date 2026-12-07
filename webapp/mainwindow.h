@@ -9,6 +9,7 @@
 #include "database.h"
 
 #include <QByteArray>
+#include <QDateTime>
 #include <QDialog>
 #include <QCoreApplication>
 
@@ -34,7 +35,7 @@ class MainWindow : public QDialog {
     Q_OBJECT
 
 public:
-    MainWindow(LicenceManager &licences, const Logger &logger, LanguageManager &languages,
+    MainWindow(LicenceManager &licences, Logger &logger, LanguageManager &languages,
                ApplicationSettings &settings, ConnectionMonitor &monitor, UserManager &users, bool showAtStartup);
     ~MainWindow() override;
     void setTrayAvailable(bool available);
@@ -74,6 +75,8 @@ private:
     void setNetworkBusy(bool busy);
     void showOnlineMessage(const UiMessage &message);
     void resetLocalLicence();
+    void renderLicenceCheckSchedule();
+    void renderNextLicenceCounterRead();
     void showLocalLicence(const Licence &licence);
     static QString localLicenceStatus(const QString &status);
 
@@ -82,15 +85,19 @@ private:
     UserManager &users;
     ApplicationSettings &settings;
     QString logError;
+    QDialog *sessionLog = nullptr;
     std::optional<DatabaseManager::Status> databaseStatus;
     UiMessage databaseDetails;
     ServerStatus serverStatus = ServerStatus::Unchecked;
     UiMessage serverDetails;
     UiMessage localMessage;
     UiMessage onlineMessage;
+    quint64 localLicenceId = 0;
+    std::optional<qint64> licenceCheckMinutes;
+    QDateTime nextLicenceCounterRead;
+    bool licenceCheckRequired = false;
     bool manualNetworkBusy = false;
     bool backgroundNetworkBusy = false;
-    bool onlineResultVisible = false;
     bool serverAddressChanged = false;
     QByteArray lastWindowGeometry;
     bool trayAvailable = false;

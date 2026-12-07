@@ -20,19 +20,36 @@ bool Logger::open()
     return false;
 }
 
-// A level a naplózási szint, az event a hívó által összeállított eseményszöveg.
-// A rekordot azonnal kiírja. Írási hiba után bezárja a fájlt és megőrzi a hibaleírást.
-void Logger::write(const char *level, const QString &event)
+const char *Logger::levelName(Level level)
 {
-    if (!file.isOpen())
-        return;
-    const auto data = QStringLiteral("%1 [%2] %3\n")
-                          .arg(QDateTime::currentDateTime().toString(Qt::ISODateWithMs),
-                               QString::fromLatin1(level), event).toUtf8();
-    if (file.write(data) != data.size() || !file.flush()) {
-        lastError = file.errorString();
-        file.close();
+    switch (level) {
+    case Level::None: return "NONE";
+    case Level::Error: return "ERROR";
+    case Level::Warning: return "WARNING";
+    case Level::Info: return "INFO";
+    case Level::Debug: return "DEBUG";
     }
+    return "INVALID";
+}
+
+// Mindkét kimenetre ugyanaz a szűrés érvényes: NONE mindent tilt, DEBUG minden eseményt átenged.
+// A fájlt minden rekord után lemezre ürítjük, írási hiba után bezárjuk.
+void Logger::write(Level level, const char *component, const QString &event)
+{
+    if (level == Level::None || level > threshold)
+        return;
+    const auto line = QStringLiteral("%1 [%2] [%3] %4")
+                          .arg(QDateTime::currentDateTime().toString(Qt::ISODateWithMs),
+                               QString::fromLatin1(levelName(level)), QString::fromLatin1(component), event);
+    if (file.isOpen()) {
+        const auto data = (line + QLatin1Char('\n')).toUtf8();
+        if (file.write(data) != data.size() || !file.flush()) {
+            lastError = file.errorString();
+            file.close();
+        }
+    }
+    lines.append(line);
+    emit lineAdded(line);
 }
 
 const QString &Logger::error() const

@@ -11,13 +11,72 @@
 #include "usermanager.h"
 
 #include <QObject>
+#include <QDir>
+#include <QSettings>
 #include <QSqlError>
+#include <QStandardPaths>
 #include <QUrl>
 #include <QVariant>
+
+namespace {
+
+const auto cardsIntervalKey = QStringLiteral("TimerPCStatusSync");
+const auto salesIntervalKey = QStringLiteral("TimerPCOnlineSync");
+const auto mailIntervalKey = QStringLiteral("TimerSendMailCheck");
+const auto lastUserKey = QStringLiteral("SignIn/LastUserName");
+const auto logLevelKey = QStringLiteral("LogLevel");
+
+QString localSettingsDirectory()
+{
+    return QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
+}
+
+int readPositiveInterval(const QSettings &settings, const QString &key, int fallback)
+{
+    bool valid = false;
+    const int seconds = settings.value(key, fallback).toInt(&valid);
+    return valid && seconds > 0 ? seconds : fallback;
+}
+
+} // namespace
 
 ApplicationSettings::ApplicationSettings(DatabaseManager &database, Logger &logger, const UserManager &users)
     : database(database), logger(logger), users(users)
 {
+}
+
+// A felhasználó helyi webapp.ini fájljából még az első indítási naplósor előtt olvasunk.
+// Hiányzó vagy hibás értéknél a WebSync DEBUG alapértéke érvényes.
+void ApplicationSettings::loadLogLevel(Logger &logger)
+{
+    const auto directory = localSettingsDirectory();
+    if (!directory.isEmpty()) {
+        QSettings settings(QDir(directory).filePath(QStringLiteral("webapp.ini")), QSettings::IniFormat);
+        bool valid = false;
+        const int value = settings.value(logLevelKey, int(Logger::Level::Debug)).toInt(&valid);
+        if (settings.status() == QSettings::NoError && valid &&
+            value >= int(Logger::Level::None) && value <= int(Logger::Level::Debug)) {
+            logger.setLevel(static_cast<Logger::Level>(value));
+            return;
+        }
+    }
+    logger.setLevel(Logger::Level::Debug);
+    logger.write(Logger::Level::Warning, "ApplicationSettings", QStringLiteral("Invalid or unavailable log level; using DEBUG."));
+}
+
+// A Mentés gomb és a szabályos leállítás a Logger aktuális szintjét menti.
+bool ApplicationSettings::saveLogLevel() const
+{
+    const auto directory = localSettingsDirectory();
+    if (!directory.isEmpty() && QDir().mkpath(directory)) {
+        QSettings settings(QDir(directory).filePath(QStringLiteral("webapp.ini")), QSettings::IniFormat);
+        settings.setValue(logLevelKey, int(logger.level()));
+        settings.sync();
+        if (settings.status() == QSettings::NoError)
+            return true;
+    }
+    logger.write(Logger::Level::Error, "ApplicationSettings", QStringLiteral("Could not save log level to webapp.ini."));
+    return false;
 }
 
 // Csak talált rekordnál ad vissza értéket. Az üres találat és az SQL-hiba külön eredmény.
@@ -44,11 +103,11 @@ bool ApplicationSettings::loadShowWindow()
     } else if (lookup == Lookup::Missing) {
         const bool inserted = database.executeNonQuery(QStringLiteral(
             "INSERT INTO settings (identifier, value) VALUES ('WEBAPP_ShowWindowOnStart', '1')"));
-        logger.write(inserted ? "INFO" : "ERROR",
+        logger.write(inserted ? Logger::Level::Info : Logger::Level::Error, "ApplicationSettings",
                      inserted ? QStringLiteral("Created WEBAPP_ShowWindowOnStart with default value 1.")
                               : QStringLiteral("Could not create WEBAPP_ShowWindowOnStart. Showing the window."));
     } else {
-        logger.write("WARN", lookup == Lookup::Failed
+        logger.write(Logger::Level::Warning, "ApplicationSettings", lookup == Lookup::Failed
                                  ? QStringLiteral("Could not read WEBAPP_ShowWindowOnStart. Showing the window.")
                                  : QStringLiteral("Invalid WEBAPP_ShowWindowOnStart. Showing the window."));
     }
@@ -68,9 +127,94 @@ bool ApplicationSettings::saveShowWindow(bool show)
     QString value;
     const bool saved = updated && readShowWindow(value) == Lookup::Found && value == desired;
     database.close();
-    logger.write(saved ? "INFO" : "ERROR", saved ? QStringLiteral("Saved WEBAPP_ShowWindowOnStart.")
+    logger.write(saved ? Logger::Level::Info : Logger::Level::Error, "ApplicationSettings", saved ? QStringLiteral("Saved WEBAPP_ShowWindowOnStart.")
                                                  : QStringLiteral("Could not save WEBAPP_ShowWindowOnStart."));
     return saved;
+}
+
+// Az időzítések a WebApp saját INI-fájljában a WebSync kulcsait és másodpercben megadott alapértékeit követik.
+void ApplicationSettings::loadSyncIntervals()
+{
+    const auto directory = localSettingsDirectory();
+    if (directory.isEmpty()) {
+        logger.write(Logger::Level::Warning, "ApplicationSettings", QStringLiteral("Local settings directory unavailable; using default synchronization intervals."));
+        return;
+    }
+
+    QSettings settings(QDir(directory).filePath(QStringLiteral("webapp.ini")), QSettings::IniFormat);
+    const SyncIntervals defaults;
+    const SyncIntervals loaded{readPositiveInterval(settings, cardsIntervalKey, defaults.cards),
+                               readPositiveInterval(settings, salesIntervalKey, defaults.sales),
+                               readPositiveInterval(settings, mailIntervalKey, defaults.mail)};
+    if (settings.status() == QSettings::NoError)
+        currentSyncIntervals = loaded;
+    else
+        logger.write(Logger::Level::Warning, "ApplicationSettings", QStringLiteral("Could not read synchronization intervals; using defaults."));
+}
+
+const ApplicationSettings::SyncIntervals &ApplicationSettings::syncIntervals() const
+{
+    return currentSyncIntervals;
+}
+
+// Csak jogosult szerkesztésből és pozitív másodpercértékekből fogadunk el változást.
+void ApplicationSettings::setSyncIntervals(const SyncIntervals &intervals)
+{
+    if (users.has(UserManager::Group::Administrator) &&
+        intervals.cards > 0 && intervals.sales > 0 && intervals.mail > 0)
+        currentSyncIntervals = intervals;
+}
+
+// Kilépéskor a korábban elfogadott értékeket írjuk ki akkor is, ha az adminisztrátor időközben kijelentkezett.
+bool ApplicationSettings::saveSyncIntervals() const
+{
+    const auto directory = localSettingsDirectory();
+    if (directory.isEmpty() || !QDir().mkpath(directory)) {
+        logger.write(Logger::Level::Error, "ApplicationSettings", QStringLiteral("Could not prepare the local directory for webapp.ini."));
+        return false;
+    }
+
+    QSettings settings(QDir(directory).filePath(QStringLiteral("webapp.ini")), QSettings::IniFormat);
+    settings.setValue(cardsIntervalKey, currentSyncIntervals.cards);
+    settings.setValue(salesIntervalKey, currentSyncIntervals.sales);
+    settings.setValue(mailIntervalKey, currentSyncIntervals.mail);
+    settings.sync();
+    if (settings.status() == QSettings::NoError)
+        return true;
+    logger.write(Logger::Level::Error, "ApplicationSettings", QStringLiteral("Could not save synchronization intervals to webapp.ini."));
+    return false;
+}
+
+// Az elmentett név csak a bejelentkezési mező kezdőértéke.
+QString ApplicationSettings::lastSignedInUser() const
+{
+    const auto directory = localSettingsDirectory();
+    if (directory.isEmpty())
+        return {};
+    QSettings settings(QDir(directory).filePath(QStringLiteral("webapp.ini")), QSettings::IniFormat);
+    const auto name = settings.value(lastUserKey).toString();
+    if (settings.status() == QSettings::NoError)
+        return name;
+    logger.write(Logger::Level::Warning, "ApplicationSettings", QStringLiteral("Could not read the last signed-in user from webapp.ini."));
+    return {};
+}
+
+// Sikeres hitelesítés után csak a munkamenet felhasználónevét menti el.
+void ApplicationSettings::rememberSignedInUser() const
+{
+    if (!users.isLoggedIn())
+        return;
+    const auto directory = localSettingsDirectory();
+    if (directory.isEmpty() || !QDir().mkpath(directory)) {
+        logger.write(Logger::Level::Error, "ApplicationSettings", QStringLiteral("Could not prepare the local directory for webapp.ini."));
+        return;
+    }
+
+    QSettings settings(QDir(directory).filePath(QStringLiteral("webapp.ini")), QSettings::IniFormat);
+    settings.setValue(lastUserKey, users.userName());
+    settings.sync();
+    if (settings.status() != QSettings::NoError)
+        logger.write(Logger::Level::Error, "ApplicationSettings", QStringLiteral("Could not save the last signed-in user to webapp.ini."));
 }
 
 // Az induláskori kijelzéshez a WebSync alapértékeit és a settings tábla nyers értékeit használja.
@@ -95,7 +239,7 @@ bool ApplicationSettings::refreshWebConnectionSettings(bool startup)
     }
     database.close();
     if (!read) {
-        logger.write("WARN", QStringLiteral("Could not read web connection settings."));
+        logger.write(Logger::Level::Warning, "ApplicationSettings", QStringLiteral("Could not read web connection settings."));
         return false;
     }
     currentWebSettings = result;

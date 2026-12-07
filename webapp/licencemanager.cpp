@@ -11,7 +11,9 @@
 #include "logger.h"
 #include "usermanager.h"
 
+#include <QDate>
 #include <QSqlError>
+#include <QTime>
 #include <QUrlQuery>
 #include <QVariant>
 
@@ -19,6 +21,102 @@ LicenceManager::LicenceManager(DatabaseManager &database, WebCommunication &web,
                                const UserManager &users, const ApplicationSettings &settings)
     : database(database), web(web), files(files), logger(logger), users(users), settings(settings)
 {
+    licenceCounterTimer.setSingleShot(true);
+    connect(&licenceCounterTimer, &QTimer::timeout, this, [this] { readLicenceCheckCounter(true); });
+}
+
+// Az első olvasás az eseményciklus elején indul, a főablak láthatóságától függetlenül.
+void LicenceManager::startCounterMonitoring()
+{
+    scheduleLicenceCounterRead(0);
+}
+
+void LicenceManager::stopCounterMonitoring()
+{
+    licenceCounterTimer.stop();
+    setNextLicenceCounterRead({});
+}
+
+// A kézi olvasás újraütemezi a figyelést, és nem indít soron kívüli online ellenőrzést.
+void LicenceManager::refreshLicenceCheckCounter()
+{
+    if (users.has(UserManager::Group::KiwiAdministrator))
+        readLicenceCheckCounter(false);
+}
+
+// A megjelenített időpontot ugyanannak az időzítőnek a hátralévő idejéből képezzük,
+// amely a lekérdezést indítja. Ez az időközváltásra és az újrapróbálkozásra is érvényes.
+void LicenceManager::scheduleLicenceCounterRead(int delayMs)
+{
+    licenceCounterTimer.start(delayMs);
+    logger.write(Logger::Level::Debug, "LicenceManager",
+                 QStringLiteral("Next licence counter read scheduled in %1 ms.").arg(delayMs));
+    const auto now = QDateTime::currentDateTime();
+    const int remaining = licenceCounterTimer.remainingTime();
+    setNextLicenceCounterRead(remaining >= 0 ? now.addMSecs(remaining) : QDateTime());
+}
+
+void LicenceManager::setNextLicenceCounterRead(const QDateTime &when)
+{
+    if (nextLicenceCounterRead == when)
+        return;
+    nextLicenceCounterRead = when;
+    emit nextLicenceCounterReadChanged(nextLicenceCounterRead);
+}
+
+void LicenceManager::readLicenceCheckCounter(bool allowOnline)
+{
+    // A lejárt egylövetű időzítő már nem jelöl következő lekérdezést.
+    licenceCounterTimer.stop();
+    setNextLicenceCounterRead({});
+    if (database.open() != DatabaseManager::Status::Connected) {
+        retryLicenceCheckCounter(QStringLiteral("Database connection unavailable"));
+        return;
+    }
+
+    int counter = 0;
+    QString error;
+    {
+        auto query = database.executeSelect(QStringLiteral(
+            "SELECT value FROM settings WHERE identifier = 'LICENCE_CHECK_COUNTER'"));
+        if (!query.isActive() || (!query.next() && query.lastError().isValid())) {
+            error = QStringLiteral("SQL query failed%1").arg(DatabaseManager::errorCodeSuffix(query.lastError()));
+        } else if (!query.isValid()) {
+            error = QStringLiteral("Setting is missing");
+        } else {
+            bool valid = false;
+            counter = query.value(0).toInt(&valid);
+            if (!valid)
+                error = QStringLiteral("Setting is not a valid integer");
+        }
+    }
+    database.close();
+    if (!error.isEmpty()) {
+        retryLicenceCheckCounter(error);
+        return;
+    }
+
+    // A Belenus kliens negyedóránként csökkenti a számlálót. A WebSync küszöbe
+    // az esedékesség közelében az órás lekérdezést negyedórásra rövidíti.
+    scheduleLicenceCounterRead(counter >= 5 ? 3600000 : 900000);
+    logger.write(Logger::Level::Debug, "LicenceManager", QStringLiteral("Licence counter read: %1.").arg(counter));
+    const bool required = counter <= 0;
+    emit licenceCounterChanged(required ? 0 : qint64(counter) * 15, required, true);
+
+    // Csak az automatikus időzítő indíthat új kérést. Tartós nullánál a következő
+    // negyedórás olvasásig várunk, akkor is, ha a befejezés után azonnal újraolvasunk.
+    if (allowOnline && required) {
+        logger.write(Logger::Level::Info, "LicenceManager", QStringLiteral("Licence counter is due."));
+        startOnline(Trigger::Automatic);
+    }
+}
+
+// Sikertelen beolvasás után egy perc múlva próbálkozunk újra, a régi értéket nem mutatjuk frissként.
+void LicenceManager::retryLicenceCheckCounter(const QString &reason)
+{
+    logger.write(Logger::Level::Warning, "LicenceManager", QStringLiteral("Could not read LICENCE_CHECK_COUNTER: %1").arg(reason));
+    scheduleLicenceCounterRead(60000);
+    emit licenceCounterChanged(0, false, false);
 }
 
 // A modul minden művelet előtt ellenőrzi a kapcsolatot, és jelzi az eredményt a felületnek.
@@ -34,14 +132,19 @@ UiMessage LicenceManager::openDatabase()
     return error;
 }
 
-UiMessage LicenceManager::readLiveLicence(Licence &licence)
+UiMessage LicenceManager::readLicence(Licence &licence, LicenceSelection selection)
 {
-    // A legnagyobb azonosítójú éles licencet olvassa. A Cod a kliens-, az Act a szerverkód.
-    auto query = database.executeSelect(QStringLiteral(
-        "SELECT serial, Cod, Act, Type, lastValidated FROM licences WHERE licenceId > 1 ORDER BY licenceId DESC LIMIT 1"));
+    // A helyi kijelzés a WebSynchez hasonlóan a legnagyobb azonosítójú rekordot olvassa.
+    // Az online ellenőrzés továbbra is csak éles licencet választhat.
+    const bool liveOnly = selection == LicenceSelection::Live;
+    QString sql = QStringLiteral("SELECT serial, Cod, Act, Type, lastValidated, licenceId FROM licences");
+    if (liveOnly)
+        sql += QStringLiteral(" WHERE licenceId > 1");
+    sql += QStringLiteral(" ORDER BY licenceId DESC LIMIT 1");
+    auto query = database.executeSelect(sql);
     const auto queryFailure = [this, &query] {
         const auto error = query.lastError();
-        logger.write("ERROR", QStringLiteral("Licence record read failed%1").arg(DatabaseManager::errorCodeSuffix(error)));
+        logger.write(Logger::Level::Error, "LicenceManager", QStringLiteral("Licence record read failed%1").arg(DatabaseManager::errorCodeSuffix(error)));
         return UiMessage([error] {
             return QObject::tr("Database error while reading the licence key%1.")
                 .arg(DatabaseManager::errorCodeSuffix(error));
@@ -52,22 +155,27 @@ UiMessage LicenceManager::readLiveLicence(Licence &licence)
     if (!query.next()) {
         if (query.lastError().isValid())
             return queryFailure();
-        logger.write("WARN", QStringLiteral("No live licence record found"));
-        return UiMessage([] { return QObject::tr("No live licence record was found (licenceId > 1)."); });
+        logger.write(Logger::Level::Warning, "LicenceManager", QStringLiteral("No matching licence record found"));
+        return UiMessage([liveOnly] {
+            return liveOnly ? QObject::tr("No live licence record was found (licenceId > 1).")
+                            : QObject::tr("No licence record was found.");
+        });
     }
 
+    // A WebSync tárolási rendjében a Cod a klienskód, az Act a szerverkód.
     licence = {query.value(0).toString(), query.value(1).toString(),
-               query.value(2).toString(), query.value(3).toString(), query.value(4).toString()};
-    logger.write(licence.serial.trimmed().isEmpty() ? "WARN" : "INFO",
+               query.value(2).toString(), query.value(3).toString(), query.value(4).toString(),
+               query.value(5).toULongLong()};
+    logger.write(licence.serial.trimmed().isEmpty() ? Logger::Level::Warning : Logger::Level::Info, "LicenceManager",
                    licence.serial.trimmed().isEmpty() ? QStringLiteral("Licence record read; serial is empty")
                                                       : QStringLiteral("Licence record read"));
     return {};
 }
 
 // A lekérdezések itt már lezárultak, mielőtt a hívó bontja az adatbázis-kapcsolatot.
-UiMessage LicenceManager::loadLocalLicence(Licence &licence)
+UiMessage LicenceManager::loadLocalLicence(Licence &licence, LicenceSelection selection)
 {
-    const auto error = readLiveLicence(licence);
+    const auto error = readLicence(licence, selection);
     if (error.isEmpty())
         emit localLicenceRead(licence);
     return error;
@@ -81,16 +189,13 @@ UiMessage LicenceManager::loadServer(QUrl &server)
     return error;
 }
 
-// Induláskor és kézi frissítéskor csak a helyi licencadatokat olvassa.
+// Induláskor, visszakapcsolódáskor és kézi frissítéskor csak a helyi rekordot olvassa.
 void LicenceManager::refreshLocalLicence()
 {
-    if (!users.has(UserManager::Group::KiwiAdministrator))
-        return;
-
     Licence licence;
     auto error = openDatabase();
     if (error.isEmpty())
-        error = loadLocalLicence(licence);
+        error = loadLocalLicence(licence, LicenceSelection::Latest);
     database.close();
     if (!error.isEmpty())
         emit localLicenceReadFailed(error);
@@ -99,7 +204,7 @@ void LicenceManager::refreshLocalLicence()
 // A Státusz fül külön szerverpróbája a konfigurált címről próbál tokent kérni.
 void LicenceManager::checkServer()
 {
-    if (!users.has(UserManager::Group::Operator))
+    if (!users.has(UserManager::Group::Operator) || onlineBusy || serverProbeBusy)
         return;
     if (!settings.webConnectionSettings().communicationEnabled) {
         emit serverCheckNotStarted(ApplicationSettings::httpDisabledMessage());
@@ -116,70 +221,122 @@ void LicenceManager::checkServer()
         return;
     }
 
+    serverProbeBusy = true;
     emit networkBusyChanged(true);
     web.requestToken(server, this, [this](const WebCommunication::TokenResult &result) {
         if (settings.webConnectionSettings().communicationEnabled)
             emit serverTokenResult(result.ok);
+        serverProbeBusy = false;
         emit networkBusyChanged(false);
     });
 }
 
-// 1. A licencet és a szervercímet egy helyi kapcsolaton olvassa, majd bezárja a kapcsolatot.
+// A kézi jogosultság ellenőrzése után ugyanaz az üzleti folyamat fut, mint időzített indításkor.
 void LicenceManager::checkOnline()
 {
-    if (!users.has(UserManager::Group::KiwiAdministrator))
+    if (users.has(UserManager::Group::KiwiAdministrator))
+        startOnline(Trigger::Manual);
+}
+
+// Az érvénytelen állapotú éles rekord is újraaktiválható a WebSync jogosultsági szabályával.
+void LicenceManager::reactivateCurrentLicence()
+{
+    if (users.has(UserManager::Group::KiwiAdministrator))
+        startOnline(Trigger::Reactivation);
+}
+
+void LicenceManager::startOnline(Trigger trigger)
+{
+    if (onlineBusy || serverProbeBusy) {
+        logger.write(Logger::Level::Debug, "LicenceManager", QStringLiteral("Online licence check deferred: network operation already running."));
         return;
-    if (!settings.webConnectionSettings().communicationEnabled) {
+    }
+    const bool automatic = trigger == Trigger::Automatic;
+    const bool reactivation = trigger == Trigger::Reactivation;
+    if (trigger == Trigger::Manual && !settings.webConnectionSettings().communicationEnabled) {
         emit onlineFinished(ApplicationSettings::httpDisabledMessage());
         return;
     }
 
+    onlineBusy = true;
+    if (reactivation)
+        emit reactivationStarted();
+    else
+        emit onlineStarted();
+    const auto clientCode = reactivation ? QTime::currentTime().toString(QStringLiteral("hhmmss")) : QString();
     Licence licence;
     QUrl server;
     auto error = openDatabase();
     if (error.isEmpty()) {
-        error = loadLocalLicence(licence);
-        if (error.isEmpty())
-            error = loadServer(server);
-        else
+        error = loadLocalLicence(licence, LicenceSelection::Live);
+        if (!error.isEmpty())
             emit localLicenceReadFailed(error);
     }
+    const bool eligible = !automatic || licence.status == QStringLiteral("VALIDATED")
+                                    || licence.status == QStringLiteral("UNVALIDATED");
+    const bool communicationEnabled = settings.webConnectionSettings().communicationEnabled;
+    if (error.isEmpty() && eligible && communicationEnabled)
+        error = loadServer(server);
     database.close();
     if (!error.isEmpty()) {
-        emit onlineFinished(error);
+        logger.write(Logger::Level::Warning, "LicenceManager", QStringLiteral("Online licence check could not be prepared."));
+        finishOnline(error, trigger);
         return;
     }
-
+    if (!eligible) {
+        logger.write(Logger::Level::Debug, "LicenceManager", QStringLiteral("Automatic licence check skipped: local licence state is ineligible."));
+        finishOnline(UiMessage([] { return tr("The current licence status does not allow automatic validation."); }), trigger);
+        return;
+    }
+    if (!communicationEnabled) {
+        // A WebSync automatikus ágában a tiltás ugyanazt a helyi hibakezelést váltja ki.
+        logger.write(Logger::Level::Warning, "LicenceManager", QStringLiteral("Licence request blocked: HTTP communication is disabled."));
+        if (!reactivation)
+            logMissingLicenceResponse();
+        completeOnline(licence, {Outcome::Failed, ApplicationSettings::httpDisabledMessage()}, trigger);
+        return;
+    }
+    if (reactivation)
+        licence.clientCode = clientCode;
+    logger.write(Logger::Level::Info, "LicenceManager",
+                 reactivation ? QStringLiteral("Licence reactivation started.")
+                              : (automatic ? QStringLiteral("Automatic online licence check started.")
+                                           : QStringLiteral("Manual online licence check started.")));
     emit networkBusyChanged(true);
-    emit onlineStarted();
-    requestLicenceToken(server, licence);
+    requestLicenceToken(server, licence, trigger);
 }
 
 // 2. Friss tokent kér. Tokenhiba esetén nem küld licenckérést.
-// A tokenkérés visszahívása vagy a sendLicenceCheck() lépésre adja át a vezérlést, vagy lezárja a folyamatot.
-void LicenceManager::requestLicenceToken(const QUrl &server, const Licence &licence)
+// Mindkét parancs ugyanazt a tokenkérést és a hozzá tartozó hibakezelést használja.
+void LicenceManager::requestLicenceToken(const QUrl &server, const Licence &licence, Trigger trigger)
 {
-    web.requestToken(server, this, [this, server, licence](const WebCommunication::TokenResult &token) {
+    web.requestToken(server, this, [this, server, licence, trigger](const WebCommunication::TokenResult &token) {
         // A már elindított tokenkérés után tiltott kommunikációval nem küldünk licenckérést.
         if (!settings.webConnectionSettings().communicationEnabled) {
-            logMissingLicenceResponse();
-            finishOnline(ApplicationSettings::httpDisabledMessage());
+            const auto message = ApplicationSettings::httpDisabledMessage();
+            if (trigger != Trigger::Reactivation)
+                logMissingLicenceResponse();
+            emit serverCheckNotStarted(message);
+            completeOnline(licence, {Outcome::Failed, message}, trigger);
             return;
         }
         emit serverTokenResult(token.ok);
         if (!token.ok) {
-            logMissingLicenceResponse();
-            finishOnline(UiMessage([error = token.error] { return tr("Token request: %1").arg(error.text()); }));
+            if (trigger != Trigger::Reactivation)
+                logMissingLicenceResponse();
+            completeOnline(licence, {Outcome::Failed, UiMessage([error = token.error] {
+                return tr("Token request: %1").arg(error.text());
+            })}, trigger);
             return;
         }
-        sendLicenceCheck(server, licence, token.value);
+        sendLicenceRequest(server, licence, token.value, trigger);
     });
 }
 
-// 3. A licenc és a token alapján összeállítja a WebSync LICENCE_CHECK kérését.
-// Az üres kódokat üres paraméterként továbbítja.
-void LicenceManager::sendLicenceCheck(const QUrl &server, const Licence &licence, const QString &token)
+// A reaktiválás új klienskódot küld. A meglévő szerverkód csak az ellenőrzés paramétere.
+void LicenceManager::sendLicenceRequest(const QUrl &server, const Licence &licence, const QString &token, Trigger trigger)
 {
+    const bool reactivation = trigger == Trigger::Reactivation;
     auto url = WebCommunication::endpoint(server, QStringLiteral("licence.php"));
     QUrlQuery query;
     const auto add = [&query](const QString &key, const QString &value) {
@@ -187,21 +344,22 @@ void LicenceManager::sendLicenceCheck(const QUrl &server, const Licence &licence
                                                 : QString::fromLatin1(QUrl::toPercentEncoding(value)));
     };
     add(QStringLiteral("token"), token);
-    add(QStringLiteral("Cmd"), QStringLiteral("LICENCE_CHECK"));
+    add(QStringLiteral("Cmd"), reactivation ? QStringLiteral("LICENCE_REACTIVATE") : QStringLiteral("LICENCE_CHECK"));
     add(QStringLiteral("StudioId"), licence.serial);
     add(QStringLiteral("ClientCode"), licence.clientCode);
-    add(QStringLiteral("ServerCode"), licence.serverCode);
+    if (!reactivation)
+        add(QStringLiteral("ServerCode"), licence.serverCode);
     url.setQuery(query);
     // A HTTPS-válasz beérkezése indítja a feldolgozást, utána a folyamat ugyanebben a visszahívásban lezárul.
-    web.get(url, this, [this](const WebCommunication::Response &response) {
-        finishOnline(processResponse(response));
+    web.get(url, this, [this, licence, trigger](const WebCommunication::Response &response) {
+        completeOnline(licence, processResponse(response, trigger), trigger);
     });
 }
 
 // Új válasz hiányában a korábbi diagnosztikai fájl megmarad, és a napló jelzi, hogy régi.
 void LicenceManager::logMissingLicenceResponse()
 {
-    logger.write("WARN", QStringLiteral("No LICENCE_CHECK response received; any existing %1 is from a previous attempt")
+    logger.write(Logger::Level::Warning, "LicenceManager", QStringLiteral("No LICENCE_CHECK response received; any existing %1 is from a previous attempt")
                              .arg(files.applicationFilePath(QStringLiteral("licence-response.txt"))));
 }
 
@@ -211,23 +369,26 @@ void LicenceManager::saveLicenceResponse(const QByteArray &body)
     const auto path = files.applicationFilePath(QStringLiteral("licence-response.txt"));
     QString error;
     if (!files.save(path, body, error)) {
-        logger.write("ERROR", QStringLiteral("Could not save LICENCE_CHECK response to %1; responseBytes=%2; error=%3")
+        logger.write(Logger::Level::Error, "LicenceManager", QStringLiteral("Could not save LICENCE_CHECK response to %1; responseBytes=%2; error=%3")
                                   .arg(path).arg(body.size()).arg(error));
         return;
     }
-    logger.write("INFO", QStringLiteral("Saved LICENCE_CHECK response to %1; responseBytes=%2")
+    logger.write(Logger::Level::Info, "LicenceManager", QStringLiteral("Saved LICENCE_CHECK response to %1; responseBytes=%2")
                              .arg(path).arg(body.size()));
 }
 
-// 4. Elmenti a kapott törzset, majd megkülönbözteti a technikai hibát az üzleti választól.
-// A szerver visszajelzése megjelenik a felületen, a helyi adatbázisba nem ír.
-UiMessage LicenceManager::processResponse(const WebCommunication::Response &response)
+// A reaktiválás új szerverkódja a válaszból közvetlenül a mentéshez kerül.
+// A nyers válasz diagnosztikai fájlja továbbra is csak az ellenőrzéshez tartozik.
+LicenceManager::OnlineResult LicenceManager::processResponse(const WebCommunication::Response &response, Trigger trigger)
 {
+    const bool reactivation = trigger == Trigger::Reactivation;
     const auto &body = response.body;
-    if (response.status.has_value() || !body.isEmpty())
-        saveLicenceResponse(body);
-    else
-        logMissingLicenceResponse();
+    if (!reactivation) {
+        if (response.status.has_value() || !body.isEmpty())
+            saveLicenceResponse(body);
+        else
+            logMissingLicenceResponse();
+    }
 
     const auto contentType = response.contentType;
     // Csak ismert médiatípusokat naplózunk, nyers fejlécet vagy törzset nem.
@@ -237,10 +398,11 @@ UiMessage LicenceManager::processResponse(const WebCommunication::Response &resp
                           mediaType == "application/xhtml+xml"
         ? QString::fromLatin1(mediaType)
         : (contentType.isEmpty() ? QStringLiteral("unavailable") : QStringLiteral("other"));
-    const auto logResult = [&](const char *level, const char *code, const QString &details = {}) {
-        logger.write(level, QStringLiteral("LICENCE_CHECK /kiwi_ticket/licence.php; HTTP=%1; "
-                                             "Content-Type=%2; responseBytes=%3; result=%4%5")
-                                  .arg(response.statusText(), safeType)
+    const auto logResult = [&](Logger::Level level, const char *code, const QString &details = {}) {
+        const auto command = reactivation ? QStringLiteral("LICENCE_REACTIVATE") : QStringLiteral("LICENCE_CHECK");
+        logger.write(level, "LicenceManager", QStringLiteral("%1 /kiwi_ticket/licence.php; HTTP=%2; "
+                                             "Content-Type=%3; responseBytes=%4; result=%5%6")
+                                  .arg(command, response.statusText(), safeType)
                                   .arg(body.size())
                                   .arg(QString::fromLatin1(code), details));
     };
@@ -258,34 +420,54 @@ UiMessage LicenceManager::processResponse(const WebCommunication::Response &resp
     };
     const int status = response.status.value_or(0);
     if (response.tlsFailed()) {
-        logResult("ERROR", "TLS_ERROR");
-        return UiMessage([] { return QObject::tr("Network error: TLS verification failed."); });
+        logResult(Logger::Level::Error, "TLS_ERROR");
+        return {Outcome::Failed, UiMessage([] { return QObject::tr("Network error: TLS verification failed."); })};
     }
     if (status != 0 && status != 200) {
-        logResult("WARN", "UNEXPECTED_HTTP_STATUS", describeBody());
-        return UiMessage([status] { return QObject::tr("Unexpected HTTP response (%1).").arg(status); });
+        logResult(Logger::Level::Warning, "UNEXPECTED_HTTP_STATUS", describeBody());
+        return {Outcome::Failed, UiMessage([status] { return QObject::tr("Unexpected HTTP response (%1).").arg(status); })};
+    }
+    if (response.networkError == QNetworkReply::TimeoutError) {
+        logResult(Logger::Level::Warning, "TIMEOUT");
+        if (reactivation)
+            return {Outcome::Failed, UiMessage([] { return tr("The licence reactivation timed out."); })};
+        return {Outcome::Failed, UiMessage([] { return tr("The online licence check timed out."); })};
     }
     if (response.networkError != QNetworkReply::NoError) {
-        logResult("ERROR", "NETWORK_ERROR", QStringLiteral("; networkError=%1").arg(static_cast<int>(response.networkError)));
-        return UiMessage([code = static_cast<int>(response.networkError)] {
+        logResult(Logger::Level::Error, "NETWORK_ERROR", QStringLiteral("; networkError=%1").arg(static_cast<int>(response.networkError)));
+        return {Outcome::Failed, UiMessage([code = static_cast<int>(response.networkError)] {
             return QObject::tr("Network error during licence check (Qt error code: %1).").arg(code);
-        });
+        })};
     }
 
     // A kapcsolat- és HTTP-hibák kezelése után csak az első sor ismert licencjelzéseit értelmezzük.
     const auto lineEnd = body.indexOf('\n');
     const auto line = body.first(lineEnd < 0 ? body.size() : lineEnd).trimmed();
-    if (line.contains("LICENCE_OK")) {
-        logResult("INFO", "LICENCE_OK");
-        return UiMessage([] { return QObject::tr("LICENCE_OK – The licence is valid."); });
+    if (reactivation) {
+        const bool activated = line.contains("LICENCE_ACTIVATION_OK");
+        const bool registered = line.contains("LICENCE_REGISTRATION_OK");
+        if (activated || registered || line.contains("LICENCE_OK")) {
+            const auto separator = line.indexOf('-');
+            const auto code = (activated || registered) && separator >= 0
+                ? QString::fromUtf8(line.mid(separator + 1).trimmed()) : QString();
+            if (code.isEmpty()) {
+                logResult(Logger::Level::Warning, "MISSING_ACTIVATION_SERVER_CODE");
+                return {Outcome::Failed, UiMessage([] { return tr("The reactivation response did not contain a new server code."); })};
+            }
+            logResult(Logger::Level::Info, activated ? "LICENCE_ACTIVATION_OK" : "LICENCE_REGISTRATION_OK");
+            return {Outcome::Valid, UiMessage([] { return tr("The licence key was reactivated."); }), code};
+        }
+    } else if (line.contains("LICENCE_OK")) {
+        logResult(Logger::Level::Info, "LICENCE_OK");
+        return {Outcome::Valid, UiMessage([] { return QObject::tr("LICENCE_OK – The licence is valid."); })};
     }
 
     if (line.contains("SERVER_CODE_INVALID")) {
-        logResult("WARN", line.contains("LICENCE_SERVER_CODE_INVALID")
+        logResult(Logger::Level::Warning, line.contains("LICENCE_SERVER_CODE_INVALID")
                               ? "LICENCE_SERVER_CODE_INVALID" : "SERVER_CODE_INVALID");
-        return UiMessage([] {
+        return {Outcome::Failed, UiMessage([] {
             return QObject::tr("The server verification code for the local licence is invalid (SERVER_CODE_INVALID).");
-        });
+        })};
     }
 
     constexpr const char *errors[] = {
@@ -294,17 +476,105 @@ UiMessage LicenceManager::processResponse(const WebCommunication::Response &resp
     };
     for (const auto *error : errors) {
         if (line.contains(error)) {
-            logResult("WARN", error);
-            return UiMessage([error] { return QObject::tr("Licence server error: %1.").arg(QString::fromLatin1(error)); });
+            logResult(Logger::Level::Warning, error);
+            return {Outcome::Failed, UiMessage([error] {
+                return QObject::tr("Licence server error: %1.").arg(QString::fromLatin1(error));
+            })};
         }
     }
-    logResult("WARN", "UNEXPECTED_RESPONSE", describeBody());
-    return UiMessage([] { return QObject::tr("Unexpected response from the licence server."); });
+    logResult(Logger::Level::Warning, "UNEXPECTED_RESPONSE", describeBody());
+    return {Outcome::Failed, UiMessage([] { return QObject::tr("Unexpected response from the licence server."); })};
 }
 
-// 5. Jelzi az eredményt, majd újra engedélyezi a hálózati műveleteket.
-void LicenceManager::finishOnline(const UiMessage &message)
+// Az alapértéket mindig a helyi adatbázisból olvassuk. Hibás értékkel nem írjuk felül a számlálót.
+bool LicenceManager::resetCounter(const QString &source, const QString &target)
 {
-    emit onlineFinished(message);
+    bool valid = false;
+    int value = 0;
+    {
+        // A két azonosító kizárólag az alábbi, belső hívások állandóiból érkezik.
+        auto query = database.executeSelect(QStringLiteral("SELECT value FROM settings WHERE identifier = '%1'").arg(source));
+        if (query.isActive() && query.next())
+            value = query.value(0).toInt(&valid);
+    }
+    if (!valid) {
+        logger.write(Logger::Level::Error, "LicenceManager", QStringLiteral("Cannot read integer setting %1.").arg(source));
+        return false;
+    }
+    const bool saved = database.executeNonQuery(QStringLiteral(
+        "UPDATE settings SET value = %1 WHERE identifier = '%2'").arg(value).arg(target));
+    if (saved)
+        logger.write(Logger::Level::Info, "LicenceManager", QStringLiteral("Reset %1 to %2.").arg(target).arg(value));
+    return saved;
+}
+
+// Siker esetén előbb a licencrekordot írjuk, majd külön megkíséreljük a számlálók visszaállítását.
+// A WebSync hibaágában az ellenőrzési számláló visszaállítása megelőzi az UNVALIDATED írást.
+bool LicenceManager::applyOnlineResult(const Licence &licence, const OnlineResult &result, Trigger trigger)
+{
+    if (licence.id <= 1 || !openDatabase().isEmpty())
+        return false;
+
+    const bool reactivation = trigger == Trigger::Reactivation;
+    const auto resetCheckCounter = [this] {
+        return resetCounter(QStringLiteral("LICENCE_CHECK"), QStringLiteral("LICENCE_CHECK_COUNTER"));
+    };
+    bool licenceSaved = false;
+    bool countersSaved = false;
+    if (result.outcome == Outcome::Valid) {
+        // A szervertől kapott kód és a kérésben küldött klienskód hexadecimális adatmezőként kerül az SQL-be.
+        QString codes;
+        if (reactivation) {
+            codes = QStringLiteral("Act = CONVERT(X'%1' USING utf8mb4), Cod = CONVERT(X'%2' USING utf8mb4), ")
+                .arg(QString::fromLatin1(result.serverCode.toUtf8().toHex()),
+                     QString::fromLatin1(licence.clientCode.toUtf8().toHex()));
+        }
+        licenceSaved = database.executeNonQuery(QStringLiteral(
+            "UPDATE licences SET %1lastValidated = '%2', type = 'VALIDATED', active = 1, archive = 'MOD' WHERE licenceId = %3")
+            .arg(codes, QDate::currentDate().toString(Qt::ISODate)).arg(licence.id));
+        countersSaved = resetCheckCounter() && resetCounter(QStringLiteral("LICENCE_WORKTIME"),
+                                                            QStringLiteral("LICENCE_WORKTIME_COUNTER"));
+    } else if (reactivation) {
+        licenceSaved = database.executeNonQuery(QStringLiteral(
+            "UPDATE licences SET type = 'INVALID' WHERE licenceId = %1").arg(licence.id));
+        countersSaved = true; // Reaktiválási hiba esetén a WebSync nem ír számlálót.
+    } else {
+        countersSaved = resetCheckCounter();
+        if (countersSaved)
+            licenceSaved = database.executeNonQuery(QStringLiteral(
+                "UPDATE licences SET type = 'UNVALIDATED' WHERE licenceId = %1").arg(licence.id));
+    }
+    database.close();
+    if (licenceSaved)
+        logger.write(Logger::Level::Info, "LicenceManager", result.outcome == Outcome::Valid
+                     ? QStringLiteral("Local licence status set to VALIDATED.")
+                     : (reactivation ? QStringLiteral("Local licence status set to INVALID.")
+                                     : QStringLiteral("Local licence status set to UNVALIDATED.")));
+    return licenceSaved && countersSaved;
+}
+
+// 5. Ugyanazt a helyi utófeldolgozást használja a kézi és az automatikus ellenőrzés.
+void LicenceManager::completeOnline(const Licence &licence, const OnlineResult &result, Trigger trigger)
+{
+    const bool saved = applyOnlineResult(licence, result, trigger);
+    auto message = result.message;
+    if (!saved) {
+        logger.write(Logger::Level::Error, "LicenceManager", QStringLiteral("Local updates after the licence request were incomplete."));
+        message = UiMessage([original = result.message] {
+            return tr("%1 The local licence data could not be fully updated.").arg(original.text());
+        });
+    }
+    refreshLocalLicence();
+    logger.write(Logger::Level::Debug, "LicenceManager", QStringLiteral("Reading licence counter after licence request."));
+    readLicenceCheckCounter(false);
+    finishOnline(message, trigger);
+}
+
+// Az előkészítési hibák és a befejezett műveletek ugyanitt oldják fel a foglaltságot.
+void LicenceManager::finishOnline(const UiMessage &message, Trigger trigger)
+{
+    onlineBusy = false;
+    emit onlineFinished(trigger == Trigger::Reactivation
+        ? UiMessage([message] { return tr("Licence reactivation: %1").arg(message.text()); }) : message);
     emit networkBusyChanged(false);
 }

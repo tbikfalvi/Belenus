@@ -7,6 +7,7 @@
 #include "usermanager.h"
 
 #include "database.h"
+#include "logger.h"
 
 #include <QByteArray>
 #include <QCryptographicHash>
@@ -20,7 +21,7 @@ constexpr auto legacyRootDigest = "7c01fcbe9cab6ae14c98c76cf943a7b2be6a7922";
 
 } // namespace
 
-UserManager::UserManager(DatabaseManager &database) : database(database)
+UserManager::UserManager(DatabaseManager &database, Logger &logger) : database(database), logger(logger)
 {
 }
 
@@ -64,6 +65,9 @@ bool UserManager::login(const QString &name, const QString &password)
     group = candidate.isEmpty() ? Group::Anonymous
                                 : authenticate(candidate, QCryptographicHash::hash(password.toLatin1(), QCryptographicHash::Sha1).toHex());
     currentUser = isLoggedIn() ? candidate : QString();
+    // A hitelesítésből csak az eredményt naplózzuk, nevet és jelszót nem.
+    logger.write(isLoggedIn() ? Logger::Level::Info : Logger::Level::Warning, "UserManager",
+                 isLoggedIn() ? QStringLiteral("Sign-in succeeded.") : QStringLiteral("Sign-in failed."));
     emit sessionChanged();
     return isLoggedIn();
 }
@@ -74,6 +78,7 @@ void UserManager::logout()
         return;
     group = Group::Anonymous;
     currentUser.clear();
+    logger.write(Logger::Level::Info, "UserManager", QStringLiteral("User signed out."));
     emit sessionChanged();
 }
 

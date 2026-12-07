@@ -25,14 +25,14 @@ QString LanguageManager::selectedLanguage() const
                                         .filePath(QStringLiteral("../Belenus/lang/languages.inf")));
     QFile file(path);
     if (!file.open(QIODevice::ReadOnly)) {
-        logger.write("WARN", QStringLiteral("Cannot read language configuration %1: %2. Using English.")
+        logger.write(Logger::Level::Warning, "LanguageManager", QStringLiteral("Cannot read language configuration %1: %2. Using English.")
                                  .arg(path, file.errorString()));
         return QStringLiteral("en");
     }
 
     QXmlStreamReader xml(&file);
     if (!xml.readNextStartElement() || xml.qualifiedName() != QStringLiteral("languages")) {
-        logger.write("WARN", QStringLiteral("Invalid language configuration root in %1. Using English.").arg(path));
+        logger.write(Logger::Level::Warning, "LanguageManager", QStringLiteral("Invalid language configuration root in %1. Using English.").arg(path));
         return QStringLiteral("en");
     }
 
@@ -52,18 +52,18 @@ QString LanguageManager::selectedLanguage() const
     while (!xml.atEnd())
         xml.readNext();
     if (xml.hasError() || file.error() != QFileDevice::NoError) {
-        logger.write("WARN", QStringLiteral("Invalid or unreadable language configuration %1 (line %2). Using English.")
+        logger.write(Logger::Level::Warning, "LanguageManager", QStringLiteral("Invalid or unreadable language configuration %1 (line %2). Using English.")
                                  .arg(path).arg(xml.lineNumber()));
         return QStringLiteral("en");
     }
     if (activeCount != 1 || language.isEmpty()) {
-        logger.write("WARN", QStringLiteral("No unambiguous active language in %1. Using English.").arg(path));
+        logger.write(Logger::Level::Warning, "LanguageManager", QStringLiteral("No unambiguous active language in %1. Using English.").arg(path));
         return QStringLiteral("en");
     }
     if (language == QStringLiteral("hu") || language == QStringLiteral("en"))
         return language;
 
-    logger.write("WARN", QStringLiteral("Unsupported active language in %1. Using English.").arg(path));
+    logger.write(Logger::Level::Warning, "LanguageManager", QStringLiteral("Unsupported active language in %1. Using English.").arg(path));
     return QStringLiteral("en");
 }
 
@@ -105,7 +105,7 @@ bool LanguageManager::setLanguage(const QString &language)
         return true;
     }
 
-    logger.write("WARN", QStringLiteral("Could not install translation %1.").arg(catalog));
+    logger.write(Logger::Level::Warning, "LanguageManager", QStringLiteral("Could not install translation %1.").arg(catalog));
     if (language == QStringLiteral("en")) {
         // Angol katalógus nélkül is az angol forrásszövegek jelennek meg.
         if (translator)

@@ -16,6 +16,10 @@
             <translation>Bejelentkezés</translation>
         </message>
         <message>
+            <source>Current session log</source>
+            <translation>Aktuális futás naplója</translation>
+        </message>
+        <message>
             <source>Exit</source>
             <translation>Kilépés</translation>
         </message>
@@ -172,16 +176,8 @@
             <translation>Klienskód:</translation>
         </message>
         <message>
-            <source>Validation countdown:</source>
-            <translation>Ellenőrzésig hátralévő idő:</translation>
-        </message>
-        <message>
-            <source>Refresh countdown</source>
-            <translation>Számláló frissítése</translation>
-        </message>
-        <message>
-            <source>Licence check …</source>
-            <translation>Licencellenőrzés …</translation>
+            <source>Refresh licence check timing</source>
+            <translation>Licencellenőrzési idő frissítése</translation>
         </message>
         <message>
             <source>Licence actions</source>
@@ -204,8 +200,8 @@
             <translation>Meglévő licenckulcs cseréje</translation>
         </message>
         <message>
-            <source>Online licence check</source>
-            <translation>Online licencellenőrzés</translation>
+            <source>Immediate licence check</source>
+            <translation>Azonnali liszensz ellenőrzés</translation>
         </message>
         <message>
             <source>No check has been run yet.</source>
@@ -214,6 +210,46 @@
     </context>
     <context>
         <name>MainWindow</name>
+        <message>
+            <source>No check scheduled</source>
+            <translation>Nincs ütemezett ellenőrzés</translation>
+        </message>
+        <message>
+            <source>Time until licence check is unavailable.</source>
+            <translation>A hátralévő idő nem állapítható meg.</translation>
+        </message>
+        <message>
+            <source>Licence check required</source>
+            <translation>Licencellenőrzés szükséges</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n hour(s)</source>
+            <translation>
+                <numerusform>%n óra</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n minute(s)</source>
+            <translation>
+                <numerusform>%n perc</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Next licence check: in %1</source>
+            <translation>Következő licencellenőrzés: %1 múlva</translation>
+        </message>
+        <message>
+            <source>Next database check: %1</source>
+            <translation>Következő adatbázis-ellenőrzés: %1</translation>
+        </message>
+        <message>
+            <source>The synchronization intervals were saved.</source>
+            <translation>A szinkronizálási időközök mentve.</translation>
+        </message>
+        <message>
+            <source>Could not save the synchronization intervals.</source>
+            <translation>A szinkronizálási időközök mentése sikertelen.</translation>
+        </message>
         <message>
             <source>&lt;no user signed in&gt;</source>
             <translation>&lt;nincs bejelentkezett felhasználó&gt;</translation>
@@ -269,6 +305,10 @@
         <message>
             <source>The server check did not start.</source>
             <translation>A szerver ellenőrzése nem indult el.</translation>
+        </message>
+        <message>
+            <source>Reactivating current licence key…</source>
+            <translation>A jelenlegi licenckulcs újraaktiválása…</translation>
         </message>
         <message>
             <source>Checking licence online…</source>
@@ -362,6 +402,10 @@
             <translation>Nincs éles licencrekord (licenceId &gt; 1).</translation>
         </message>
         <message>
+            <source>No licence record was found.</source>
+            <translation>Nem található licencrekord.</translation>
+        </message>
+        <message>
             <source>Database error while reading the server address%1.</source>
             <translation>Adatbázishiba a szervercím lekérdezésekor%1.</translation>
         </message>
@@ -417,8 +461,36 @@
     <context>
         <name>LicenceManager</name>
         <message>
+            <source>The licence reactivation timed out.</source>
+            <translation>A licenc újraaktiválása túllépte az időkorlátot.</translation>
+        </message>
+        <message>
+            <source>The reactivation response did not contain a new server code.</source>
+            <translation>Az újraaktiválási válasz nem tartalmazott új szerverkódot.</translation>
+        </message>
+        <message>
+            <source>The licence key was reactivated.</source>
+            <translation>A licenckulcs újraaktiválása sikerült.</translation>
+        </message>
+        <message>
+            <source>Licence reactivation: %1</source>
+            <translation>Licenc újraaktiválása: %1</translation>
+        </message>
+        <message>
             <source>Token request: %1</source>
             <translation>Tokenkérés: %1</translation>
+        </message>
+        <message>
+            <source>The current licence status does not allow automatic validation.</source>
+            <translation>A jelenlegi licencállapot mellett nem indítható automatikus ellenőrzés.</translation>
+        </message>
+        <message>
+            <source>The online licence check timed out.</source>
+            <translation>Az online licencellenőrzés túllépte az időkorlátot.</translation>
+        </message>
+        <message>
+            <source>%1 The local licence data could not be fully updated.</source>
+            <translation>%1 A helyi licencadatok frissítése nem sikerült teljesen.</translation>
         </message>
     </context>
     <context>

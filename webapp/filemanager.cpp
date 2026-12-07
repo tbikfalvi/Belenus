@@ -49,14 +49,14 @@ QByteArray FileManager::loadWindowGeometry(Logger &logger) const
 {
     const auto directory = windowSettingsDirectory();
     if (directory.isEmpty()) {
-        logger.write("WARN", QStringLiteral("Local application data path unavailable; window geometry not restored."));
+        logger.write(Logger::Level::Warning, "FileManager", QStringLiteral("Local application data path unavailable; window geometry not restored."));
         return {};
     }
 
     QSettings settings(QDir(directory).filePath(QStringLiteral("window.ini")), QSettings::IniFormat);
     const auto geometry = settings.value(geometryKey).toByteArray();
     if (settings.status() != QSettings::NoError) {
-        logger.write("WARN", QStringLiteral("Could not read window.ini (QSettings status %1).").arg(settings.status()));
+        logger.write(Logger::Level::Warning, "FileManager", QStringLiteral("Could not read window.ini (QSettings status %1).").arg(settings.status()));
         return {};
     }
     return geometry;
@@ -69,7 +69,7 @@ void FileManager::saveWindowGeometry(const QByteArray &geometry, Logger &logger)
         return;
     const auto directory = windowSettingsDirectory();
     if (directory.isEmpty() || !QDir().mkpath(directory)) {
-        logger.write("ERROR", QStringLiteral("Could not prepare the local directory for window.ini."));
+        logger.write(Logger::Level::Error, "FileManager", QStringLiteral("Could not prepare the local directory for window.ini."));
         return;
     }
 
@@ -77,5 +77,5 @@ void FileManager::saveWindowGeometry(const QByteArray &geometry, Logger &logger)
     settings.setValue(geometryKey, geometry);
     settings.sync();
     if (settings.status() != QSettings::NoError)
-        logger.write("ERROR", QStringLiteral("Could not save window.ini (QSettings status %1).").arg(settings.status()));
+        logger.write(Logger::Level::Error, "FileManager", QStringLiteral("Could not save window.ini (QSettings status %1).").arg(settings.status()));
 }

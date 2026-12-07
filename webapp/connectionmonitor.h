@@ -10,9 +10,11 @@
 
 #include <QTimer>
 #include <QUrl>
+#include <optional>
 
 class WebCommunication;
 class ApplicationSettings;
+class Logger;
 
 // A helyi adatbázist és a távoli HTTPS-szervert rendszeresen, üzleti művelet nélkül ellenőrzi.
 // A DatabaseManager és a WebCommunication eredményét a főablaknak és a tálcaikonnak jelzi.
@@ -20,7 +22,7 @@ class ConnectionMonitor : public QObject {
     Q_OBJECT
 
 public:
-    ConnectionMonitor(DatabaseManager &database, WebCommunication &web, ApplicationSettings &settings);
+    ConnectionMonitor(DatabaseManager &database, WebCommunication &web, ApplicationSettings &settings, Logger &logger);
     void start();
     void stop();
     void setManualBusy(bool busy);
@@ -40,6 +42,8 @@ private:
     DatabaseManager &database;
     WebCommunication &web;
     ApplicationSettings &settings;
+    Logger &logger;
+    std::optional<bool> lastServerProbeOk;
     QTimer timer;
     QUrl lastServer;
     bool manualBusy = false;

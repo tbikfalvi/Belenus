@@ -77,23 +77,25 @@ UiMessage DatabaseManager::driverMessage() const
 DatabaseManager::Status DatabaseManager::open()
 {
     if (!driverAvailable()) {
-        logger.write("ERROR", QStringLiteral("Database connection unavailable; QMYSQL did not load"));
+        logger.write(Logger::Level::Error, "DatabaseManager", QStringLiteral("Database connection unavailable; QMYSQL did not load"));
         return Status::DriverUnavailable;
     }
     if (connection.isOpen())
         return Status::Connected;
     if (!connection.open()) {
-        logger.write("ERROR", QStringLiteral("Database connection failed%1").arg(errorCodeSuffix(connection.lastError())));
+        logger.write(Logger::Level::Error, "DatabaseManager", QStringLiteral("Database connection failed%1").arg(errorCodeSuffix(connection.lastError())));
         return Status::OpenFailed;
     }
-    logger.write("INFO", QStringLiteral("Database connection opened"));
+    logger.write(Logger::Level::Debug, "DatabaseManager", QStringLiteral("Database connection opened"));
     return Status::Connected;
 }
 
 void DatabaseManager::close()
 {
-    if (connection.isOpen())
+    if (connection.isOpen()) {
         connection.close();
+        logger.write(Logger::Level::Debug, "DatabaseManager", QStringLiteral("Database connection closed."));
+    }
 }
 
 // A felület részletes diagnosztikája. A naplóba csak numerikus hibakód kerül.
@@ -131,8 +133,9 @@ QSqlQuery DatabaseManager::execute(const QString &sql)
     if (open() != Status::Connected)
         return QSqlQuery();
     QSqlQuery query(connection);
+    logger.write(Logger::Level::Debug, "DatabaseManager", QStringLiteral("Executing SQL statement."));
     if (!query.exec(sql))
-        logger.write("ERROR", QStringLiteral("Database query failed%1").arg(errorCodeSuffix(query.lastError())));
+        logger.write(Logger::Level::Error, "DatabaseManager", QStringLiteral("Database query failed%1").arg(errorCodeSuffix(query.lastError())));
     return query;
 }
 

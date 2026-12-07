@@ -29,7 +29,7 @@
      <property name="title">
       <string/>
      </property>
-     <layout class="QHBoxLayout" name="headingLayout" stretch="0,0,1,0">
+     <layout class="QHBoxLayout" name="headingLayout" stretch="0,0,1,0,0">
       <item>
        <widget class="QLabel" name="brandIcon">
         <property name="minimumSize">
@@ -76,6 +76,29 @@
          </size>
         </property>
        </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="sessionLogButton">
+        <property name="toolTip">
+         <string>Current session log</string>
+        </property>
+        <property name="accessibleName">
+         <string>Current session log</string>
+        </property>
+        <property name="icon">
+         <iconset resource="webapp.qrc">
+          <normaloff>:/icons/35x35_import.png</normaloff>:/icons/35x35_import.png</iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>35</width>
+          <height>35</height>
+         </size>
+        </property>
+        <property name="autoDefault">
+         <bool>false</bool>
+        </property>
+       </widget>
       </item>
       <item>
        <widget class="QPushButton" name="exitButton">
@@ -141,6 +164,16 @@
       <widget class="QPushButton" name="sessionButton">
        <property name="text">
         <string>Sign in</string>
+       </property>
+       <property name="icon">
+        <iconset resource="webapp.qrc">
+         <normaloff>:/icons/ok.png</normaloff>:/icons/ok.png</iconset>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>20</width>
+         <height>20</height>
+        </size>
        </property>
        <property name="autoDefault">
         <bool>false</bool>
@@ -639,59 +672,6 @@
              </layout>
             </item>
             <item>
-             <layout class="QHBoxLayout" name="salesIntervalLayout">
-              <item>
-               <widget class="QLabel" name="salesIntervalLabel">
-                <property name="text">
-                 <string>Retrieve online card sales every</string>
-                </property>
-                <property name="textFormat">
-                 <enum>Qt::TextFormat::PlainText</enum>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLineEdit" name="salesInterval">
-                <property name="enabled">
-                 <bool>false</bool>
-                </property>
-                <property name="maximumSize">
-                 <size>
-                  <width>38</width>
-                  <height>24</height>
-                 </size>
-                </property>
-                <property name="text">
-                 <string notr="true">60</string>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLabel" name="salesIntervalUnit">
-                <property name="text">
-                 <string>seconds</string>
-                </property>
-                <property name="textFormat">
-                 <enum>Qt::TextFormat::PlainText</enum>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <spacer name="salesIntervalSpace">
-                <property name="orientation">
-                 <enum>Qt::Orientation::Horizontal</enum>
-                </property>
-                <property name="sizeHint" stdset="0">
-                 <size>
-                  <width>12</width>
-                  <height>12</height>
-                 </size>
-                </property>
-               </spacer>
-              </item>
-             </layout>
-            </item>
-            <item>
              <layout class="QHBoxLayout" name="mailIntervalLayout">
               <item>
                <widget class="QLabel" name="mailIntervalLabel">
@@ -745,6 +725,59 @@
              </layout>
             </item>
             <item>
+             <layout class="QHBoxLayout" name="salesIntervalLayout">
+              <item>
+               <widget class="QLabel" name="salesIntervalLabel">
+                <property name="text">
+                 <string>Retrieve online card sales every</string>
+                </property>
+                <property name="textFormat">
+                 <enum>Qt::TextFormat::PlainText</enum>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="salesInterval">
+                <property name="enabled">
+                 <bool>false</bool>
+                </property>
+                <property name="maximumSize">
+                 <size>
+                  <width>38</width>
+                  <height>24</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string notr="true">60</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="salesIntervalUnit">
+                <property name="text">
+                 <string>seconds</string>
+                </property>
+                <property name="textFormat">
+                 <enum>Qt::TextFormat::PlainText</enum>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="salesIntervalSpace">
+                <property name="orientation">
+                 <enum>Qt::Orientation::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>12</width>
+                  <height>12</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+             </layout>
+            </item>
+            <item>
              <layout class="QHBoxLayout" name="logLevelRow">
               <item>
                <widget class="QLabel" name="logLevelLabel">
@@ -770,6 +803,18 @@
                <widget class="QSlider" name="logLevel">
                 <property name="enabled">
                  <bool>false</bool>
+                </property>
+                <property name="minimum">
+                 <number>1</number>
+                </property>
+                <property name="maximum">
+                 <number>5</number>
+                </property>
+                <property name="pageStep">
+                 <number>1</number>
+                </property>
+                <property name="value">
+                 <number>5</number>
                 </property>
                 <property name="orientation">
                  <enum>Qt::Orientation::Horizontal</enum>
@@ -1125,6 +1170,9 @@
               </item>
               <item row="3" column="1">
                <widget class="QLineEdit" name="localServerCode">
+                <property name="enabled">
+                 <bool>false</bool>
+                </property>
                 <property name="readOnly">
                  <bool>true</bool>
                 </property>
@@ -1142,41 +1190,24 @@
               </item>
               <item row="4" column="1">
                <widget class="QLineEdit" name="localClientCode">
+                <property name="enabled">
+                 <bool>false</bool>
+                </property>
                 <property name="readOnly">
                  <bool>true</bool>
                 </property>
                </widget>
               </item>
-              <item row="5" column="0">
-               <widget class="QLabel" name="counterLabel">
-                <property name="text">
-                 <string>Validation countdown:</string>
-                </property>
-                <property name="textFormat">
-                 <enum>Qt::TextFormat::PlainText</enum>
-                </property>
-               </widget>
-              </item>
-              <item row="5" column="1">
-               <widget class="QLineEdit" name="counter">
-                <property name="enabled">
-                 <bool>false</bool>
-                </property>
-                <property name="text">
-                 <string/>
-                </property>
-               </widget>
-              </item>
-              <item row="5" column="2">
+              <item row="6" column="2">
                <widget class="QPushButton" name="counterRefresh">
                 <property name="enabled">
                  <bool>false</bool>
                 </property>
                 <property name="toolTip">
-                 <string>Refresh countdown</string>
+                 <string>Refresh licence check timing</string>
                 </property>
                 <property name="accessibleName">
-                 <string>Refresh countdown</string>
+                 <string>Refresh licence check timing</string>
                 </property>
                 <property name="text">
                  <string/>
@@ -1196,23 +1227,17 @@
                 </property>
                </widget>
               </item>
-              <item row="6" column="0">
-               <widget class="QLabel" name="scheduleLabel">
-                <property name="text">
-                 <string>Licence check …</string>
-                </property>
+              <item row="6" column="0" colspan="2">
+               <widget class="QLabel" name="schedule">
                 <property name="textFormat">
                  <enum>Qt::TextFormat::PlainText</enum>
                 </property>
                </widget>
               </item>
-              <item row="6" column="1">
-               <widget class="QLineEdit" name="schedule">
-                <property name="enabled">
-                 <bool>false</bool>
-                </property>
-                <property name="text">
-                 <string/>
+              <item row="7" column="0" colspan="2">
+               <widget class="QLabel" name="nextCounterRead">
+                <property name="textFormat">
+                 <enum>Qt::TextFormat::PlainText</enum>
                 </property>
                </widget>
               </item>
@@ -1357,7 +1382,7 @@
               <bool>true</bool>
              </property>
              <property name="text">
-              <string>Online licence check</string>
+              <string>Immediate licence check</string>
              </property>
              <property name="icon">
               <iconset resource="webapp.qrc">

@@ -12,6 +12,7 @@
 #include <QStringList>
 
 class DatabaseManager;
+class Logger;
 
 // A WebSync hitelesítését használja, és csak az aktuális futásra tartja meg a munkamenetet.
 class UserManager : public QObject {
@@ -21,7 +22,7 @@ public:
     // Az értékek a users.accGroup mezőnek és a régi GROUP_* sorrendnek felelnek meg.
     enum class Group { Anonymous = 0, Operator = 1, Administrator = 2, KiwiAdministrator = 3, SystemAdministrator = 4 };
 
-    explicit UserManager(DatabaseManager &database);
+    UserManager(DatabaseManager &database, Logger &logger);
     QStringList activeUserNames();
     bool login(const QString &name, const QString &password);
     void logout();
@@ -36,6 +37,7 @@ private:
     Group authenticate(const QString &name, const QByteArray &digest);
 
     DatabaseManager &database;
+    Logger &logger;
     Group group = Group::Anonymous;
     QString currentUser;
 };

@@ -19,23 +19,72 @@
 #include <QEvent>
 #include <QGuiApplication>
 #include <QHideEvent>
+#include <QIcon>
+#include <QIntValidator>
+#include <QLocale>
 #include <QPixmap>
 #include <QMessageBox>
+#include <QPlainTextEdit>
+#include <QScrollBar>
 #include <QScopedValueRollback>
 #include <QRegion>
 #include <QScreen>
 #include <QSignalBlocker>
 #include <QStyle>
+#include <QTextCursor>
+#include <QTextDocument>
 #include <QTimer>
 #include <QVariant>
+#include <QVBoxLayout>
+
+#include <limits>
 
 // A meglévő Designer-ablakot építi fel, majd beköti a műveleteket és visszajelzéseket.
-MainWindow::MainWindow(LicenceManager &licences, const Logger &logger, LanguageManager &languages,
+MainWindow::MainWindow(LicenceManager &licences, Logger &logger, LanguageManager &languages,
                        ApplicationSettings &settings, ConnectionMonitor &monitor, UserManager &users, bool showAtStartup)
     : ui(std::make_unique<Ui::WebAppWindow>()), languages(languages), users(users), settings(settings), logError(logger.error())
 {
     setWindowFlag(Qt::WindowMaximizeButtonHint);
     ui->setupUi(this);
+    // A WebSync csúszkája azonnal állítja a küszöböt. A mentés külön esemény.
+    ui->logLevel->setRange(int(Logger::Level::None), int(Logger::Level::Debug));
+    ui->logLevel->setValue(int(logger.level()));
+    ui->logLevelValue->setText(QString::fromLatin1(Logger::levelName(logger.level())));
+    connect(ui->logLevel, &QSlider::valueChanged, this, [this, &logger](int value) {
+        if (!this->users.has(UserManager::Group::Operator))
+            return;
+        const auto level = static_cast<Logger::Level>(value);
+        logger.setLevel(level);
+        const auto name = QString::fromLatin1(Logger::levelName(level));
+        ui->logLevelValue->setText(name);
+        logger.write(Logger::Level::Info, "MainWindow", QStringLiteral("Log level changed to %1.").arg(name));
+    });
+    // Az időközmezők másodpercben szerkesztik a beállításkezelőben tárolt értékeket.
+    const auto bindInterval = [this](QLineEdit *field, int ApplicationSettings::SyncIntervals::*member) {
+        field->setText(QString::number(this->settings.syncIntervals().*member));
+        auto *validator = new QIntValidator(1, std::numeric_limits<int>::max(), field);
+        auto locale = QLocale::c();
+        locale.setNumberOptions(QLocale::RejectGroupSeparator);
+        validator->setLocale(locale);
+        field->setValidator(validator);
+        connect(field, &QLineEdit::textEdited, this, [this, member](const QString &text) {
+            bool valid = false;
+            const int seconds = text.toInt(&valid);
+            if (!valid || seconds <= 0)
+                return;
+            auto intervals = this->settings.syncIntervals();
+            intervals.*member = seconds;
+            this->settings.setSyncIntervals(intervals);
+        });
+        const auto restoreValue = [this, field, member] {
+            field->setText(QString::number(this->settings.syncIntervals().*member));
+        };
+        connect(field, &QLineEdit::editingFinished, this, restoreValue);
+        connect(&this->users, &UserManager::sessionChanged, this, restoreValue);
+    };
+    bindInterval(ui->cardsInterval, &ApplicationSettings::SyncIntervals::cards);
+    bindInterval(ui->salesInterval, &ApplicationSettings::SyncIntervals::sales);
+    bindInterval(ui->mailInterval, &ApplicationSettings::SyncIntervals::mail);
     // Induláskor a tárolt címet mutatjuk. A figyelő később követi a külső változásokat.
     settings.refreshWebConnectionSettings(true);
     const auto &webSettings = settings.webConnectionSettings();
@@ -48,6 +97,7 @@ MainWindow::MainWindow(LicenceManager &licences, const Logger &logger, LanguageM
     connect(&monitor, &ConnectionMonitor::webSettingsRead, this, &MainWindow::readWebSettings);
     // A szerkeszthető lista belső mezője megtartja a korábbi névhosszkorlátot.
     ui->sessionUser->lineEdit()->setMaxLength(20);
+    ui->sessionUser->setEditText(settings.lastSignedInUser());
     connect(ui->sessionButton, &QPushButton::clicked, this, &MainWindow::authenticate);
     connect(ui->sessionPassword, &QLineEdit::returnPressed, this, &MainWindow::authenticate);
     // Az adatbázisból betöltött értéket mutatjuk. A bekötött mentés külön művelet lesz.
@@ -55,12 +105,19 @@ MainWindow::MainWindow(LicenceManager &licences, const Logger &logger, LanguageM
     // Csak a mentés gomb ír az adatbázisba; az aktuális ablak láthatósága nem változik.
     connect(ui->saveSettings, &QPushButton::clicked, this, [this, &settings] {
         saveWebServerAddress();
+        if (this->users.has(UserManager::Group::Operator))
+            settings.saveLogLevel();
         if (!this->users.has(UserManager::Group::Administrator))
             return;
-        const bool saved = settings.saveShowWindow(ui->showAtStartup->isChecked());
-        QMessageBox result(saved ? QMessageBox::Information : QMessageBox::Warning,
+        const bool savedStartup = settings.saveShowWindow(ui->showAtStartup->isChecked());
+        const bool savedIntervals = settings.saveSyncIntervals();
+        QString message = savedStartup ? tr("The startup setting was saved.") : tr("Could not save the startup setting.");
+        message += QLatin1Char('\n');
+        message += savedIntervals ? tr("The synchronization intervals were saved.")
+                                  : tr("Could not save the synchronization intervals.");
+        QMessageBox result(savedStartup && savedIntervals ? QMessageBox::Information : QMessageBox::Warning,
                            tr("Startup settings"),
-                           saved ? tr("The startup setting was saved.") : tr("Could not save the startup setting."),
+                           message,
                            QMessageBox::NoButton, this);
         result.addButton(tr("OK"), QMessageBox::AcceptRole);
         result.exec();
@@ -77,27 +134,64 @@ MainWindow::MainWindow(LicenceManager &licences, const Logger &logger, LanguageM
             syncLanguageSelection();
     });
 
-    // A helyi licencrekordot csak jogosult bejelentkezés után vagy kézi frissítéskor olvassuk.
-    const auto refresh = [this, &licences] {
-        resetLocalLicence();
-        licences.refreshLocalLicence();
-    };
+    // A kézi frissítés ugyanazt a helyi olvasást indítja, mint az első sikeres adatbázispróba.
+    const auto refresh = [&licences] { licences.refreshLocalLicence(); };
     connect(ui->exitButton, &QPushButton::clicked, this, &MainWindow::quitApplication);
+    connect(ui->sessionLogButton, &QPushButton::clicked, this, [this, &logger] {
+        if (!this->users.has(UserManager::Group::SystemAdministrator))
+            return;
+        if (!sessionLog) {
+            sessionLog = new QDialog(this, Qt::Window);
+            sessionLog->setWindowTitle(ui->sessionLogButton->toolTip());
+            sessionLog->resize(860, 500);
+            auto *layout = new QVBoxLayout(sessionLog);
+            auto *view = new QPlainTextEdit(sessionLog);
+            view->setReadOnly(true);
+            view->setLineWrapMode(QPlainTextEdit::NoWrap);
+            view->setPlainText(logger.sessionLines().join(QLatin1Char('\n')));
+            layout->addWidget(view);
+
+            // Az új sorokat külön szövegkurzorral fűzzük hozzá, megőrizve a nézet helyzetét.
+            connect(&logger, &Logger::lineAdded, view, [view](const QString &line) {
+                auto *vertical = view->verticalScrollBar();
+                auto *horizontal = view->horizontalScrollBar();
+                const int top = vertical->value();
+                const int left = horizontal->value();
+                QTextCursor end(view->document());
+                end.movePosition(QTextCursor::End);
+                if (!view->document()->isEmpty())
+                    end.insertBlock();
+                end.insertText(line);
+                vertical->setValue(top);
+                horizontal->setValue(left);
+            });
+        }
+        sessionLog->show();
+        sessionLog->raise();
+        sessionLog->activateWindow();
+    });
     connect(ui->databaseRefresh, &QPushButton::clicked, &monitor, &ConnectionMonitor::refreshDatabase);
     connect(ui->databaseRefresh, &QPushButton::clicked, this, &MainWindow::refreshUserNames);
     connect(ui->licenceRefresh, &QPushButton::clicked, this, refresh);
-    connect(ui->serverRefresh, &QPushButton::clicked, &licences, &LicenceManager::checkServer);
-    connect(ui->onlineButton, &QPushButton::clicked, this, [this, &licences] {
-        onlineResultVisible = true;
-        resetLocalLicence();
-        showOnlineMessage({});
-        licences.checkOnline();
+    connect(ui->counterRefresh, &QPushButton::clicked, &licences, &LicenceManager::refreshLicenceCheckCounter);
+    connect(&licences, &LicenceManager::licenceCounterChanged, this, [this](qint64 minutes, bool required, bool available) {
+        licenceCheckMinutes = available ? std::optional<qint64>(minutes) : std::nullopt;
+        licenceCheckRequired = required;
+        renderLicenceCheckSchedule();
     });
+    connect(&licences, &LicenceManager::nextLicenceCounterReadChanged, this, [this](const QDateTime &when) {
+        nextLicenceCounterRead = when;
+        renderNextLicenceCounterRead();
+    });
+    connect(ui->serverRefresh, &QPushButton::clicked, &licences, &LicenceManager::checkServer);
+    connect(ui->onlineButton, &QPushButton::clicked, &licences, &LicenceManager::checkOnline);
+    connect(ui->activateLicence, &QPushButton::clicked, &licences, &LicenceManager::reactivateCurrentLicence);
 
     // A licencmodul jeleiből külön jelenítjük meg a kapcsolat, a helyi licenc és az online eredmény állapotát.
     connect(&licences, &LicenceManager::databaseStatusChanged, this, &MainWindow::showDatabaseResult);
     connect(&licences, &LicenceManager::localLicenceRead, this, &MainWindow::showLocalLicence);
     connect(&licences, &LicenceManager::localLicenceReadFailed, this, [this](const UiMessage &message) {
+        resetLocalLicence();
         localMessage = message;
         ui->licenceStatus->setText(localMessage.text());
     });
@@ -109,16 +203,25 @@ MainWindow::MainWindow(LicenceManager &licences, const Logger &logger, LanguageM
     connect(&licences, &LicenceManager::serverCheckNotStarted, this, serverUnavailable);
     connect(&licences, &LicenceManager::serverTokenResult, this, &MainWindow::showServerResult);
     connect(&licences, &LicenceManager::networkBusyChanged, this, &MainWindow::setNetworkBusy);
+    // Mindkét indítás eredményét ugyanazon a fülön mutatjuk, ablaknyitás vagy fülváltás nélkül.
     connect(&licences, &LicenceManager::onlineStarted, this, [this] {
-        if (onlineResultVisible)
-            showOnlineMessage(UiMessage([] { return tr("Checking licence online…"); }));
+        showOnlineMessage(UiMessage([] { return tr("Checking licence online…"); }));
     });
-    connect(&licences, &LicenceManager::onlineFinished, this, [this](const UiMessage &message) {
-        if (onlineResultVisible)
-            showOnlineMessage(message);
+    connect(&licences, &LicenceManager::reactivationStarted, this, [this] {
+        showOnlineMessage(UiMessage([] { return tr("Reactivating current licence key…"); }));
     });
+    connect(&licences, &LicenceManager::onlineFinished, this, &MainWindow::showOnlineMessage);
     // Az automatikus próbák ugyanazokat a jelzőket használják, a HTTPS-próba idejére foglalva a kézi gombokat.
-    connect(&monitor, &ConnectionMonitor::databaseChecked, this, &MainWindow::showDatabaseResult);
+    connect(&monitor, &ConnectionMonitor::databaseChecked, this,
+            [this, refresh](DatabaseManager::Status status, const UiMessage &details) {
+        const bool wasConnected = databaseStatus == DatabaseManager::Status::Connected;
+        showDatabaseResult(status, details);
+        // Kapcsolatvesztéskor töröljük a régi adatokat. Az első sikeres és a helyreállt kapcsolat újraolvas.
+        if (status != DatabaseManager::Status::Connected)
+            resetLocalLicence();
+        else if (!wasConnected)
+            refresh();
+    });
     connect(&monitor, &ConnectionMonitor::serverChecked, this, &MainWindow::showServerResult);
     connect(&monitor, &ConnectionMonitor::serverUnavailable, this, serverUnavailable);
     connect(&monitor, &ConnectionMonitor::probeBusyChanged, this, [this](bool busy) {
@@ -126,9 +229,7 @@ MainWindow::MainWindow(LicenceManager &licences, const Logger &logger, LanguageM
         applyPermissions();
     });
     connect(&users, &UserManager::sessionChanged, this, [this, refresh] {
-        // A kijelentkezés a megjelenített érzékeny adatokat és az előző kérés eredményét is elrejti.
-        onlineResultVisible = false;
-        showOnlineMessage({});
+        // A kijelentkezés elrejti a licencfület. A háttérellenőrzés eredménye ott marad.
         resetLocalLicence();
         renderSession();
         applyPermissions();
@@ -172,7 +273,7 @@ void MainWindow::saveWebServerAddress()
     settings.saveWebServerAddress(ui->serverAddress->text());
 }
 
-// A lista újratöltése nem választ ki felhasználót és megőrzi az esetleg beírt nevet.
+// A listából kiválasztja a mezőben lévő nevet, vagy megtartja szerkeszthető szövegként.
 void MainWindow::refreshUserNames()
 {
     if (users.isLoggedIn())
@@ -182,8 +283,10 @@ void MainWindow::refreshUserNames()
     const QSignalBlocker blocker(ui->sessionUser);
     ui->sessionUser->clear();
     ui->sessionUser->addItems(names);
-    ui->sessionUser->setCurrentIndex(-1);
-    ui->sessionUser->setEditText(typedName);
+    const int index = ui->sessionUser->findText(typedName, Qt::MatchExactly | Qt::MatchCaseSensitive);
+    ui->sessionUser->setCurrentIndex(index);
+    if (index < 0)
+        ui->sessionUser->setEditText(typedName);
 }
 
 // A gomb kijelentkezésre is szolgál. A jelszómezőt minden kísérlet után ürítjük.
@@ -203,6 +306,8 @@ void MainWindow::authenticate()
             warning.addButton(tr("OK"), QMessageBox::AcceptRole);
             warning.exec();
             ui->sessionPassword->setFocus();
+        } else {
+            settings.rememberSignedInUser();
         }
     }
     renderSession();
@@ -215,6 +320,8 @@ void MainWindow::renderSession()
     ui->sessionUser->setEnabled(!signedIn);
     ui->sessionPassword->setEnabled(!signedIn);
     ui->sessionButton->setText(signedIn ? tr("Sign out") : tr("Sign in"));
+    ui->sessionButton->setIcon(QIcon(signedIn ? QStringLiteral(":/icons/40x40_logout.png")
+                                             : QStringLiteral(":/icons/ok.png")));
 }
 
 // Csak a munkamenetben hitelesített név kerülhet a címsorba.
@@ -233,16 +340,27 @@ void MainWindow::applyPermissions()
     const bool licences = users.has(UserManager::Group::KiwiAdministrator);
     const bool networkIdle = !manualNetworkBusy && !backgroundNetworkBusy;
     ui->language->setEnabled(operate);
+    ui->logLevel->setEnabled(operate);
     ui->reloadLanguage->setEnabled(operate);
     ui->exitButton->setEnabled(operate);
+    const bool canViewSessionLog = users.has(UserManager::Group::SystemAdministrator);
+    ui->sessionLogButton->setVisible(canViewSessionLog);
+    if (!canViewSessionLog && sessionLog)
+        sessionLog->hide();
     ui->showAtStartup->setEnabled(settings);
+    ui->cardsInterval->setEnabled(settings);
+    ui->salesInterval->setEnabled(settings);
+    ui->mailInterval->setEnabled(settings);
     ui->serverAddress->setEnabled(licences);
     ui->serverRefresh->setEnabled(operate && networkIdle);
     if (!licences && ui->tabs->currentWidget() == ui->licenceTab)
         ui->tabs->setCurrentWidget(ui->statusTab);
     ui->tabs->setTabEnabled(ui->tabs->indexOf(ui->licenceTab), licences);
+    ui->localLicenceGroup->setVisible(licences);
     ui->licenceRefresh->setEnabled(licences);
+    ui->counterRefresh->setEnabled(licences);
     ui->onlineButton->setEnabled(licences && networkIdle);
+    ui->activateLicence->setEnabled(licences && networkIdle && localLicenceId > 1);
 }
 
 // Az első megjelenítés előtt a Qt állítja vissza a normál geometriát és az ablakállapotot.
@@ -251,7 +369,7 @@ void MainWindow::restoreWindowGeometry(const QByteArray &saved, Logger &logger)
     if (saved.isEmpty())
         return;
     if (!restoreGeometry(saved)) {
-        logger.write("WARN", QStringLiteral("Saved window geometry could not be restored; using the default placement."));
+        logger.write(Logger::Level::Warning, "MainWindow", QStringLiteral("Saved window geometry could not be restored; using the default placement."));
         return;
     }
 
@@ -394,6 +512,8 @@ void MainWindow::syncLanguageSelection()
 void MainWindow::retranslateWindow()
 {
     ui->retranslateUi(this);
+    if (sessionLog)
+        sessionLog->setWindowTitle(ui->sessionLogButton->toolTip());
     ui->sessionUser->lineEdit()->setPlaceholderText(ui->sessionUser->accessibleName());
     syncLanguageSelection();
     renderSession();
@@ -402,6 +522,8 @@ void MainWindow::retranslateWindow()
         ui->logStatus->setText(tr("Cannot open or write to webapp.log: %1").arg(logError));
     renderDatabaseStatus();
     renderServerStatus();
+    renderLicenceCheckSchedule();
+    renderNextLicenceCounterRead();
     if (!localMessage.isEmpty())
         ui->licenceStatus->setText(localMessage.text());
     if (!onlineMessage.isEmpty())
@@ -491,6 +613,8 @@ void MainWindow::showOnlineMessage(const UiMessage &message)
 
 void MainWindow::resetLocalLicence()
 {
+    localLicenceId = 0;
+    ui->activateLicence->setEnabled(false);
     ui->localSerial->clear();
     ui->localDate->clear();
     ui->localServerCode->clear();
@@ -499,9 +623,45 @@ void MainWindow::resetLocalLicence()
     ui->licenceStatus->setText(tr("Not loaded yet."));
 }
 
-// A betöltött rekord mezőit jeleníti meg, és külön jelzi az üres kulcsot.
+// Az utolsó sikeres adatbázis-olvasásból képez feliratot, valós idejű visszaszámlálás nélkül.
+void MainWindow::renderLicenceCheckSchedule()
+{
+    QString message;
+    if (!licenceCheckMinutes) {
+        message = tr("Time until licence check is unavailable.");
+    } else if (licenceCheckRequired) {
+        message = tr("Licence check required");
+    } else {
+        const int hours = int(*licenceCheckMinutes / 60);
+        const int minutes = int(*licenceCheckMinutes % 60);
+        QString duration;
+        if (hours > 0)
+            duration = tr("%n hour(s)", nullptr, hours);
+        if (minutes > 0) {
+            if (!duration.isEmpty())
+                duration += QLatin1Char(' ');
+            duration += tr("%n minute(s)", nullptr, minutes);
+        }
+        message = tr("Next licence check: in %1").arg(duration);
+    }
+    ui->schedule->setText(message);
+    ui->schedule->setToolTip(message);
+}
+
+// Az időzítő jelzését helyi időben mutatja. Nyelvváltáskor csak a felirat frissül.
+void MainWindow::renderNextLicenceCounterRead()
+{
+    const auto text = nextLicenceCounterRead.isValid()
+        ? tr("Next database check: %1").arg(nextLicenceCounterRead.toLocalTime().toString(QStringLiteral("HH:mm:ss")))
+        : tr("No check scheduled");
+    ui->nextCounterRead->setText(text);
+    ui->nextCounterRead->setToolTip(text);
+}
+
+// A LicenceManager jeléből a kódokat változtatás nélkül írja a meglévő mezőkbe.
 void MainWindow::showLocalLicence(const Licence &licence)
 {
+    localLicenceId = licence.id;
     ui->localSerial->setText(licence.serial);
     ui->localDate->setText(licence.checkedAt);
     ui->localServerCode->setText(licence.serverCode);
@@ -510,6 +670,7 @@ void MainWindow::showLocalLicence(const Licence &licence)
         return emptyKey ? tr("The local licence key is empty.") : localLicenceStatus(status);
     });
     ui->licenceStatus->setText(localMessage.text());
+    applyPermissions();
 }
 
 // A tárolt azonosítókat érintetlenül hagyja, csak az ismert állapotok feliratát fordítja.
