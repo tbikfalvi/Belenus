@@ -21,7 +21,7 @@
   </property>
   <property name="windowIcon">
    <iconset resource="webapp.qrc">
-    <normaloff>:/icons/websync.png</normaloff>:/icons/websync.png</iconset>
+    <normaloff>:/icons/webapp.png</normaloff>:/icons/webapp.png</iconset>
   </property>
   <layout class="QVBoxLayout" name="windowLayout">
    <item>
@@ -45,7 +45,7 @@
          </size>
         </property>
         <property name="pixmap">
-         <pixmap resource="webapp.qrc">:/icons/websync.png</pixmap>
+         <pixmap resource="webapp.qrc">:/icons/webapp.png</pixmap>
         </property>
         <property name="scaledContents">
          <bool>true</bool>

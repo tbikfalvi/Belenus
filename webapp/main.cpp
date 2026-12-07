@@ -20,6 +20,7 @@
 #include "webcommunication.h"
 
 #include <QApplication>
+#include <QIcon>
 #include <QTextStream>
 
 // A központi komponenseket a főablak előtt hozza létre, így azok tovább élnek az ablaknál.
@@ -30,6 +31,7 @@ int main(int argc, char *argv[])
     app.setOrganizationName(QStringLiteral("KiwiSun"));
     app.setApplicationName(QStringLiteral("BelenusWebApp"));
     app.setApplicationVersion(QStringLiteral(APPLICATION_VERSION_NUMBER));
+    app.setWindowIcon(QIcon(QStringLiteral(":/icons/webapp.png")));
 
     // A napló már az indulási beállítások és a modulok inicializálása előtt elérhető.
     Logger logger;

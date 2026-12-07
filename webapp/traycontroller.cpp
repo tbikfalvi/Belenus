@@ -81,9 +81,9 @@ QString TrayController::statusText(std::optional<bool> status)
 // A felhő összesített színe mellett balra az adatbázis, jobbra a szerver állapota látható.
 QIcon TrayController::statusIcon(std::optional<bool> database, std::optional<bool> server)
 {
-    const auto cloud = database == false || server == false ? QStringLiteral("websync_red")
-                     : database == true && server == true ? QStringLiteral("websync")
-                                                          : QStringLiteral("websync_yellow");
+    const auto cloud = database == false || server == false ? QStringLiteral("webapp_red")
+                     : database == true && server == true ? QStringLiteral("webapp")
+                                                          : QStringLiteral("webapp_yellow");
     QPixmap pixmap(32, 32);
     pixmap.fill(Qt::transparent);
     QPainter painter(&pixmap);

@@ -1,6 +1,7 @@
 QT += widgets network sql
 TEMPLATE = app
 TARGET = webapp
+win32:RC_ICONS = icons/webapp.ico
 CONFIG += release c++17 lrelease embed_translations
 CONFIG -= debug debug_and_release debug_and_release_target
 
