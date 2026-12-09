@@ -69,17 +69,23 @@ bool UserManager::login(const QString &name, const QString &password)
     logger.write(isLoggedIn() ? Logger::Level::Info : Logger::Level::Warning, "UserManager",
                  isLoggedIn() ? QStringLiteral("Sign-in succeeded.") : QStringLiteral("Sign-in failed."));
     emit sessionChanged();
+    if (isLoggedIn())
+        emit signedIn(currentUser);
     return isLoggedIn();
 }
 
-void UserManager::logout()
+// A kézi és az automatikus kijelentkezés ugyanazt a munkamenetet zárja le.
+void UserManager::logout(LogoutReason reason)
 {
     if (!isLoggedIn())
         return;
     group = Group::Anonymous;
     currentUser.clear();
-    logger.write(Logger::Level::Info, "UserManager", QStringLiteral("User signed out."));
+    logger.write(Logger::Level::Info, "UserManager", reason == LogoutReason::Inactivity
+                 ? QStringLiteral("User automatically signed out after 1 minute of inactivity.")
+                 : QStringLiteral("User signed out."));
     emit sessionChanged();
+    emit signedOut(reason);
 }
 
 UserManager::Group UserManager::authenticate(const QString &name, const QByteArray &digest)

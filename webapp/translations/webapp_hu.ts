@@ -211,6 +211,26 @@
     <context>
         <name>MainWindow</name>
         <message>
+            <source>Yes</source>
+            <translation>Igen</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Nem</translation>
+        </message>
+        <message>
+            <source>Save application settings</source>
+            <translation>Alkalmazásbeállítások mentése</translation>
+        </message>
+        <message>
+            <source>Could not save the web server address.</source>
+            <translation>A webszerver címének mentése sikertelen.</translation>
+        </message>
+        <message>
+            <source>Could not save the log level.</source>
+            <translation>A naplózási szint mentése sikertelen.</translation>
+        </message>
+        <message>
             <source>No check scheduled</source>
             <translation>Nincs ütemezett ellenőrzés</translation>
         </message>
@@ -502,6 +522,66 @@
     </context>
     <context>
         <name>TrayController</name>
+        <message>
+            <source>Logged-in user: %1</source>
+            <translation>Bejelentkezett felhasználó: %1</translation>
+        </message>
+        <message>
+            <source>The user has logged out.</source>
+            <translation>A felhasználó kijelentkezett.</translation>
+        </message>
+        <message>
+            <source>Automatically logged out due to inactivity.</source>
+            <translation>Automatikus kijelentkezés inaktivitás miatt.</translation>
+        </message>
+        <message>
+            <source>Database connection lost.</source>
+            <translation>Az adatbázis-kapcsolat megszakadt.</translation>
+        </message>
+        <message>
+            <source>Database connection restored.</source>
+            <translation>Az adatbázis-kapcsolat helyreállt.</translation>
+        </message>
+        <message>
+            <source>Web server connection lost.</source>
+            <translation>A webszerver-kapcsolat megszakadt.</translation>
+        </message>
+        <message>
+            <source>Web server connection restored.</source>
+            <translation>A webszerver-kapcsolat helyreállt.</translation>
+        </message>
+        <message>
+            <source>Automatic licence check successful. The licence is valid.</source>
+            <translation>Az automatikus licencellenőrzés sikeres. A licenc érvényes.</translation>
+        </message>
+        <message>
+            <source>Automatic licence check failed.</source>
+            <translation>Az automatikus licencellenőrzés sikertelen.</translation>
+        </message>
+        <message>
+            <source>The licence is invalid.</source>
+            <translation>A licenc érvénytelen.</translation>
+        </message>
+        <message>
+            <source>Licence check successful. The licence is valid.</source>
+            <translation>A licencellenőrzés sikeres. A licenc érvényes.</translation>
+        </message>
+        <message>
+            <source>Licence check failed.</source>
+            <translation>A licencellenőrzés sikertelen.</translation>
+        </message>
+        <message>
+            <source>Licence key reactivation successful.</source>
+            <translation>A licenckulcs újraaktiválása sikeres.</translation>
+        </message>
+        <message>
+            <source>Licence key reactivation failed.</source>
+            <translation>A licenckulcs újraaktiválása sikertelen.</translation>
+        </message>
+        <message>
+            <source>Settings saved successfully.</source>
+            <translation>A beállítások mentése sikeres.</translation>
+        </message>
         <message>
             <source>Not checked</source>
             <translation>Még nincs ellenőrizve</translation>

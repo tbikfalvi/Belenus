@@ -25,13 +25,16 @@ public:
     UserManager(DatabaseManager &database, Logger &logger);
     QStringList activeUserNames();
     bool login(const QString &name, const QString &password);
-    void logout();
+    enum class LogoutReason { Manual, Inactivity };
+    void logout(LogoutReason reason = LogoutReason::Manual);
     bool isLoggedIn() const;
     bool has(Group required) const;
     const QString &userName() const;
 
 signals:
     void sessionChanged();
+    void signedIn(const QString &name);
+    void signedOut(UserManager::LogoutReason reason);
 
 private:
     Group authenticate(const QString &name, const QByteArray &digest);

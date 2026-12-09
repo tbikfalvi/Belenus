@@ -300,6 +300,9 @@ public:
     void            setLicenceCheckEnabled( bool p_bLicenceCheckEnabled );
     bool            isLicenceCheckEnabled();
 
+    void            setWebAppFullname( const QString &p_qsWebAppFullname );
+    QString         getWebAppFullname() const;
+
 //void            setXXX( const QString &p_qsXXX );
 //QString         getXXX() const;
 //void            setXXX( const int p_nXXX );
@@ -420,6 +423,7 @@ private:
     bool            m_bLogFilesDeleteAllowed;
     bool            m_bSaveAdhocGuest;
     bool            m_bLicenceCheckEnabled;
+    QString         m_qsWebAppFullname;
 
     void init();
 };

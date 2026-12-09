@@ -22,7 +22,7 @@ public:
     Level level() const { return threshold; }
     void setLevel(Level level) { threshold = level; }
     bool open();
-    void write(Level level, const char *component, const QString &event);
+    void write(Level level, const char *component, const QString &event, const QString &sessionEvent = {});
     const QString &error() const;
     const QStringList &sessionLines() const { return lines; }
 

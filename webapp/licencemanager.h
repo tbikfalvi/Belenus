@@ -11,6 +11,7 @@
 
 #include <QObject>
 #include <QDateTime>
+#include <QSet>
 #include <QTimer>
 
 class FileManager;
@@ -34,6 +35,8 @@ class LicenceManager : public QObject {
     Q_OBJECT
 
 public:
+    enum class Notice { AutomaticSuccess, AutomaticFailure, ManualSuccess, ManualFailure,
+                        ReactivationSuccess, ReactivationFailure, Invalid };
     LicenceManager(DatabaseManager &database, WebCommunication &web, FileManager &files, Logger &logger,
                    const UserManager &users, const ApplicationSettings &settings);
     void startCounterMonitoring();
@@ -47,6 +50,7 @@ public slots:
     void refreshLicenceCheckCounter();
 
 signals:
+    void notificationRequested(LicenceManager::Notice notice);
     void databaseStatusChanged(DatabaseManager::Status status, const UiMessage &details);
     void localLicenceRead(const Licence &licence);
     void localLicenceReadFailed(const UiMessage &message);
@@ -74,13 +78,14 @@ private:
         Outcome outcome;
         UiMessage message;
         QString serverCode = {};
+        QString failureKey = {};
     };
 
     void startOnline(Trigger trigger);
     void requestLicenceToken(const QUrl &server, const Licence &licence, Trigger trigger);
     void sendLicenceRequest(const QUrl &server, const Licence &licence, const QString &token, Trigger trigger);
     OnlineResult processResponse(const WebCommunication::Response &response, Trigger trigger);
-    void finishOnline(const UiMessage &message, Trigger trigger);
+    void finishOnline(const UiMessage &message, Trigger trigger, bool success, const QString &failureKey = {});
     void completeOnline(const Licence &licence, const OnlineResult &result, Trigger trigger);
     bool applyOnlineResult(const Licence &licence, const OnlineResult &result, Trigger trigger);
     bool resetCounter(const QString &source, const QString &target);
@@ -100,5 +105,10 @@ private:
     QTimer licenceCounterTimer;
     QDateTime nextLicenceCounterRead;
     bool onlineBusy = false;
+    QSet<QString> reportedAutomaticFailures;
+    quint64 observedLicenceId = 0;
+    bool observedLicenceInvalid = false;
+    bool invalidDuringOperation = false;
+    bool counterWasDue = false;
     bool serverProbeBusy = false;
 };

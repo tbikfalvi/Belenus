@@ -23,7 +23,7 @@
    <item>
     <widget class="QTabWidget" name="tbwPreferences">
      <property name="currentIndex">
-      <number>6</number>
+      <number>0</number>
      </property>
      <widget class="QWidget" name="tab_General">
       <attribute name="title">
@@ -2086,7 +2086,7 @@ is different :</string>
             <item>
              <widget class="QCheckBox" name="chkWebSyncAutoStart">
               <property name="text">
-               <string>Auto start WebSync application</string>
+               <string>Auto start web synchronization application</string>
               </property>
              </widget>
             </item>
@@ -2102,6 +2102,37 @@ is different :</string>
                </size>
               </property>
              </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_47">
+            <item>
+             <widget class="QLabel" name="lblWebSyncLocation">
+              <property name="text">
+               <string>Application location :</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="ledWebSyncFilename">
+              <property name="enabled">
+               <bool>false</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="pbWebSyncDir">
+              <property name="maximumSize">
+               <size>
+                <width>30</width>
+                <height>16777215</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>...</string>
+              </property>
+             </widget>
             </item>
            </layout>
           </item>

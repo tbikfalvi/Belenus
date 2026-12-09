@@ -211,6 +211,26 @@
     <context>
         <name>MainWindow</name>
         <message>
+            <source>Yes</source>
+            <translation>Yes</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>No</translation>
+        </message>
+        <message>
+            <source>Save application settings</source>
+            <translation>Save application settings</translation>
+        </message>
+        <message>
+            <source>Could not save the web server address.</source>
+            <translation>Could not save the web server address.</translation>
+        </message>
+        <message>
+            <source>Could not save the log level.</source>
+            <translation>Could not save the log level.</translation>
+        </message>
+        <message>
             <source>No check scheduled</source>
             <translation>No check scheduled</translation>
         </message>
@@ -504,6 +524,66 @@
     </context>
     <context>
         <name>TrayController</name>
+        <message>
+            <source>Logged-in user: %1</source>
+            <translation>Logged-in user: %1</translation>
+        </message>
+        <message>
+            <source>The user has logged out.</source>
+            <translation>The user has logged out.</translation>
+        </message>
+        <message>
+            <source>Automatically logged out due to inactivity.</source>
+            <translation>Automatically logged out due to inactivity.</translation>
+        </message>
+        <message>
+            <source>Database connection lost.</source>
+            <translation>Database connection lost.</translation>
+        </message>
+        <message>
+            <source>Database connection restored.</source>
+            <translation>Database connection restored.</translation>
+        </message>
+        <message>
+            <source>Web server connection lost.</source>
+            <translation>Web server connection lost.</translation>
+        </message>
+        <message>
+            <source>Web server connection restored.</source>
+            <translation>Web server connection restored.</translation>
+        </message>
+        <message>
+            <source>Automatic licence check successful. The licence is valid.</source>
+            <translation>Automatic licence check successful. The licence is valid.</translation>
+        </message>
+        <message>
+            <source>Automatic licence check failed.</source>
+            <translation>Automatic licence check failed.</translation>
+        </message>
+        <message>
+            <source>The licence is invalid.</source>
+            <translation>The licence is invalid.</translation>
+        </message>
+        <message>
+            <source>Licence check successful. The licence is valid.</source>
+            <translation>Licence check successful. The licence is valid.</translation>
+        </message>
+        <message>
+            <source>Licence check failed.</source>
+            <translation>Licence check failed.</translation>
+        </message>
+        <message>
+            <source>Licence key reactivation successful.</source>
+            <translation>Licence key reactivation successful.</translation>
+        </message>
+        <message>
+            <source>Licence key reactivation failed.</source>
+            <translation>Licence key reactivation failed.</translation>
+        </message>
+        <message>
+            <source>Settings saved successfully.</source>
+            <translation>Settings saved successfully.</translation>
+        </message>
         <message>
             <source>Not checked</source>
             <translation>Not checked</translation>

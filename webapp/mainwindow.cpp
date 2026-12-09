@@ -14,6 +14,7 @@
 #include "usermanager.h"
 #include "ui_mainwindow.h"
 
+#include <QAbstractButton>
 #include <QCoreApplication>
 #include <QCloseEvent>
 #include <QEvent>
@@ -31,6 +32,7 @@
 #include <QScreen>
 #include <QSignalBlocker>
 #include <QStyle>
+#include <QStringList>
 #include <QTextCursor>
 #include <QTextDocument>
 #include <QTimer>
@@ -103,22 +105,27 @@ MainWindow::MainWindow(LicenceManager &licences, Logger &logger, LanguageManager
     // Az adatbázisból betöltött értéket mutatjuk. A bekötött mentés külön művelet lesz.
     ui->showAtStartup->setChecked(showAtStartup);
     // Csak a mentés gomb ír az adatbázisba; az aktuális ablak láthatósága nem változik.
-    connect(ui->saveSettings, &QPushButton::clicked, this, [this, &settings] {
-        saveWebServerAddress();
-        if (this->users.has(UserManager::Group::Operator))
-            settings.saveLogLevel();
-        if (!this->users.has(UserManager::Group::Administrator))
+    connect(ui->saveSettings, &QPushButton::clicked, this, [this, &settings, &logger] {
+        // A mentési műveletek sorrendje és jogosultsága megmarad. Egy közös eredményt jelenítünk meg.
+        QStringList errors;
+        if (!saveWebServerAddress())
+            errors.append(tr("Could not save the web server address."));
+        if (this->users.has(UserManager::Group::Operator) && !settings.saveLogLevel())
+            errors.append(tr("Could not save the log level."));
+        if (this->users.has(UserManager::Group::Administrator)) {
+            if (!settings.saveShowWindow(ui->showAtStartup->isChecked()))
+                errors.append(tr("Could not save the startup setting."));
+            if (!settings.saveSyncIntervals())
+                errors.append(tr("Could not save the synchronization intervals."));
+        }
+        if (errors.isEmpty()) {
+            logger.write(Logger::Level::Info, "MainWindow", QStringLiteral("Settings saved successfully."));
+            emit settingsSaved();
             return;
-        const bool savedStartup = settings.saveShowWindow(ui->showAtStartup->isChecked());
-        const bool savedIntervals = settings.saveSyncIntervals();
-        QString message = savedStartup ? tr("The startup setting was saved.") : tr("Could not save the startup setting.");
-        message += QLatin1Char('\n');
-        message += savedIntervals ? tr("The synchronization intervals were saved.")
-                                  : tr("Could not save the synchronization intervals.");
-        QMessageBox result(savedStartup && savedIntervals ? QMessageBox::Information : QMessageBox::Warning,
-                           tr("Startup settings"),
-                           message,
-                           QMessageBox::NoButton, this);
+        }
+        logger.write(Logger::Level::Warning, "MainWindow", QStringLiteral("Settings could not be fully saved."));
+        QMessageBox result(QMessageBox::Warning, tr("Save application settings"),
+                           errors.join(QLatin1Char('\n')), QMessageBox::NoButton, this);
         result.addButton(tr("OK"), QMessageBox::AcceptRole);
         result.exec();
     });
@@ -228,7 +235,19 @@ MainWindow::MainWindow(LicenceManager &licences, Logger &logger, LanguageManager
         backgroundNetworkBusy = busy;
         applyPermissions();
     });
+    // A tétlenséget csak bejelentkezett munkamenetben mérjük, rejtett ablak mellett is.
+    inactivityTimer.setSingleShot(true);
+    inactivityTimer.setTimerType(Qt::PreciseTimer);
+    inactivityTimer.setInterval(60000);
+    connect(&inactivityTimer, &QTimer::timeout, this, [this] {
+        this->users.logout(UserManager::LogoutReason::Inactivity);
+    });
+    QCoreApplication::instance()->installEventFilter(this);
     connect(&users, &UserManager::sessionChanged, this, [this, refresh] {
+        if (this->users.isLoggedIn())
+            inactivityTimer.start();
+        else
+            inactivityTimer.stop();
         // A kijelentkezés elrejti a licencfület. A háttérellenőrzés eredménye ott marad.
         resetLocalLicence();
         renderSession();
@@ -240,7 +259,27 @@ MainWindow::MainWindow(LicenceManager &licences, Logger &logger, LanguageManager
     QTimer::singleShot(0, this, &MainWindow::refreshUserNames);
 }
 
-MainWindow::~MainWindow() = default;
+MainWindow::~MainWindow()
+{
+    QCoreApplication::instance()->removeEventFilter(this);
+}
+
+// Csak a főablakhoz tartozó felület felhasználói bevitele hosszabbítja meg a munkamenetet.
+bool MainWindow::eventFilter(QObject *watched, QEvent *event)
+{
+    const auto type = event->type();
+    if (inactivityTimer.isActive() && event->spontaneous() &&
+        (type == QEvent::MouseButtonPress || type == QEvent::MouseButtonDblClick ||
+         type == QEvent::KeyPress || type == QEvent::Wheel)) {
+        for (auto *receiver = watched; receiver; receiver = receiver->parent()) {
+            if (receiver == this) {
+                inactivityTimer.start();
+                break;
+            }
+        }
+    }
+    return QDialog::eventFilter(watched, event);
+}
 
 // A programból történő mezőfrissítés nem ment. A következő kézi szerkesztés feloldja a jelzőt.
 void MainWindow::readWebSettings(bool enabled, const QString &address)
@@ -268,9 +307,9 @@ void MainWindow::editWebServerAddress(const QString &address)
 }
 
 // A meglévő mezőértéket a Mentés gomb és a szabályos leállítás is visszaírja.
-void MainWindow::saveWebServerAddress()
+bool MainWindow::saveWebServerAddress()
 {
-    settings.saveWebServerAddress(ui->serverAddress->text());
+    return settings.saveWebServerAddress(ui->serverAddress->text());
 }
 
 // A listából kiválasztja a mezőben lévő nevet, vagy megtartja szerkeszthető szövegként.
@@ -456,12 +495,14 @@ void MainWindow::quitApplication()
 
     // A tálcamenüből is ugyanaz az egy megerősítő ablak nyílhat meg.
     const QScopedValueRollback<bool> confirmation(confirmingQuit, true);
-    QMessageBox prompt(QMessageBox::Warning, tr("Exit application"),
+    QMessageBox prompt(QMessageBox::Question, tr("Exit application"),
                        tr("Are you sure you want to close the application? Synchronization will stop if you exit."),
-                       QMessageBox::NoButton, this);
-    const auto *exit = prompt.addButton(tr("Exit"), QMessageBox::AcceptRole);
-    auto *cancel = prompt.addButton(tr("Cancel"), QMessageBox::RejectRole);
-    prompt.setDefaultButton(cancel);
+                       QMessageBox::Yes | QMessageBox::No, this);
+    auto *exit = prompt.button(QMessageBox::Yes);
+    auto *cancel = prompt.button(QMessageBox::No);
+    exit->setText(tr("Yes"));
+    cancel->setText(tr("No"));
+    prompt.setDefaultButton(QMessageBox::No);
     prompt.setEscapeButton(cancel);
     prompt.exec();
     if (prompt.clickedButton() != exit)

@@ -4234,21 +4234,21 @@ void cWndMain::_checkIsWebSyncNeeded()
 {
     if( g_poPrefs->isBlnsHttpEnabled() )
     {
-        if( !g_obGen.isAppicationRunning( "websync.exe" ) )
+        if( !g_obGen.isAppicationRunning( "webapp.exe" ) )
         {
             if( g_poPrefs->isWebSyncAutoStart() ||
                 QMessageBox::question( this, tr("Question"),
                                        tr("The http synchronization is enabled but "
-                                          "the WebSync application is not running.\n\n"
+                                          "the WebApp application is not running.\n\n"
                                           "Do you want to start this application now?"),
                                        QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes ) == QMessageBox::Yes )
             {
                 QProcess *qpWebSync = new QProcess(this);
 
-                if( !qpWebSync->startDetached( QString("websync.exe") ) )
+                if( !qpWebSync->startDetached( g_poPrefs->getWebAppFullname() ) )
                 {
                     QMessageBox::warning( this, tr("Warning"),
-                                          tr("Error occured when starting process:WebSync.exe\n\nError code: %1\n"
+                                          tr("Error occured when starting process:WebApp.exe\n\nError code: %1\n"
                                              "0 > The process failed to start.\n"
                                              "1 > The process crashed some time after starting successfully.\n"
                                              "2 > The last waitFor...() function timed out.\n"
@@ -4422,14 +4422,14 @@ void cWndMain::slotWebSyncStart()
 {
     if( g_poPrefs->isBlnsHttpEnabled() )
     {
-        if( !g_obGen.isAppicationRunning( "websync.exe" ) )
+        if( !g_obGen.isAppicationRunning( "webapp.exe" ) )
         {
             QProcess *qpWebSync = new QProcess(this);
 
-            if( !qpWebSync->startDetached( QString("websync.exe") ) )
+            if( !qpWebSync->startDetached( g_poPrefs->getWebAppFullname() ) )
             {
                 QMessageBox::warning( this, tr("Warning"),
-                                      tr("Error occured when starting process:WebSync.exe\n\nError code: %1\n"
+                                      tr("Error occured when starting process:WebApp.exe\n\nError code: %1\n"
                                          "0 > The process failed to start.\n"
                                          "1 > The process crashed some time after starting successfully.\n"
                                          "2 > The last waitFor...() function timed out.\n"

@@ -37,11 +37,11 @@ void LicenceManager::stopCounterMonitoring()
     setNextLicenceCounterRead({});
 }
 
-// A kézi olvasás újraütemezi a figyelést, és nem indít soron kívüli online ellenőrzést.
+// Az első kézzel észlelt esedékesség is indítást kér. Tartós nullánál az időzítő próbálkozik újra.
 void LicenceManager::refreshLicenceCheckCounter()
 {
     if (users.has(UserManager::Group::KiwiAdministrator))
-        readLicenceCheckCounter(false);
+        readLicenceCheckCounter(!counterWasDue);
 }
 
 // A megjelenített időpontot ugyanannak az időzítőnek a hátralévő idejéből képezzük,
@@ -101,10 +101,11 @@ void LicenceManager::readLicenceCheckCounter(bool allowOnline)
     scheduleLicenceCounterRead(counter >= 5 ? 3600000 : 900000);
     logger.write(Logger::Level::Debug, "LicenceManager", QStringLiteral("Licence counter read: %1.").arg(counter));
     const bool required = counter <= 0;
+    counterWasDue = required;
     emit licenceCounterChanged(required ? 0 : qint64(counter) * 15, required, true);
 
-    // Csak az automatikus időzítő indíthat új kérést. Tartós nullánál a következő
-    // negyedórás olvasásig várunk, akkor is, ha a befejezés után azonnal újraolvasunk.
+    // Az időzítő és az első kézi észlelés kezdeményezhet kérést.
+    // A befejezés utáni visszaolvasás csak a kijelzést és az ütemezést frissíti.
     if (allowOnline && required) {
         logger.write(Logger::Level::Info, "LicenceManager", QStringLiteral("Licence counter is due."));
         startOnline(Trigger::Automatic);
@@ -176,8 +177,21 @@ UiMessage LicenceManager::readLicence(Licence &licence, LicenceSelection selecti
 UiMessage LicenceManager::loadLocalLicence(Licence &licence, LicenceSelection selection)
 {
     const auto error = readLicence(licence, selection);
-    if (error.isEmpty())
+    if (error.isEmpty()) {
+        // A kezdeti állapot alapérték. Egy már megfigyelt licenc érvénytelenné válását jelezzük.
+        const bool invalid = licence.status == QStringLiteral("INVALID");
+        const bool becameInvalid = licence.id > 1 && licence.id == observedLicenceId && invalid && !observedLicenceInvalid;
+        observedLicenceId = licence.id;
+        observedLicenceInvalid = invalid;
         emit localLicenceRead(licence);
+        if (becameInvalid) {
+            logger.write(Logger::Level::Warning, "LicenceManager", QStringLiteral("Licence became invalid."));
+            if (onlineBusy)
+                invalidDuringOperation = true;
+            else
+                emit notificationRequested(Notice::Invalid);
+        }
+    }
     return error;
 }
 
@@ -254,11 +268,12 @@ void LicenceManager::startOnline(Trigger trigger)
     const bool automatic = trigger == Trigger::Automatic;
     const bool reactivation = trigger == Trigger::Reactivation;
     if (trigger == Trigger::Manual && !settings.webConnectionSettings().communicationEnabled) {
-        emit onlineFinished(ApplicationSettings::httpDisabledMessage());
+        finishOnline(ApplicationSettings::httpDisabledMessage(), trigger, false, QStringLiteral("HTTP_DISABLED"));
         return;
     }
 
     onlineBusy = true;
+    invalidDuringOperation = false;
     if (reactivation)
         emit reactivationStarted();
     else
@@ -280,12 +295,13 @@ void LicenceManager::startOnline(Trigger trigger)
     database.close();
     if (!error.isEmpty()) {
         logger.write(Logger::Level::Warning, "LicenceManager", QStringLiteral("Online licence check could not be prepared."));
-        finishOnline(error, trigger);
+        finishOnline(error, trigger, false, QStringLiteral("PREPARATION"));
         return;
     }
     if (!eligible) {
         logger.write(Logger::Level::Debug, "LicenceManager", QStringLiteral("Automatic licence check skipped: local licence state is ineligible."));
-        finishOnline(UiMessage([] { return tr("The current licence status does not allow automatic validation."); }), trigger);
+        finishOnline(UiMessage([] { return tr("The current licence status does not allow automatic validation."); }),
+                     trigger, false, QStringLiteral("INELIGIBLE"));
         return;
     }
     if (!communicationEnabled) {
@@ -293,7 +309,7 @@ void LicenceManager::startOnline(Trigger trigger)
         logger.write(Logger::Level::Warning, "LicenceManager", QStringLiteral("Licence request blocked: HTTP communication is disabled."));
         if (!reactivation)
             logMissingLicenceResponse();
-        completeOnline(licence, {Outcome::Failed, ApplicationSettings::httpDisabledMessage()}, trigger);
+        completeOnline(licence, {Outcome::Failed, ApplicationSettings::httpDisabledMessage(), {}, QStringLiteral("HTTP_DISABLED")}, trigger);
         return;
     }
     if (reactivation)
@@ -317,7 +333,7 @@ void LicenceManager::requestLicenceToken(const QUrl &server, const Licence &lice
             if (trigger != Trigger::Reactivation)
                 logMissingLicenceResponse();
             emit serverCheckNotStarted(message);
-            completeOnline(licence, {Outcome::Failed, message}, trigger);
+            completeOnline(licence, {Outcome::Failed, message, {}, QStringLiteral("HTTP_DISABLED")}, trigger);
             return;
         }
         emit serverTokenResult(token.ok);
@@ -326,7 +342,7 @@ void LicenceManager::requestLicenceToken(const QUrl &server, const Licence &lice
                 logMissingLicenceResponse();
             completeOnline(licence, {Outcome::Failed, UiMessage([error = token.error] {
                 return tr("Token request: %1").arg(error.text());
-            })}, trigger);
+            }), {}, QStringLiteral("TOKEN")}, trigger);
             return;
         }
         sendLicenceRequest(server, licence, token.value, trigger);
@@ -398,13 +414,18 @@ LicenceManager::OnlineResult LicenceManager::processResponse(const WebCommunicat
                           mediaType == "application/xhtml+xml"
         ? QString::fromLatin1(mediaType)
         : (contentType.isEmpty() ? QStringLiteral("unavailable") : QStringLiteral("other"));
-    const auto logResult = [&](Logger::Level level, const char *code, const QString &details = {}) {
+    QString responseCode;
+    const auto logResult = [&](const char *code, const QString &details = {}) {
+        responseCode = QString::fromLatin1(code);
         const auto command = reactivation ? QStringLiteral("LICENCE_REACTIVATE") : QStringLiteral("LICENCE_CHECK");
-        logger.write(level, "LicenceManager", QStringLiteral("%1 /kiwi_ticket/licence.php; HTTP=%2; "
+        logger.write(Logger::Level::Debug, "LicenceManager", QStringLiteral("%1 /kiwi_ticket/licence.php; HTTP=%2; "
                                              "Content-Type=%3; responseBytes=%4; result=%5%6")
                                   .arg(command, response.statusText(), safeType)
                                   .arg(body.size())
-                                  .arg(QString::fromLatin1(code), details));
+                                  .arg(responseCode, details));
+    };
+    const auto failed = [&](const UiMessage &message) {
+        return OnlineResult{Outcome::Failed, message, {}, responseCode};
     };
     const auto describeBody = [&] {
         const auto prefix = body.left(256).trimmed().toLower();
@@ -420,24 +441,24 @@ LicenceManager::OnlineResult LicenceManager::processResponse(const WebCommunicat
     };
     const int status = response.status.value_or(0);
     if (response.tlsFailed()) {
-        logResult(Logger::Level::Error, "TLS_ERROR");
-        return {Outcome::Failed, UiMessage([] { return QObject::tr("Network error: TLS verification failed."); })};
+        logResult("TLS_ERROR");
+        return failed(UiMessage([] { return QObject::tr("Network error: TLS verification failed."); }));
     }
     if (status != 0 && status != 200) {
-        logResult(Logger::Level::Warning, "UNEXPECTED_HTTP_STATUS", describeBody());
-        return {Outcome::Failed, UiMessage([status] { return QObject::tr("Unexpected HTTP response (%1).").arg(status); })};
+        logResult("UNEXPECTED_HTTP_STATUS", describeBody());
+        return failed(UiMessage([status] { return QObject::tr("Unexpected HTTP response (%1).").arg(status); }));
     }
     if (response.networkError == QNetworkReply::TimeoutError) {
-        logResult(Logger::Level::Warning, "TIMEOUT");
+        logResult("TIMEOUT");
         if (reactivation)
-            return {Outcome::Failed, UiMessage([] { return tr("The licence reactivation timed out."); })};
-        return {Outcome::Failed, UiMessage([] { return tr("The online licence check timed out."); })};
+            return failed(UiMessage([] { return tr("The licence reactivation timed out."); }));
+        return failed(UiMessage([] { return tr("The online licence check timed out."); }));
     }
     if (response.networkError != QNetworkReply::NoError) {
-        logResult(Logger::Level::Error, "NETWORK_ERROR", QStringLiteral("; networkError=%1").arg(static_cast<int>(response.networkError)));
-        return {Outcome::Failed, UiMessage([code = static_cast<int>(response.networkError)] {
+        logResult("NETWORK_ERROR", QStringLiteral("; networkError=%1").arg(static_cast<int>(response.networkError)));
+        return failed(UiMessage([code = static_cast<int>(response.networkError)] {
             return QObject::tr("Network error during licence check (Qt error code: %1).").arg(code);
-        })};
+        }));
     }
 
     // A kapcsolat- és HTTP-hibák kezelése után csak az első sor ismert licencjelzéseit értelmezzük.
@@ -451,23 +472,23 @@ LicenceManager::OnlineResult LicenceManager::processResponse(const WebCommunicat
             const auto code = (activated || registered) && separator >= 0
                 ? QString::fromUtf8(line.mid(separator + 1).trimmed()) : QString();
             if (code.isEmpty()) {
-                logResult(Logger::Level::Warning, "MISSING_ACTIVATION_SERVER_CODE");
-                return {Outcome::Failed, UiMessage([] { return tr("The reactivation response did not contain a new server code."); })};
+                logResult("MISSING_ACTIVATION_SERVER_CODE");
+                return failed(UiMessage([] { return tr("The reactivation response did not contain a new server code."); }));
             }
-            logResult(Logger::Level::Info, activated ? "LICENCE_ACTIVATION_OK" : "LICENCE_REGISTRATION_OK");
+            logResult(activated ? "LICENCE_ACTIVATION_OK" : "LICENCE_REGISTRATION_OK");
             return {Outcome::Valid, UiMessage([] { return tr("The licence key was reactivated."); }), code};
         }
     } else if (line.contains("LICENCE_OK")) {
-        logResult(Logger::Level::Info, "LICENCE_OK");
+        logResult("LICENCE_OK");
         return {Outcome::Valid, UiMessage([] { return QObject::tr("LICENCE_OK – The licence is valid."); })};
     }
 
     if (line.contains("SERVER_CODE_INVALID")) {
-        logResult(Logger::Level::Warning, line.contains("LICENCE_SERVER_CODE_INVALID")
+        logResult(line.contains("LICENCE_SERVER_CODE_INVALID")
                               ? "LICENCE_SERVER_CODE_INVALID" : "SERVER_CODE_INVALID");
-        return {Outcome::Failed, UiMessage([] {
+        return failed(UiMessage([] {
             return QObject::tr("The server verification code for the local licence is invalid (SERVER_CODE_INVALID).");
-        })};
+        }));
     }
 
     constexpr const char *errors[] = {
@@ -476,14 +497,14 @@ LicenceManager::OnlineResult LicenceManager::processResponse(const WebCommunicat
     };
     for (const auto *error : errors) {
         if (line.contains(error)) {
-            logResult(Logger::Level::Warning, error);
-            return {Outcome::Failed, UiMessage([error] {
+            logResult(error);
+            return failed(UiMessage([error] {
                 return QObject::tr("Licence server error: %1.").arg(QString::fromLatin1(error));
-            })};
+            }));
         }
     }
-    logResult(Logger::Level::Warning, "UNEXPECTED_RESPONSE", describeBody());
-    return {Outcome::Failed, UiMessage([] { return QObject::tr("Unexpected response from the licence server."); })};
+    logResult("UNEXPECTED_RESPONSE", describeBody());
+    return failed(UiMessage([] { return QObject::tr("Unexpected response from the licence server."); }));
 }
 
 // Az alapértéket mindig a helyi adatbázisból olvassuk. Hibás értékkel nem írjuk felül a számlálót.
@@ -567,14 +588,39 @@ void LicenceManager::completeOnline(const Licence &licence, const OnlineResult &
     refreshLocalLicence();
     logger.write(Logger::Level::Debug, "LicenceManager", QStringLiteral("Reading licence counter after licence request."));
     readLicenceCheckCounter(false);
-    finishOnline(message, trigger);
+    finishOnline(message, trigger, saved && result.outcome == Outcome::Valid,
+                 saved ? result.failureKey : QStringLiteral("LOCAL_UPDATE"));
 }
 
-// Az előkészítési hibák és a befejezett műveletek ugyanitt oldják fel a foglaltságot.
-void LicenceManager::finishOnline(const UiMessage &message, Trigger trigger)
+// A művelet eredménye mindig naplózódik. Az ismétlésvédelem csak a tálcaüzenetre vonatkozik.
+void LicenceManager::finishOnline(const UiMessage &message, Trigger trigger, bool success, const QString &failureKey)
 {
+    const bool automatic = trigger == Trigger::Automatic;
+    const bool reactivation = trigger == Trigger::Reactivation;
+    const bool becameInvalid = invalidDuringOperation;
+    invalidDuringOperation = false;
+    const auto operation = reactivation ? QStringLiteral("Licence reactivation")
+        : automatic ? QStringLiteral("Automatic licence check") : QStringLiteral("Manual licence check");
+    logger.write(success ? Logger::Level::Info : Logger::Level::Warning, "LicenceManager",
+                 operation + (success ? QStringLiteral(" succeeded.") : QStringLiteral(" failed: ") + failureKey));
     onlineBusy = false;
-    emit onlineFinished(trigger == Trigger::Reactivation
+    emit onlineFinished(reactivation
         ? UiMessage([message] { return tr("Licence reactivation: %1").arg(message.text()); }) : message);
     emit networkBusyChanged(false);
+
+    if (success)
+        reportedAutomaticFailures.clear();
+    if (becameInvalid)
+        emit notificationRequested(Notice::Invalid);
+    if (!automatic) {
+        emit notificationRequested(reactivation
+            ? (success ? Notice::ReactivationSuccess : Notice::ReactivationFailure)
+            : (success ? Notice::ManualSuccess : Notice::ManualFailure));
+    } else if (success) {
+        emit notificationRequested(Notice::AutomaticSuccess);
+    } else if (!reportedAutomaticFailures.contains(failureKey)) {
+        reportedAutomaticFailures.insert(failureKey);
+        if (!becameInvalid)
+            emit notificationRequested(Notice::AutomaticFailure);
+    }
 }

@@ -1291,5 +1291,17 @@
             <application home="%CURRENT_DIR%" name="DBBackup.exe" params='-execute "%DOWNLOAD_DIR%/sql/db_update_2_3_3_99.sql"' />
         </execute>
     </version>    
+
+	<version current="2.3.3.99" next="2.3.4.0">
+        <download>
+            <file path="http://download.bikfalvi.hu/belenus/official/WebApp.zip" />
+        </download>
+        <update>
+            <file src="%DOWNLOAD_DIR%/WebApp.zip" dst="c:/KiwiSun/WebApp.zip" />
+        </update>
+        <execute>
+            <application home="c:/KiwiSun" name="c:/KiwiSun/BelenusUpdate/pkzip.exe" params=' -extract -directories=relative -overwrite=all "WebApp.zip"' />
+        </execute>
+    </version>    
 	
 </Process>

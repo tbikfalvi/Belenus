@@ -19,21 +19,24 @@ LanguageManager::LanguageManager(Logger &logger) : logger(logger)
 }
 
 // A függvény csak olvassa a konfigurációt. Egyetlen, pontosan "yes" értékű bejegyzést fogad el.
-QString LanguageManager::selectedLanguage() const
+QString LanguageManager::selectedLanguage(Logger *logger)
 {
+    // A korai indítási hibaablak ugyanazt az olvasót használja Logger nélkül.
+    const auto fallback = [logger](const QString &reason) {
+        if (logger)
+            logger->write(Logger::Level::Warning, "LanguageManager", reason);
+        return QStringLiteral("en");
+    };
     const auto path = QDir::cleanPath(QDir(QCoreApplication::applicationDirPath())
                                         .filePath(QStringLiteral("../Belenus/lang/languages.inf")));
     QFile file(path);
     if (!file.open(QIODevice::ReadOnly)) {
-        logger.write(Logger::Level::Warning, "LanguageManager", QStringLiteral("Cannot read language configuration %1: %2. Using English.")
-                                 .arg(path, file.errorString()));
-        return QStringLiteral("en");
+        return fallback(QStringLiteral("Cannot read language configuration %1: %2. Using English.").arg(path, file.errorString()));
     }
 
     QXmlStreamReader xml(&file);
     if (!xml.readNextStartElement() || xml.qualifiedName() != QStringLiteral("languages")) {
-        logger.write(Logger::Level::Warning, "LanguageManager", QStringLiteral("Invalid language configuration root in %1. Using English.").arg(path));
-        return QStringLiteral("en");
+        return fallback(QStringLiteral("Invalid language configuration root in %1. Using English.").arg(path));
     }
 
     int activeCount = 0;
@@ -52,25 +55,22 @@ QString LanguageManager::selectedLanguage() const
     while (!xml.atEnd())
         xml.readNext();
     if (xml.hasError() || file.error() != QFileDevice::NoError) {
-        logger.write(Logger::Level::Warning, "LanguageManager", QStringLiteral("Invalid or unreadable language configuration %1 (line %2). Using English.")
-                                 .arg(path).arg(xml.lineNumber()));
-        return QStringLiteral("en");
+        return fallback(QStringLiteral("Invalid or unreadable language configuration %1 (line %2). Using English.")
+                            .arg(path).arg(xml.lineNumber()));
     }
     if (activeCount != 1 || language.isEmpty()) {
-        logger.write(Logger::Level::Warning, "LanguageManager", QStringLiteral("No unambiguous active language in %1. Using English.").arg(path));
-        return QStringLiteral("en");
+        return fallback(QStringLiteral("No unambiguous active language in %1. Using English.").arg(path));
     }
     if (language == QStringLiteral("hu") || language == QStringLiteral("en"))
         return language;
 
-    logger.write(Logger::Level::Warning, "LanguageManager", QStringLiteral("Unsupported active language in %1. Using English.").arg(path));
-    return QStringLiteral("en");
+    return fallback(QStringLiteral("Unsupported active language in %1. Using English.").arg(path));
 }
 
 // A qmake által beágyazott katalógust a főablak létrehozása előtt telepíti.
 void LanguageManager::install()
 {
-    if (!setLanguage(selectedLanguage()))
+    if (!setLanguage(selectedLanguage(&logger)))
         setLanguage(QStringLiteral("en"));
 }
 

@@ -21,13 +21,49 @@
 
 #include <QApplication>
 #include <QIcon>
+#include <QMessageBox>
+#include <QScopeGuard>
 #include <QTextStream>
+
+#ifdef Q_OS_WIN
+#include <qt_windows.h>
+#endif
 
 // A központi komponenseket a főablak előtt hozza létre, így azok tovább élnek az ablaknál.
 int main(int argc, char *argv[])
 {
     // A szervezet és az alkalmazás neve a helyi beállítások útvonalát is meghatározza.
     QApplication app(argc, argv);
+#ifdef Q_OS_WIN
+    // A Windows munkamenet-névterében a mutex létrehozása atomi. Az objektum
+    // létezése jelzi a futó példányt, ezért nincs szükség mutex-tulajdonlásra.
+    SetLastError(ERROR_SUCCESS);
+    const HANDLE instance = CreateMutexW(nullptr, FALSE, L"Local\\KiwiSun.BelenusWebApp.SingleInstance");
+    const DWORD lockError = GetLastError();
+    if (!instance || lockError == ERROR_ALREADY_EXISTS) {
+        // A második példány azonnal elengedi a saját handle-jét. Az első példányt
+        // nem érinti, és üzleti objektumok vagy mentési események létrehozása előtt kilép.
+        if (instance)
+            CloseHandle(instance);
+        const bool hungarian = LanguageManager::selectedLanguage() == QStringLiteral("hu");
+        const auto title = QStringLiteral("Belenus WebApp");
+        if (instance) {
+            QMessageBox::warning(nullptr, title, hungarian
+                ? QStringLiteral("A Belenus WebApp már fut. Egyszerre csak egy példány indítható.")
+                : QStringLiteral("Belenus WebApp is already running. Only one instance can be started at a time."));
+            return 0;
+        }
+        QMessageBox::critical(nullptr, title, (hungarian
+            ? QStringLiteral("Az egypéldányos indítás nem ellenőrizhető (Windows-hibakód: %1).")
+            : QStringLiteral("Could not verify single-instance startup (Windows error code: %1)."))
+            .arg(static_cast<qulonglong>(lockError)));
+        return 1;
+    }
+    // Az összes üzleti objektum után zárul le. Váratlan leállásnál a Windows
+    // zárja le a folyamat handle-jét, így nem marad hátra zárolási fájl.
+    const auto releaseInstance = qScopeGuard([instance] { CloseHandle(instance); });
+#endif
+
     app.setOrganizationName(QStringLiteral("KiwiSun"));
     app.setApplicationName(QStringLiteral("BelenusWebApp"));
     app.setApplicationVersion(QStringLiteral(APPLICATION_VERSION_NUMBER));
@@ -64,7 +100,7 @@ int main(int argc, char *argv[])
     MainWindow window(licences, logger, language, settings, monitor, users, showAtStartup);
     window.restoreWindowGeometry(files.loadWindowGeometry(logger), logger);
     // A tálca vissza tudja nyitni az ablakot, ezért az elrejtés nem állítja le a programot.
-    TrayController tray(window, monitor, users);
+    TrayController tray(window, monitor, users, licences);
     window.setTrayAvailable(tray.available());
     QApplication::setQuitOnLastWindowClosed(false);
 

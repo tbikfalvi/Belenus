@@ -78,8 +78,13 @@ void WebCommunication::get(const QUrl &url, QObject *context, std::function<void
             ? value : (value.isEmpty() ? QStringLiteral("[empty]") : QStringLiteral("[redacted]"));
         parameters.append((knownName ? name : QStringLiteral("[parameter]")) + QLatin1Char('=') + loggedValue);
     }
-    logger.write(Logger::Level::Debug, "WebCommunication", QStringLiteral("Outgoing GET ") + endpoint +
-                 (parameters.isEmpty() ? QString() : QStringLiteral("?") + parameters.join(QLatin1Char('&'))));
+    const auto requestLine = QStringLiteral("Outgoing GET ") + endpoint;
+    const auto fileEvent = parameters.isEmpty()
+        ? requestLine : requestLine + QStringLiteral("?") + parameters.join(QLatin1Char('&'));
+    // A tényleges query csak a rendszeradminisztrátori futásnapló-ablak számára készül.
+    const auto sessionEvent = query.isEmpty()
+        ? QString() : requestLine + QStringLiteral("?") + request.url().query(QUrl::FullyEncoded);
+    logger.write(Logger::Level::Debug, "WebCommunication", fileEvent, sessionEvent);
 
     auto *reply = network.get(request);
     // A tanúsítványhibákat rögzíti a válaszhoz, a Qt ellenőrzését nem bírálja felül.
@@ -113,7 +118,7 @@ void WebCommunication::requestToken(const QUrl &server, QObject *context,
 {
     get(endpoint(server, QStringLiteral("token.php")), context, [this, finished](const Response &response) {
         const auto token = parseToken(response);
-        logger.write(token.ok ? Logger::Level::Debug : Logger::Level::Error, "WebCommunication",
+        logger.write(Logger::Level::Debug, "WebCommunication",
                      QStringLiteral("Token request %1; HTTP=%2; networkError=%3")
                          .arg(token.ok ? QStringLiteral("succeeded") : QStringLiteral("failed"))
                          .arg(response.statusText())
