@@ -117,6 +117,8 @@ void cPreferences::init()
     m_bSaveAdhocGuest               = true;
 
     m_bLicenceCheckEnabled          = true;
+
+    m_qsWebAppFullname              = "";
 }
 
 void cPreferences::loadSettings() throw (cSevException)
@@ -212,6 +214,7 @@ void cPreferences::loadSettings() throw (cSevException)
 
         m_bBlnsHttpEnabled              = loadSettingB( "SYNC_Enabled", false );
         m_bWebSyncAutoStart             = loadSettingB( "SYNC_WebSyncAutoStart", false );
+        m_qsWebAppFullname              = loadSettingS( "SYNC_SyncAppFullName", "c:/kiwisun/webapp/webapp.exe" );
 
         m_qsDirDbBinaries               = loadSettingS( "BACKUP_DirDbBinaries", "C:/wamp/bin/mysql/mysql5.5.24/bin" );
         m_qsDirDbBackup                 = loadSettingS( "BACKUP_DirDbBackup", "" );
@@ -354,6 +357,7 @@ void cPreferences::saveSettings() throw (cSevException)
 
         saveSettingB( "SYNC_Enabled", m_bBlnsHttpEnabled );
         saveSettingB( "SYNC_WebSyncAutoStart", m_bWebSyncAutoStart );
+        saveSettingS( "SYNC_SyncAppFullName", m_qsWebAppFullname );
 
         saveSettingS( "BACKUP_DirDbBinaries", m_qsDirDbBinaries );
         saveSettingS( "BACKUP_DirDbBackup", m_qsDirDbBackup );
@@ -1919,5 +1923,15 @@ void cPreferences::setLicenceCheckEnabled( bool p_bLicenceCheckEnabled )
 bool cPreferences::isLicenceCheckEnabled()
 {
     return m_bLicenceCheckEnabled;
+}
+
+void cPreferences::setWebAppFullname( const QString &p_qsWebAppFullname )
+{
+    m_qsWebAppFullname = p_qsWebAppFullname;
+}
+
+QString cPreferences::getWebAppFullname() const
+{
+    return m_qsWebAppFullname;
 }
 

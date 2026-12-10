@@ -2,7 +2,7 @@
 -- Belenus Szoftver Rendszer (c) Bikfalvi Tamas
 -- -----------------------------------------------------------------------------------
 -- Filename    : db_fill_hu.sql
--- DbVersion   : 2.3.3.0
+-- DbVersion   : 2.3.5.0
 -- Author      : Bikfalvi Tamas
 -- -----------------------------------------------------------------------------------
 -- Adatbazist default adatokkal feltolto SQL script
@@ -3650,15 +3650,15 @@ ALTER TABLE `shoppingcartitems` auto_increment=1;
 -- -----------------------------------------------------------------------------------
 
 INSERT INTO `settings` (`settingId`, `identifier`, `value`) VALUES
- (NULL, 'GLOBAL_DATA_UPDATED', '2024-03-25 12:00:00'),
- (NULL, 'LICENCE_LAST_VALIDATED', '2024-03-25 12:00:00'),
+ (NULL, 'GLOBAL_DATA_UPDATED', '2026-12-01 12:00:00'),
+ (NULL, 'LICENCE_LAST_VALIDATED', '2026-12-01 12:00:00'),
  (NULL, 'ABOUT_INFO_LINK', 'http://www.kiwisun.eu/elerhetosegeink.html'),
  (NULL, 'CURRENT_CASSA_ID', '0'),
- (NULL, 'APPLICATION_VERSION', '2_3_3_99'),
- (NULL, 'WEBSYNC_VERSION', '2_3_3_0'),
- (NULL, 'VIEWER_VERSION', '2_3_3_0'),
- (NULL, 'BACKUP_VERSION', '2_3_3_0'),
- (NULL, 'DATABASE_VERSION', '2_3_3_99'),
+ (NULL, 'APPLICATION_VERSION', '2_3_5_0'),
+ (NULL, 'WEBAPP_VERSION', '2_3_5_0'),
+ (NULL, 'VIEWER_VERSION', '2_3_5_0'),
+ (NULL, 'BACKUP_VERSION', '2_3_5_0'),
+ (NULL, 'DATABASE_VERSION', '2_3_5_0'),
  (NULL, 'LICENCE_CHECK_ENABLED', 0),
  (NULL, 'LICENCE_CHECK', 56),
  (NULL, 'LICENCE_CHECK_COUNTER', 56),
@@ -3737,6 +3737,7 @@ INSERT INTO `settings` (`settingId`, `identifier`, `value`) VALUES
  (NULL, "LOG_FileLogLevel", 5 ),
  (NULL, "SYNC_Enabled", 0 ),
  (NULL, "SYNC_WebSyncAutoStart", 0 ),
+ (NULL, "SYNC_SyncAppFullName", "c:/kiwisun/webapp/webapp.exe" ),
  (NULL, "BACKUP_DirDbBinaries", "C:/wamp/bin/mysql/mysql5.5.24/bin" ),
  (NULL, "BACKUP_DirDbBackup", "" ),
  (NULL, "BACKUP_BackupDb", 0 ),

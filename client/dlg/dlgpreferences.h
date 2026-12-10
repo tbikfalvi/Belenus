@@ -57,6 +57,7 @@ private slots:
     void on_chkShowPatientInfoOnStart_toggled(bool checked);
     void on_pbValidateLicenceKey_clicked();
     void on_chkLicenceCheckStatus_toggled(bool checked);
+    void on_pbWebSyncDir_clicked();
 };
 
 #endif
