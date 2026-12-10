@@ -259,4 +259,7 @@ WebApp
 ================
 - FEJLESZTES:  WebApp forraskod 
 
+Version 2.3.5.0
+===============
+- HIBAJAVITAS: WebApp integralasa a Belenus-ba, WebSync lecsereles
 
