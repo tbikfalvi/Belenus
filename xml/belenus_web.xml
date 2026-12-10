@@ -1329,6 +1329,18 @@
         <execute>
             <application home="%CURRENT_DIR%" name="DBBackup.exe" params='-execute "%DOWNLOAD_DIR%/sql/db_update_2_3_5_0.sql"' />
         </execute>
-    </version>    
-	
+    </version>
+
+	<version current="2.3.5.0" next="2.3.5.1">
+        <download>
+            <file path="http://download.bikfalvi.hu/belenus/official/delete_websync.zip" />
+        </download>
+        <uncompress>
+            <file path="%DOWNLOAD_DIR%" name="delete_websync.zip" />
+        </uncompress>
+        <execute>
+            <application home="%DOWNLOAD_DIR%" name="delete_websync.bat" params='' />
+        </execute>
+    </version>
+
 </Process>

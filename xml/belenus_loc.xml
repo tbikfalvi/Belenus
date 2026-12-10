@@ -1157,5 +1157,8 @@
             <application home="%CURRENT_DIR%" name="DBBackup.exe" params='-execute "%DOWNLOAD_DIR%/sql/db_update_2_3_5_0.sql"' />
         </execute>
     </version>    
-	
+
+	<version current="2.3.5.0" next="2.3.5.1">
+    </version>
+
 </Process>
