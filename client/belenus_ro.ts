@@ -191,32 +191,32 @@
         <location filename="general.cpp" line="698"/>
         <location filename="general.cpp" line="705"/>
         <location filename="general.cpp" line="712"/>
-        <location filename="wndmain.cpp" line="3627"/>
+        <location filename="wndmain.cpp" line="3631"/>
         <source>Information</source>
         <translation>Informații</translation>
     </message>
     <message>
         <location filename="general.cpp" line="86"/>
-        <location filename="wndmain.cpp" line="3631"/>
+        <location filename="wndmain.cpp" line="3635"/>
         <source>Warning</source>
         <translation>Avertisment</translation>
     </message>
     <message>
         <location filename="general.cpp" line="90"/>
-        <location filename="wndmain.cpp" line="3635"/>
+        <location filename="wndmain.cpp" line="3639"/>
         <source>Attention</source>
         <translation>Atenție</translation>
     </message>
     <message>
         <location filename="general.cpp" line="94"/>
-        <location filename="wndmain.cpp" line="3639"/>
+        <location filename="wndmain.cpp" line="3643"/>
         <source>Error</source>
         <translation>Eroare</translation>
     </message>
     <message>
         <location filename="general.cpp" line="98"/>
         <location filename="general.cpp" line="186"/>
-        <location filename="wndmain.cpp" line="3643"/>
+        <location filename="wndmain.cpp" line="3647"/>
         <source>Question</source>
         <translation>Întrebare</translation>
     </message>
@@ -625,17 +625,17 @@ Aplicația Belenus nu poate fi pornită fără server bază de date activ..
 Te rog, pornește aplicația WampServer și apoi repornește aplicația Belenus.</translation>
     </message>
     <message>
-        <location filename="preferences.cpp" line="174"/>
+        <location filename="preferences.cpp" line="176"/>
         <source> NOT STERILE </source>
         <translation> NESTERIL </translation>
     </message>
     <message>
-        <location filename="preferences.cpp" line="175"/>
+        <location filename="preferences.cpp" line="177"/>
         <source> TUBE REPLACEMENT NEEDED </source>
         <translation> TUBUL TREBUIE ÎNLOCUIT </translation>
     </message>
     <message>
-        <location filename="preferences.cpp" line="176"/>
+        <location filename="preferences.cpp" line="178"/>
         <source> TUBE CLEAN-UP NEEDED </source>
         <translation> TUBUL TREBUIE CURĂȚAT </translation>
     </message>
@@ -4542,95 +4542,95 @@ sau reîncarcă cardul de pacient înainte de utilizare.</translation>
     </message>
     <message>
         <location filename="dlg/dlgpreferences.cpp" line="90"/>
-        <location filename="dlg/dlgpreferences.cpp" line="728"/>
+        <location filename="dlg/dlgpreferences.cpp" line="731"/>
         <source>Visible</source>
         <translation>Vizibil</translation>
     </message>
     <message>
         <location filename="dlg/dlgpreferences.cpp" line="95"/>
-        <location filename="dlg/dlgpreferences.cpp" line="734"/>
+        <location filename="dlg/dlgpreferences.cpp" line="737"/>
         <source>Hidden</source>
         <translation>Ascuns</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="292"/>
+        <location filename="dlg/dlgpreferences.cpp" line="294"/>
         <source>Licence will be checked in %1 hours</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="296"/>
+        <location filename="dlg/dlgpreferences.cpp" line="298"/>
         <source>Licence will be checked in %1 minutes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="302"/>
+        <location filename="dlg/dlgpreferences.cpp" line="304"/>
         <source>Remaining work hours:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="307"/>
+        <location filename="dlg/dlgpreferences.cpp" line="309"/>
         <source>Remaining work minutes:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="385"/>
+        <location filename="dlg/dlgpreferences.cpp" line="387"/>
         <source>Mon</source>
         <translation>Luni</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="386"/>
+        <location filename="dlg/dlgpreferences.cpp" line="388"/>
         <source>Tue</source>
         <translation>Marți</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="387"/>
+        <location filename="dlg/dlgpreferences.cpp" line="389"/>
         <source>Wed</source>
         <translation>Miercuri</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="388"/>
+        <location filename="dlg/dlgpreferences.cpp" line="390"/>
         <source>Thu</source>
         <translation>Joi</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="389"/>
+        <location filename="dlg/dlgpreferences.cpp" line="391"/>
         <source>Fri</source>
         <translation>Vineri</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="390"/>
+        <location filename="dlg/dlgpreferences.cpp" line="392"/>
         <source>Sat</source>
         <translation>Sâmbătă</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="391"/>
+        <location filename="dlg/dlgpreferences.cpp" line="393"/>
         <source>Sun</source>
         <translation>Duminică</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="490"/>
-        <location filename="dlg/dlgpreferences.cpp" line="497"/>
+        <location filename="dlg/dlgpreferences.cpp" line="492"/>
+        <location filename="dlg/dlgpreferences.cpp" line="499"/>
         <source>Attention</source>
         <translation>Atenție</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="491"/>
+        <location filename="dlg/dlgpreferences.cpp" line="493"/>
         <source>The specified number of months for deleting log files retrospectively cannot be less than one.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="498"/>
+        <location filename="dlg/dlgpreferences.cpp" line="500"/>
         <source>Decimal symbol and Digit grouping symbol can not be the same.</source>
         <translation>Separatorul zecimal și separatorul pentru mii nu poate fi identic.</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="504"/>
-        <location filename="dlg/dlgpreferences.cpp" line="936"/>
+        <location filename="dlg/dlgpreferences.cpp" line="506"/>
+        <location filename="dlg/dlgpreferences.cpp" line="939"/>
         <source>Question</source>
         <translation>Întrebare</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="505"/>
+        <location filename="dlg/dlgpreferences.cpp" line="507"/>
         <source>Are you sure want to increase the length of the barcode of the patientcard?
 
 Please note that the barcodes will be supplemented with additional &apos;0&apos; characters at the beginning of the barcode for every patientcards, where the barcode is shorter than %1 characters.</source>
@@ -4639,12 +4639,12 @@ Please note that the barcodes will be supplemented with additional &apos;0&apos;
 Te rog, ia în considerare faptul că, pentru fiecare card de pacient. la codurile de bare vor fi adăugate &apos;0&apos; caractere suplimentare la începutul codului de bare, în situațiile în care codul de bare este mai scurt de %1 caractere.</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="517"/>
+        <location filename="dlg/dlgpreferences.cpp" line="519"/>
         <source> Cut the beginning | Cut the end | Abort  </source>
         <translation> Taie începutul | Taie sfârșitul | Întrerupe  </translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="518"/>
+        <location filename="dlg/dlgpreferences.cpp" line="520"/>
         <source>Are you sure you want to decrease the length of the barcode of the patientcard?
 
 Please note that all of the patientcards will be affectedwhere the length of the barcode is longer than %1 characters</source>
@@ -4653,180 +4653,203 @@ Please note that all of the patientcards will be affectedwhere the length of the
 Te rog, ia în considerare faptul că toate cardurile de pacient vor fi afectate, în situațiile în care codul de bare este mai lung de %1 caractere</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="522"/>
+        <location filename="dlg/dlgpreferences.cpp" line="524"/>
         <source>If you select &apos;Cut the beginning&apos; the first %1 characters will be removed from the beginning of the barcode
 If you select &apos;Cut the end&apos; the last %1 characters willbe removed at the end of the barcode</source>
         <translation>Dacă selectezi &apos;Taie începutul&apos;, primele %1 caractere vor fi înlăturate de la începtul codului de bare
 Dacă selectezi &apos;Taie sfârșitul&apos;, primele %1 caractere vor fi eliminate de la sfârșitul codului de bare</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="548"/>
-        <location filename="dlg/dlgpreferences.cpp" line="555"/>
-        <location filename="dlg/dlgpreferences.cpp" line="563"/>
-        <location filename="dlg/dlgpreferences.cpp" line="946"/>
-        <location filename="dlg/dlgpreferences.cpp" line="1035"/>
-        <location filename="dlg/dlgpreferences.cpp" line="1081"/>
-        <location filename="dlg/dlgpreferences.cpp" line="1098"/>
+        <location filename="dlg/dlgpreferences.cpp" line="550"/>
+        <location filename="dlg/dlgpreferences.cpp" line="557"/>
+        <location filename="dlg/dlgpreferences.cpp" line="565"/>
+        <location filename="dlg/dlgpreferences.cpp" line="949"/>
+        <location filename="dlg/dlgpreferences.cpp" line="1038"/>
+        <location filename="dlg/dlgpreferences.cpp" line="1084"/>
+        <location filename="dlg/dlgpreferences.cpp" line="1101"/>
         <source>Warning</source>
         <translation>Avertisment</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="549"/>
+        <location filename="dlg/dlgpreferences.cpp" line="551"/>
         <source>&apos;Not sterile&apos; text can not be empty.</source>
         <translation>Textul &apos;Nesteril&apos; nu poate fi gol.</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="556"/>
+        <location filename="dlg/dlgpreferences.cpp" line="558"/>
         <source>&apos;Tube replacement needed&apos; text can not be empty.</source>
         <translation>Textul &apos;Este nevoie de tub de înlocuire&apos; nu poate fi gol.</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="564"/>
+        <location filename="dlg/dlgpreferences.cpp" line="566"/>
         <source>&apos;Device clean needed&apos; text can not be empty.</source>
         <translation>Textul &apos;Este nevoie de curățarea dispozitivului&apos; nu poate fi gol.</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="679"/>
+        <location filename="dlg/dlgpreferences.cpp" line="682"/>
         <source> Mon</source>
         <translation> Luni</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="680"/>
+        <location filename="dlg/dlgpreferences.cpp" line="683"/>
         <source> Tue</source>
         <translation> Marți</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="681"/>
+        <location filename="dlg/dlgpreferences.cpp" line="684"/>
         <source> Wed</source>
         <translation> Miercuri</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="682"/>
+        <location filename="dlg/dlgpreferences.cpp" line="685"/>
         <source> Thu</source>
         <translation> Joi</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="683"/>
+        <location filename="dlg/dlgpreferences.cpp" line="686"/>
         <source> Fri</source>
         <translation> Vineri</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="684"/>
+        <location filename="dlg/dlgpreferences.cpp" line="687"/>
         <source> Sat</source>
         <translation> Sâmbătă</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="685"/>
+        <location filename="dlg/dlgpreferences.cpp" line="688"/>
         <source> Sun</source>
         <translation> Duminică</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="718"/>
+        <location filename="dlg/dlgpreferences.cpp" line="721"/>
         <source>Information</source>
         <translation>Informații</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="719"/>
+        <location filename="dlg/dlgpreferences.cpp" line="722"/>
         <source>Some of the changes you made will only be applied after the application is restarted.</source>
         <translation>Unele modificări efectuate vor fi aplicate numai după repornirea aplicației.</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="754"/>
-        <location filename="dlg/dlgpreferences.cpp" line="761"/>
+        <location filename="dlg/dlgpreferences.cpp" line="757"/>
+        <location filename="dlg/dlgpreferences.cpp" line="764"/>
         <source>(%1 + %2 % VAT)</source>
         <translation>(%1 + %2 % TVA)</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="790"/>
-        <location filename="dlg/dlgpreferences.cpp" line="804"/>
+        <location filename="dlg/dlgpreferences.cpp" line="793"/>
+        <location filename="dlg/dlgpreferences.cpp" line="807"/>
         <source>Select Directory</source>
         <translation>Selectează directorul</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="817"/>
-        <location filename="dlg/dlgpreferences.cpp" line="821"/>
-        <location filename="dlg/dlgpreferences.cpp" line="826"/>
+        <location filename="dlg/dlgpreferences.cpp" line="820"/>
+        <location filename="dlg/dlgpreferences.cpp" line="824"/>
+        <location filename="dlg/dlgpreferences.cpp" line="829"/>
         <source>Not defined</source>
         <translation>Nedefinit</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="818"/>
+        <location filename="dlg/dlgpreferences.cpp" line="821"/>
         <source>Younger than 18</source>
         <translation>Sub 18 ani</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="819"/>
+        <location filename="dlg/dlgpreferences.cpp" line="822"/>
         <source>Above 60</source>
         <translation>Peste 60</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="822"/>
+        <location filename="dlg/dlgpreferences.cpp" line="825"/>
         <source>Male</source>
         <translation>Bărbat</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="823"/>
+        <location filename="dlg/dlgpreferences.cpp" line="826"/>
         <source>Female</source>
         <translation>Femeie</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="824"/>
+        <location filename="dlg/dlgpreferences.cpp" line="827"/>
         <source>Prefer not to say</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="828"/>
+        <location filename="dlg/dlgpreferences.cpp" line="831"/>
         <source>Service cards</source>
         <translation>Carduri servicii</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="830"/>
+        <location filename="dlg/dlgpreferences.cpp" line="833"/>
         <source>Service card, only for service usage.</source>
         <translation>Card servicii, numai pentru utilizare serviciu.</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="832"/>
+        <location filename="dlg/dlgpreferences.cpp" line="835"/>
         <source>&lt;No group associated&gt;</source>
         <translation>&lt;Nu există niciun grup asociat&gt;</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="834"/>
+        <location filename="dlg/dlgpreferences.cpp" line="837"/>
         <source>Using solarium</source>
         <translation>Folosirea solarului</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="835"/>
+        <location filename="dlg/dlgpreferences.cpp" line="838"/>
         <source>Selling patientcard</source>
         <translation>Vânzare card pacient</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="836"/>
+        <location filename="dlg/dlgpreferences.cpp" line="839"/>
         <source>Filling patientcard</source>
         <translation>Încărcare card pacient</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="837"/>
+        <location filename="dlg/dlgpreferences.cpp" line="840"/>
         <source>Selling product</source>
         <translation>Vânzare produs</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="838"/>
+        <location filename="dlg/dlgpreferences.cpp" line="841"/>
         <source>Replacing lost patientcard</source>
         <translation>Înlocuire card pacient pierdut</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="839"/>
+        <location filename="dlg/dlgpreferences.cpp" line="842"/>
         <source>Assign patientcard</source>
         <translation>Alocare card pacient</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="840"/>
+        <location filename="dlg/dlgpreferences.cpp" line="843"/>
         <source>Selling patientcard online</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="841"/>
+        <location filename="dlg/dlgpreferences.cpp" line="844"/>
         <source>Filling patientcard online</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="dlg/dlgpreferences.cpp" line="950"/>
+        <source>Error occured when starting process:WebApp.exe
+
+Error code: %1
+0 &gt; The process failed to start.
+1 &gt; The process crashed some time after starting successfully.
+2 &gt; The last waitFor...() function timed out.
+4 &gt; An error occurred when attempting to write to the process.
+3 &gt; An error occurred when attempting to read from the process.
+5 &gt; An unknown error occurred.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="dlg/dlgpreferences.cpp" line="1138"/>
+        <source>Select executable file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="dlg/dlgpreferences.cpp" line="1140"/>
+        <source>Executable files (*.exe)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4834,77 +4857,77 @@ Dacă selectezi &apos;Taie sfârșitul&apos;, primele %1 caractere vor fi elimin
         <translation type="obsolete">Alt</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="842"/>
+        <location filename="dlg/dlgpreferences.cpp" line="845"/>
         <source>Storage action</source>
         <translation>Acțiune depozitare</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="843"/>
+        <location filename="dlg/dlgpreferences.cpp" line="846"/>
         <source>Casssa expense</source>
         <translation>Cheltuială casă</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="845"/>
+        <location filename="dlg/dlgpreferences.cpp" line="848"/>
         <source>Add product to storage</source>
         <translation>Adaugă produs la depozit</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="846"/>
+        <location filename="dlg/dlgpreferences.cpp" line="849"/>
         <source>Product disposal</source>
         <translation>Eliminare produs</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="847"/>
+        <location filename="dlg/dlgpreferences.cpp" line="850"/>
         <source>Product donate</source>
         <translation>Donare produs</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="849"/>
+        <location filename="dlg/dlgpreferences.cpp" line="852"/>
         <source>Cash</source>
         <translation>Numerar</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="850"/>
+        <location filename="dlg/dlgpreferences.cpp" line="853"/>
         <source>Credit card</source>
         <translation>Card de credit</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="852"/>
+        <location filename="dlg/dlgpreferences.cpp" line="855"/>
         <source>Guest entered into database</source>
         <translation>Oaspete introdus în baza de date</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="853"/>
+        <location filename="dlg/dlgpreferences.cpp" line="856"/>
         <source>Purchase patientcard</source>
         <translation>Achiziționează card de pacient</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="854"/>
+        <location filename="dlg/dlgpreferences.cpp" line="857"/>
         <source>Refill patientcard</source>
         <translation>Reîncarcare card pacient</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="855"/>
+        <location filename="dlg/dlgpreferences.cpp" line="858"/>
         <source>Purchase product</source>
         <translation>Achiziționare produs</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="856"/>
+        <location filename="dlg/dlgpreferences.cpp" line="859"/>
         <source>Using device with card</source>
         <translation>Folosirea dispozitivului cu cardul</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="857"/>
+        <location filename="dlg/dlgpreferences.cpp" line="860"/>
         <source>Using device with cash</source>
         <translation>Folosirea dispozitivului cu numerar</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="862"/>
+        <location filename="dlg/dlgpreferences.cpp" line="865"/>
         <source>(example %1)</source>
         <translation>(exemplu %1)</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="937"/>
+        <location filename="dlg/dlgpreferences.cpp" line="940"/>
         <source>You just enabled the http synchronization but the WebSync application is not running.
 
 Do you want to start this application now?</source>
@@ -4913,7 +4936,6 @@ Do you want to start this application now?</source>
 Vrei să pornești această aplicație acum?</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="947"/>
         <source>Error occured when starting process:WebSync.exe
 
 Error code: %1
@@ -4923,7 +4945,7 @@ Error code: %1
 4 &gt; An error occurred when attempting to write to the process.
 3 &gt; An error occurred when attempting to read from the process.
 5 &gt; An unknown error occurred.</source>
-        <translation>Eroare la inițializarea procesului:WebSync.exe
+        <translation type="obsolete">Eroare la inițializarea procesului:WebSync.exe
 
 Cod eroare: %1
 0 &gt; Procesul nu a pornit.
@@ -4934,29 +4956,29 @@ Cod eroare: %1
 5 &gt; A intervenit o eroare necunoscută.</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="981"/>
+        <location filename="dlg/dlgpreferences.cpp" line="984"/>
         <source>Error</source>
         <translation>Eroare</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="982"/>
+        <location filename="dlg/dlgpreferences.cpp" line="985"/>
         <source>Values of the Password and Retype Password fields are not the same</source>
         <translation>Valoarea câmpului Parolă și cea a câmpului Retastează parola nu este identică</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="1036"/>
+        <location filename="dlg/dlgpreferences.cpp" line="1039"/>
         <source>The password you entered is not valid
 to modify device admin password.</source>
         <translation>Parola introdusă nu este valabilă
 pentru modificarea parolei de administrator dispozitiv.</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="1082"/>
+        <location filename="dlg/dlgpreferences.cpp" line="1085"/>
         <source>You are not allowed to modify application expiration day.</source>
         <translation>Modificarea datei expirării aplicației nu este permisă.</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="1099"/>
+        <location filename="dlg/dlgpreferences.cpp" line="1102"/>
         <source>The password you entered is not valid
 to modify application expiration day.</source>
         <translation>Parola introdusă nu este valabilă
@@ -7430,19 +7452,19 @@ Dă click pe &apos;Pornește casă npuă&apos; dacă nu vrei să folosești casa
     </message>
     <message>
         <location filename="wndmain.cpp" line="908"/>
-        <location filename="wndmain.cpp" line="1607"/>
-        <location filename="wndmain.cpp" line="1746"/>
-        <location filename="wndmain.cpp" line="1863"/>
-        <location filename="wndmain.cpp" line="1897"/>
-        <location filename="wndmain.cpp" line="2101"/>
-        <location filename="wndmain.cpp" line="2115"/>
-        <location filename="wndmain.cpp" line="2660"/>
-        <location filename="wndmain.cpp" line="2673"/>
-        <location filename="wndmain.cpp" line="2743"/>
-        <location filename="wndmain.cpp" line="2765"/>
-        <location filename="wndmain.cpp" line="2788"/>
-        <location filename="wndmain.cpp" line="3382"/>
-        <location filename="wndmain.cpp" line="4236"/>
+        <location filename="wndmain.cpp" line="1611"/>
+        <location filename="wndmain.cpp" line="1750"/>
+        <location filename="wndmain.cpp" line="1867"/>
+        <location filename="wndmain.cpp" line="1901"/>
+        <location filename="wndmain.cpp" line="2105"/>
+        <location filename="wndmain.cpp" line="2119"/>
+        <location filename="wndmain.cpp" line="2664"/>
+        <location filename="wndmain.cpp" line="2677"/>
+        <location filename="wndmain.cpp" line="2747"/>
+        <location filename="wndmain.cpp" line="2769"/>
+        <location filename="wndmain.cpp" line="2792"/>
+        <location filename="wndmain.cpp" line="3386"/>
+        <location filename="wndmain.cpp" line="4240"/>
         <source>Question</source>
         <translation>Întrebare</translation>
     </message>
@@ -7494,12 +7516,12 @@ Poți să te decizi dacă vrei să lași numerar în casă sau să scoți numera
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="1864"/>
+        <location filename="wndmain.cpp" line="1868"/>
         <source>Do you want to select the created patient as actual?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2102"/>
+        <location filename="wndmain.cpp" line="2106"/>
         <source>The actual guest is different than the owner of the selected patientcard.
 If you continue with this patientcard, the actual guest will be changed.
 
@@ -7507,15 +7529,15 @@ Are you sure you want to use this patientcard and change the actual guest?</sour
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2141"/>
-        <location filename="wndmain.cpp" line="2233"/>
+        <location filename="wndmain.cpp" line="2145"/>
+        <location filename="wndmain.cpp" line="2237"/>
         <source> &amp;Add as new patient | &amp;Select existing patient | &amp;Continue </source>
         <oldsource> Add as new patient | Select existing patient | Continue </oldsource>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2142"/>
-        <location filename="wndmain.cpp" line="2234"/>
+        <location filename="wndmain.cpp" line="2146"/>
+        <location filename="wndmain.cpp" line="2238"/>
         <source>Do you want to add adhoc patient to patient database?
 
 PLEASE ASK THE PATIENT if willing to add name and email address!
@@ -7523,15 +7545,15 @@ If the patient already saved in the database, you can select by name.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2145"/>
-        <location filename="wndmain.cpp" line="2237"/>
+        <location filename="wndmain.cpp" line="2149"/>
+        <location filename="wndmain.cpp" line="2241"/>
         <source>Click the &apos;Add as new patient&apos; if the guest agreed to add his/her name.
 Click the &apos;Select existing patient&apos; if guest data already in database and you want to find it by name.
 Click the &apos;Continue&apos; if you don&apos;t want to take record adhoc guest visit.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4106"/>
+        <location filename="wndmain.cpp" line="4110"/>
         <source>The version numbers in the database do not match those in the application.
 
 There is a possibility that the application may not function properly.
@@ -7542,25 +7564,25 @@ Version numbers stored in database: AP_%3 - DB_%4
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4135"/>
-        <location filename="wndmain.cpp" line="4191"/>
+        <location filename="wndmain.cpp" line="4139"/>
+        <location filename="wndmain.cpp" line="4195"/>
         <source>The application runs in DEMO mode.</source>
         <translation type="unfinished">Aplicația rulează în modul DEMO.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4136"/>
-        <location filename="wndmain.cpp" line="4192"/>
+        <location filename="wndmain.cpp" line="4140"/>
+        <location filename="wndmain.cpp" line="4196"/>
         <source>Please note, in DEMO mode you are not able to control the real hardware devices (solarium machines etc.) from the application. Every action related to hardware devices are virtual.</source>
         <translation type="unfinished">Te rog, ia în considerare faptul că, în modul DEMO, nu ai posibilitatea să controlezi dispozitivele hardware reale (aparatele de solar etc.) din aplicație Toate acțiunile referitoare la dispozitivele hardware sunt virtuale.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4146"/>
+        <location filename="wndmain.cpp" line="4150"/>
         <source>The licence key of the application is not registered.
 Please contact your franchise provider to register and activate your licence!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4154"/>
+        <location filename="wndmain.cpp" line="4158"/>
         <source>The licence key of the application is not validated.
 Please make sure your internet connection is active,
 the WebSync application is running and http connection is enabled.
@@ -7570,32 +7592,53 @@ please contact your franchise provider to activate your licence!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4169"/>
+        <location filename="wndmain.cpp" line="4173"/>
         <source>The application&apos;s licence validity EXPIRED</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4170"/>
+        <location filename="wndmain.cpp" line="4174"/>
         <source>The licence key of the application is invalid or expired. Please contact your franchise provider to activate your licence!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4173"/>
+        <location filename="wndmain.cpp" line="4177"/>
         <source>The licence key of the application is invalid or expired.
 Please contact your franchise provider to activate your licence!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4178"/>
+        <location filename="wndmain.cpp" line="4182"/>
         <source>Error</source>
         <translation type="unfinished">Eroare</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4179"/>
+        <location filename="wndmain.cpp" line="4183"/>
         <source>Licence state can not be read from database.
 Please contact your franchise provider to activate your licence!
 
 The application now terminates ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="wndmain.cpp" line="4241"/>
+        <source>The http synchronization is enabled but the WebApp application is not running.
+
+Do you want to start this application now?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="wndmain.cpp" line="4251"/>
+        <location filename="wndmain.cpp" line="4432"/>
+        <source>Error occured when starting process:WebApp.exe
+
+Error code: %1
+0 &gt; The process failed to start.
+1 &gt; The process crashed some time after starting successfully.
+2 &gt; The last waitFor...() function timed out.
+4 &gt; An error occurred when attempting to write to the process.
+3 &gt; An error occurred when attempting to read from the process.
+5 &gt; An unknown error occurred.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -7655,17 +7698,17 @@ Vrei să actualizezi utilizatorii aplicației și să îi atașezi de cheia de l
     </message>
     <message>
         <location filename="wndmain.cpp" line="506"/>
-        <location filename="wndmain.cpp" line="1925"/>
-        <location filename="wndmain.cpp" line="3397"/>
-        <location filename="wndmain.cpp" line="3556"/>
-        <location filename="wndmain.cpp" line="3898"/>
-        <location filename="wndmain.cpp" line="3930"/>
-        <location filename="wndmain.cpp" line="4105"/>
-        <location filename="wndmain.cpp" line="4145"/>
-        <location filename="wndmain.cpp" line="4153"/>
-        <location filename="wndmain.cpp" line="4246"/>
-        <location filename="wndmain.cpp" line="4266"/>
-        <location filename="wndmain.cpp" line="4427"/>
+        <location filename="wndmain.cpp" line="1929"/>
+        <location filename="wndmain.cpp" line="3401"/>
+        <location filename="wndmain.cpp" line="3560"/>
+        <location filename="wndmain.cpp" line="3902"/>
+        <location filename="wndmain.cpp" line="3934"/>
+        <location filename="wndmain.cpp" line="4109"/>
+        <location filename="wndmain.cpp" line="4149"/>
+        <location filename="wndmain.cpp" line="4157"/>
+        <location filename="wndmain.cpp" line="4250"/>
+        <location filename="wndmain.cpp" line="4270"/>
+        <location filename="wndmain.cpp" line="4431"/>
         <source>Warning</source>
         <translation>Avertisment</translation>
     </message>
@@ -7680,76 +7723,76 @@ Te rog, verifică-ți conexiunea la internet și încearcă să reposrneși apli
 De asemenea, te rog să verifici dacă cheia de licență definită este valabilă și nu este folosită de altcineva. Cu privire la această informație, te rog să contactezi distributorul tău de franciză.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="1550"/>
+        <location filename="wndmain.cpp" line="1554"/>
         <source>Reading card data failed or this card is not registered in database.</source>
         <oldsource>This card is not registered in database.</oldsource>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="1598"/>
-        <location filename="wndmain.cpp" line="2289"/>
-        <location filename="wndmain.cpp" line="2519"/>
-        <location filename="wndmain.cpp" line="2727"/>
-        <location filename="wndmain.cpp" line="2820"/>
-        <location filename="wndmain.cpp" line="3037"/>
-        <location filename="wndmain.cpp" line="3329"/>
-        <location filename="wndmain.cpp" line="3366"/>
+        <location filename="wndmain.cpp" line="1602"/>
+        <location filename="wndmain.cpp" line="2293"/>
+        <location filename="wndmain.cpp" line="2523"/>
+        <location filename="wndmain.cpp" line="2731"/>
+        <location filename="wndmain.cpp" line="2824"/>
+        <location filename="wndmain.cpp" line="3041"/>
+        <location filename="wndmain.cpp" line="3333"/>
+        <location filename="wndmain.cpp" line="3370"/>
         <source>Attention</source>
         <translation>Atenție</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="1599"/>
+        <location filename="wndmain.cpp" line="1603"/>
         <source>At least one Panel is still working.
 Please stop them before closing the application.</source>
         <translation>Cel puțin un panou încă funcționează.
 Te rog să le oprești înainte de închiderea aplicației.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="1608"/>
+        <location filename="wndmain.cpp" line="1612"/>
         <source>Are you sure you want to close the application?</source>
         <translation>Sigur vrei să închizi aplicația?</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="1720"/>
-        <location filename="wndmain.cpp" line="2040"/>
-        <location filename="wndmain.cpp" line="3283"/>
+        <location filename="wndmain.cpp" line="1724"/>
+        <location filename="wndmain.cpp" line="2044"/>
+        <location filename="wndmain.cpp" line="3287"/>
         <source>Information</source>
         <translation>Informații</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="1721"/>
+        <location filename="wndmain.cpp" line="1725"/>
         <source>This area is restricted for system administrators only!</source>
         <translation>Această zonă este rezervată administratorilor de sistem!</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="1747"/>
+        <location filename="wndmain.cpp" line="1751"/>
         <source>Are you sure you want to close the current shift?</source>
         <translation>Sigur vrei să închizi tura actuală?</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="1855"/>
+        <location filename="wndmain.cpp" line="1859"/>
         <source>New Patient</source>
         <translation>Pacient nou</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="1898"/>
+        <location filename="wndmain.cpp" line="1902"/>
         <source>Do you want to prepare the device from the waiting queue?</source>
         <translation>Vrei să pregătești dispozitivul din rândul de așteptare?</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="1926"/>
+        <location filename="wndmain.cpp" line="1930"/>
         <source>The device usage has to be payed.
 Please process the payment first.</source>
         <translation>Folosirea dispozitivului trebuie plătit.
 Te rog, procesează mai întâi plata.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="1979"/>
+        <location filename="wndmain.cpp" line="1983"/>
         <source>Actual guest is: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2041"/>
+        <location filename="wndmain.cpp" line="2045"/>
         <source>Some of the changes you made will only be applied after the application is restarted.</source>
         <translation>Unele modificări efectuate vor fi aplicate numai după repornirea aplicației.</translation>
     </message>
@@ -7760,7 +7803,7 @@ Are you sure you want to use this patientcard?</source>
 Sigur vrei să folosești acest card de pacient?</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2116"/>
+        <location filename="wndmain.cpp" line="2120"/>
         <source>There is no patient assigned to this patientcard.
 Do you want to assign this patientcard to the actual patient?</source>
         <translation>Niciun pacient nu este alocat la acest card de pacient.
@@ -7771,11 +7814,11 @@ Vrei să aloci acest card de pacient la pacientul actual?</translation>
         <translation type="obsolete">%1 unități rămase pe cardul selectat</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2290"/>
-        <location filename="wndmain.cpp" line="2520"/>
-        <location filename="wndmain.cpp" line="2821"/>
-        <location filename="wndmain.cpp" line="3038"/>
-        <location filename="wndmain.cpp" line="3330"/>
+        <location filename="wndmain.cpp" line="2294"/>
+        <location filename="wndmain.cpp" line="2524"/>
+        <location filename="wndmain.cpp" line="2825"/>
+        <location filename="wndmain.cpp" line="3042"/>
+        <location filename="wndmain.cpp" line="3334"/>
         <source>Cassa is disabled!
 
 Please relogin to enable cassa.</source>
@@ -7784,28 +7827,28 @@ Please relogin to enable cassa.</source>
 Te rog, reautentifică-te pentru a activa casa.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2326"/>
-        <location filename="wndmain.cpp" line="3066"/>
+        <location filename="wndmain.cpp" line="2330"/>
+        <location filename="wndmain.cpp" line="3070"/>
         <source>Using panel</source>
         <translation>Utilizare panou</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2338"/>
+        <location filename="wndmain.cpp" line="2342"/>
         <source>Using device later</source>
         <translation>Utilizarea dispozitivului mai târziu</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2354"/>
+        <location filename="wndmain.cpp" line="2358"/>
         <source>Enter comment</source>
         <translation>Introdu comentariu</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2661"/>
+        <location filename="wndmain.cpp" line="2665"/>
         <source>Do you want to jump to the next status of the device?</source>
         <translation>Vrei să stari la următoarea stare a dispozitivului?</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2674"/>
+        <location filename="wndmain.cpp" line="2678"/>
         <source>Do you want to start the device cooling process?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7816,30 +7859,30 @@ the licence key or the application&apos;s validity.</source>
 cheia de licență sau valabilitatea aplicației.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2728"/>
-        <location filename="wndmain.cpp" line="3367"/>
+        <location filename="wndmain.cpp" line="2732"/>
+        <location filename="wndmain.cpp" line="3371"/>
         <source>This patientcard has been lost and replaced
 and can not be used or sold again.</source>
         <translation>Acest card pacient a fost pierdut și înlocuit
 și nu poate fi folosit sau vândut din nou.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2744"/>
-        <location filename="wndmain.cpp" line="3383"/>
+        <location filename="wndmain.cpp" line="2748"/>
+        <location filename="wndmain.cpp" line="3387"/>
         <source>This barcode has not found in the database.
 Do you want to register it for a new patientcard?</source>
         <translation>Acest cod de bare nu a fost găsit în baza de date.
 Vrei să-l înregistrezi pentru un nou card de pacient?</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2763"/>
+        <location filename="wndmain.cpp" line="2767"/>
         <source>
 Due to there is no time left, the patientcard will be reseted and deactivated.</source>
         <translation>
 Deoarece nu a mai rămas timp, cardul de pacient va fi resetat și dezactivat.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2766"/>
+        <location filename="wndmain.cpp" line="2770"/>
         <source>This patientcard has the following settings:
 
 Available units: %1
@@ -7854,82 +7897,82 @@ Timp disponibil: %2 (hh:mm:ss)
 Vrei să reîncarci cardul de pacient acum?%3</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2789"/>
+        <location filename="wndmain.cpp" line="2793"/>
         <source>This patientcard still can be used.
 Do you want to refill anyway?</source>
         <translation>Acest card de pacient poate fi folosit în continuare.
 Totuși vrei să reîncarci?</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2828"/>
-        <location filename="wndmain.cpp" line="2836"/>
-        <location filename="wndmain.cpp" line="3348"/>
+        <location filename="wndmain.cpp" line="2832"/>
+        <location filename="wndmain.cpp" line="2840"/>
+        <location filename="wndmain.cpp" line="3352"/>
         <source>Request</source>
         <translation>Cerere</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2828"/>
+        <location filename="wndmain.cpp" line="2832"/>
         <source>Please select the guest from the list</source>
         <translation>Te rog, selectează oaspetele de pe listă</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2836"/>
+        <location filename="wndmain.cpp" line="2840"/>
         <source>Please select the patientcard from the list</source>
         <translation>Te rog, selectează cardul de pacient de pe listă</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2865"/>
-        <location filename="wndmain.cpp" line="2925"/>
+        <location filename="wndmain.cpp" line="2869"/>
+        <location filename="wndmain.cpp" line="2929"/>
         <source>Reset device|Add to wait list ...|Cancel</source>
         <translation>Resetează dispozitivul|Adaugă la lista de așteptare ...|Anulare</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2866"/>
+        <location filename="wndmain.cpp" line="2870"/>
         <source>This device already prepared with a patientcard.</source>
         <translation>Acest dispozitiv a fost deja pregătit cu un alt card de pacient.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2867"/>
-        <location filename="wndmain.cpp" line="2927"/>
+        <location filename="wndmain.cpp" line="2871"/>
+        <location filename="wndmain.cpp" line="2931"/>
         <source>To start the device with other conditions, please
 reset the device first with pushing the ESC button.</source>
         <translation>Pentru a porni dispozitivul cu alte condiții, te rog
 să resetezi mai întâi dispozitivul prin apăsarea butonului ESC.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2926"/>
+        <location filename="wndmain.cpp" line="2930"/>
         <source>This device already prepared with a time period.</source>
         <translation>Acest dispozitiv a fost deja pregătit cu o perioadă de timp.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3079"/>
+        <location filename="wndmain.cpp" line="3083"/>
         <source>Using device: %1</source>
         <translation>Utilizare dispozitiv: %1</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3124"/>
+        <location filename="wndmain.cpp" line="3128"/>
         <source>Selling product: %1</source>
         <translation>Vânzare produs: %1</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3284"/>
+        <location filename="wndmain.cpp" line="3288"/>
         <source>Deleting data attached to DEMO licence key has been finished.</source>
         <translation>Șteregerea datelor atașata la cheia de licență DEMO a fost finalizată.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3348"/>
+        <location filename="wndmain.cpp" line="3352"/>
         <source>Please enter the new patientcard&apos;s barcode.</source>
         <translation>Te rog, introdu codul de bare al noului card de pacient.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3397"/>
+        <location filename="wndmain.cpp" line="3401"/>
         <source>This patientcard already in use.
 Please select a non-active patientcard.</source>
         <translation>Acest card de pacient este deja în uz.
 Te rog, selectează un card de pacient care nu este activ.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3437"/>
+        <location filename="wndmain.cpp" line="3441"/>
         <source>Replace patientcard [%1]-&gt;[%2]</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7938,12 +7981,12 @@ Te rog, selectează un card de pacient care nu este activ.</translation>
         <translation type="obsolete">Înlocuiește cardul de pacient &lt;%1&gt;-&gt;&lt;%2&gt;</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3478"/>
+        <location filename="wndmain.cpp" line="3482"/>
         <source>Lost and replaced with card: %1</source>
         <translation>Pierdut și înlocuit cu cardul: %1</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3557"/>
+        <location filename="wndmain.cpp" line="3561"/>
         <source>Error occured when starting process:ReportViewer.exe
 
 Error code: %1
@@ -7964,18 +8007,18 @@ Cod eroare: %1
 5 &gt; A intervenit o eroare necunoscută.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3599"/>
+        <location filename="wndmain.cpp" line="3603"/>
         <source>About</source>
         <translation>Despre</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3600"/>
+        <location filename="wndmain.cpp" line="3604"/>
         <source>&lt;h2&gt;Belenus Software Application System&lt;/h2&gt;&lt;p&gt;Application version : %1&lt;br&gt;Database version : %2&lt;p&gt;Copyright 2013 Tamas Bikfalvi. All rights reserved.&lt;p&gt;Application Licence : %3&lt;p&gt;The application and all of its related products&lt;br&gt;is the property of KiwiSun Franchise.&lt;br&gt;For more information visit the &lt;a href=&quot;%4&quot;&gt;KiwiSun website&lt;/a&gt;</source>
         <translation>&lt;h2&gt;Sistemul de aplicații software Belenus&lt;/h2&gt;&lt;p&gt;Versiunea aplicației : %1&lt;br&gt;Versiunea bazei de date : %2&lt;p&gt;Drept de autor 2013 Tamas Bikfalvi. Toate drepturile rezervate.&lt;p&gt;Licența aplicației : %3&lt;p&gt;Aplicația și toate produsele asociate&lt;br&gt;reprezintă proprietatea francizei KiwiSun.&lt;br&gt;Pentru mai multe informații, vizitează pagina web &lt;a href=&quot;%4&quot;&gt;KiwiSun&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3899"/>
-        <location filename="wndmain.cpp" line="3931"/>
+        <location filename="wndmain.cpp" line="3903"/>
+        <location filename="wndmain.cpp" line="3935"/>
         <source>Error occured when starting process:Advertisement.exe
 
 Error code: %1
@@ -7996,26 +8039,26 @@ Cod eroare: %1
 5 &gt; A intervenit o eroare necunoscută.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3970"/>
-        <location filename="wndmain.cpp" line="3979"/>
+        <location filename="wndmain.cpp" line="3974"/>
+        <location filename="wndmain.cpp" line="3983"/>
         <source>Send custom e-mail</source>
         <translation>Trimite e-mail personalizat</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3993"/>
-        <location filename="wndmain.cpp" line="4022"/>
+        <location filename="wndmain.cpp" line="3997"/>
+        <location filename="wndmain.cpp" line="4026"/>
         <source>Disable HW Debug</source>
         <translation>Dezactivează Depanare HW</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3998"/>
-        <location filename="wndmain.cpp" line="4018"/>
+        <location filename="wndmain.cpp" line="4002"/>
+        <location filename="wndmain.cpp" line="4022"/>
         <source>Enable HW Debug</source>
         <translation>Activează Depanare HW</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4002"/>
-        <location filename="wndmain.cpp" line="4013"/>
+        <location filename="wndmain.cpp" line="4006"/>
+        <location filename="wndmain.cpp" line="4017"/>
         <source>Reset communication</source>
         <translation>Resetează comunicarea</translation>
     </message>
@@ -8073,17 +8116,14 @@ Te rog, contactează furnizorul tău de franciză
 și validează licența aplicației tale</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4237"/>
         <source>The http synchronization is enabled but the WebSync application is not running.
 
 Do you want to start this application now?</source>
-        <translation>Sincronizarea HTTP este activată, însă aplicația WebSync nu rulează.
+        <translation type="obsolete">Sincronizarea HTTP este activată, însă aplicația WebSync nu rulează.
 
 Vrei să pornești această aplicație acum?</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4247"/>
-        <location filename="wndmain.cpp" line="4428"/>
         <source>Error occured when starting process:WebSync.exe
 
 Error code: %1
@@ -8093,7 +8133,7 @@ Error code: %1
 4 &gt; An error occurred when attempting to write to the process.
 3 &gt; An error occurred when attempting to read from the process.
 5 &gt; An unknown error occurred.</source>
-        <translation>Eroare la inițializarea procesului:WebSync.exe
+        <translation type="obsolete">Eroare la inițializarea procesului:WebSync.exe
 
 Cod eroare: %1
 0 &gt; Procesul nu a pornit.
@@ -8104,7 +8144,7 @@ Cod eroare: %1
 5 &gt; A intervenit o eroare necunoscută.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4267"/>
+        <location filename="wndmain.cpp" line="4271"/>
         <source>The path of the application and the path of the archive directory is located on the same base directory.
 For safety point of view it is recommended to separate archive directory from the application environment.
 Please select a different directory path for &apos;archive&apos; and manually move the content of the archive directory to the newly selected directory!
@@ -8119,17 +8159,17 @@ Examplu pentru traseul aplicației: c:/Kiwisun/Belenus
 Examplu pentru traseul arhivei: c:/Arhivă/BelenusBD</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4339"/>
+        <location filename="wndmain.cpp" line="4343"/>
         <source>Windows</source>
         <translation>Windows</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4347"/>
+        <location filename="wndmain.cpp" line="4351"/>
         <source>Advertisements</source>
         <translation>Publicitate</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4352"/>
+        <location filename="wndmain.cpp" line="4356"/>
         <source>WebSync application</source>
         <translation>Aplicația WebSync</translation>
     </message>
@@ -11507,63 +11547,68 @@ este diferit :</translation>
         <translation>Permite sincronizarea</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2114"/>
-        <source> Licence check settings </source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="dlgpreferences.ui" line="2122"/>
-        <source>Checking licence validity after </source>
+        <location filename="dlgpreferences.ui" line="2113"/>
+        <source>Application location :</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="dlgpreferences.ui" line="2145"/>
-        <source>work hours</source>
+        <source> Licence check settings </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="dlgpreferences.ui" line="2153"/>
+        <source>Checking licence validity after </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="dlgpreferences.ui" line="2176"/>
+        <source>work hours</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="dlgpreferences.ui" line="2207"/>
         <source>Maximum work hours without licence check</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2203"/>
+        <location filename="dlgpreferences.ui" line="2234"/>
         <source>Remaining work hours:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2243"/>
+        <location filename="dlgpreferences.ui" line="2274"/>
         <source> Validate licence key </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2154"/>
+        <location filename="dlgpreferences.ui" line="2185"/>
         <source>Licence will be checked in %1 hours</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2268"/>
+        <location filename="dlgpreferences.ui" line="2299"/>
         <source> Disable licence check </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2274"/>
+        <location filename="dlgpreferences.ui" line="2305"/>
         <source>Licence check enabled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2816"/>
+        <location filename="dlgpreferences.ui" line="2847"/>
         <source>Allow obsolete patientcard units to be deleted automatically. </source>
         <oldsource>Allow obsolete patientcard units to be deleted automatically</oldsource>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2823"/>
+        <location filename="dlgpreferences.ui" line="2854"/>
         <source>Obsolete units older than </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2846"/>
+        <location filename="dlgpreferences.ui" line="2877"/>
         <source>days can be deleted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11573,8 +11618,9 @@ este diferit :</translation>
     </message>
     <message>
         <location filename="dlgpreferences.ui" line="2089"/>
-        <source>Auto start WebSync application</source>
-        <translation>Pornește automat aplicația WebSync</translation>
+        <source>Auto start web synchronization application</source>
+        <oldsource>Auto start WebSync application</oldsource>
+        <translation type="unfinished">Pornește automat aplicația WebSync</translation>
     </message>
     <message>
         <source>Synchronization automatically starts after</source>
@@ -11589,164 +11635,165 @@ este diferit :</translation>
         <translation type="obsolete">Lungimea mesajului HTTP este afișată în secunde :</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2361"/>
+        <location filename="dlgpreferences.ui" line="2392"/>
         <source>Hardware</source>
         <translation>Hardware</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2367"/>
+        <location filename="dlgpreferences.ui" line="2398"/>
         <source> Communication </source>
         <translation> Comunicare </translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2373"/>
+        <location filename="dlgpreferences.ui" line="2404"/>
         <source>Through serial port</source>
         <translation>Prin portul serial</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2385"/>
+        <location filename="dlgpreferences.ui" line="2416"/>
         <source>COM Port:</source>
         <translation>Port COM:</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2392"/>
-        <location filename="dlgpreferences.ui" line="2524"/>
+        <location filename="dlgpreferences.ui" line="2423"/>
+        <location filename="dlgpreferences.ui" line="2555"/>
         <source>COM</source>
         <translation>COM</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2423"/>
+        <location filename="dlgpreferences.ui" line="2454"/>
         <source> Force application to ... </source>
         <translation> Forțează aplicația să ... </translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2431"/>
+        <location filename="dlgpreferences.ui" line="2462"/>
         <source>send current time value to modul</source>
         <translation>trimite valoarea actuală de timp la modul</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2470"/>
+        <location filename="dlgpreferences.ui" line="2501"/>
         <source>seconds from beginning of preparation time.</source>
         <translation>secunde de la începerea timpului de pregătire.</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2492"/>
+        <location filename="dlgpreferences.ui" line="2523"/>
         <source>check modul buttons state</source>
         <translation>verifică starea butoanelor de modul</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2502"/>
+        <location filename="dlgpreferences.ui" line="2533"/>
         <source> RFID device </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2510"/>
+        <location filename="dlgpreferences.ui" line="2541"/>
         <source>RFID device connected and enabled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2517"/>
+        <location filename="dlgpreferences.ui" line="2548"/>
         <source>on COM Port:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2569"/>
+        <location filename="dlgpreferences.ui" line="2600"/>
         <source>Database</source>
         <translation>Baza de date</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2575"/>
+        <location filename="dlgpreferences.ui" line="2606"/>
         <source> Database server </source>
         <translation> Server-ul bazei de date </translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2583"/>
+        <location filename="dlgpreferences.ui" line="2614"/>
         <source>Location of binaries :</source>
         <translation>Locația binarelor :</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2603"/>
-        <location filename="dlgpreferences.ui" line="2639"/>
+        <location filename="dlgpreferences.ui" line="2133"/>
+        <location filename="dlgpreferences.ui" line="2634"/>
+        <location filename="dlgpreferences.ui" line="2670"/>
         <source>...</source>
         <translation>...</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2615"/>
+        <location filename="dlgpreferences.ui" line="2646"/>
         <source> Database backup </source>
         <translation> Copie de siguranță a bazei de date </translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2623"/>
+        <location filename="dlgpreferences.ui" line="2654"/>
         <source>Backup location :</source>
         <translation>Locația copiei de siguranță a bazei de date :</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2648"/>
+        <location filename="dlgpreferences.ui" line="2679"/>
         <source>Force to backup database on exit (activated only once)</source>
         <translation>Forțează copierea de siguranță a bazei de date la ieșire (activat numai o singură dată)</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2655"/>
+        <location filename="dlgpreferences.ui" line="2686"/>
         <source>Enable automatic database backup if confirmed</source>
         <translation>Permite copierea de siguranță automată a bazei de date dacă se confirmă</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2682"/>
+        <location filename="dlgpreferences.ui" line="2713"/>
         <source>after every exit</source>
         <translation>după fiecare ieșire</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2689"/>
+        <location filename="dlgpreferences.ui" line="2720"/>
         <source>after exit if cassa is closed</source>
         <translation>după ieșire, dacă casa este închisă</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2696"/>
+        <location filename="dlgpreferences.ui" line="2727"/>
         <source>after exit on the last day of the week</source>
         <translation>după ieșire, în ultima zi a săptămânii</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2703"/>
+        <location filename="dlgpreferences.ui" line="2734"/>
         <source>after exit on the last day of the month</source>
         <translation>după ieșire, în ultima zi a lunii</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2710"/>
+        <location filename="dlgpreferences.ui" line="2741"/>
         <source>after exit on the selected day(s)</source>
         <translation>după ieșire, în ziua (zilele) selectată (selectate)</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2719"/>
+        <location filename="dlgpreferences.ui" line="2750"/>
         <source>Monday</source>
         <translation>Luni</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2729"/>
+        <location filename="dlgpreferences.ui" line="2760"/>
         <source>Tuesday</source>
         <translation>Marți</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2736"/>
+        <location filename="dlgpreferences.ui" line="2767"/>
         <source>Wednesday</source>
         <translation>Miercuri</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2743"/>
+        <location filename="dlgpreferences.ui" line="2774"/>
         <source>Thursday</source>
         <translation>Joi</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2750"/>
+        <location filename="dlgpreferences.ui" line="2781"/>
         <source>Friday</source>
         <translation>Vineri</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2774"/>
+        <location filename="dlgpreferences.ui" line="2805"/>
         <source>Saturday</source>
         <translation>Sâmbătă</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2781"/>
+        <location filename="dlgpreferences.ui" line="2812"/>
         <source>Sunday</source>
         <translation>Duminică</translation>
     </message>

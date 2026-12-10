@@ -270,6 +270,8 @@ cDlgPreferences::cDlgPreferences( QWidget *p_poParent )
     chkWebSyncAutoStart->setChecked( g_poPrefs->isWebSyncAutoStart() );
     chkWebSyncAutoStart->setEnabled( g_poPrefs->isBlnsHttpEnabled() );
 
+    ledWebSyncFilename->setText( g_poPrefs->getWebAppFullname() );
+
     gbLicenceCheck->setEnabled( g_obUser.isInGroup( cAccessGroup::SYSTEM ) );
     ledLicenceCheckValue->setEnabled( g_obUser.isInGroup( cAccessGroup::SYSTEM ) );
     ledMaxWorkHours->setEnabled( g_obUser.isInGroup( cAccessGroup::SYSTEM ) );
@@ -653,6 +655,7 @@ void cDlgPreferences::accept()
     g_poPrefs->setBlnsHttpEnabled( chkEnableHttp->isChecked() );
     g_poPrefs->setWebSyncAutoStart( chkWebSyncAutoStart->isChecked() );
 //    g_poPrefs->setBlnsHttpMessageWaitTime( sbHttpWaitTime->value() );
+    g_poPrefs->setWebAppFullname( ledWebSyncFilename->text() );
 
     g_poPrefs->setLicenceCheck( ledLicenceCheckValue->text().toInt()*4 );
     g_poPrefs->setWorktime( ledMaxWorkHours->text().toInt()*4 );
@@ -931,7 +934,7 @@ void cDlgPreferences::on_chkEnableHttp_clicked(bool checked)
     if( checked )
     {
         chkWebSyncAutoStart->setEnabled( true );
-        if( !g_obGen.isAppicationRunning( "websync.exe" ) )
+        if( !g_obGen.isAppicationRunning( "WebApp.exe" ) )
         {
             if( QMessageBox::question( this, tr("Question"),
                                        tr("You just enabled the http synchronization but "
@@ -941,10 +944,10 @@ void cDlgPreferences::on_chkEnableHttp_clicked(bool checked)
             {
                 QProcess *qpWebSync = new QProcess(this);
 
-                if( !qpWebSync->startDetached( QString("websync.exe") ) )
+                if( !qpWebSync->startDetached( QString( g_poPrefs->getWebAppFullname() ) ) )
                 {
                     QMessageBox::warning( this, tr("Warning"),
-                                          tr("Error occured when starting process:WebSync.exe\n\nError code: %1\n"
+                                          tr("Error occured when starting process:WebApp.exe\n\nError code: %1\n"
                                              "0 > The process failed to start.\n"
                                              "1 > The process crashed some time after starting successfully.\n"
                                              "2 > The last waitFor...() function timed out.\n"
@@ -1126,4 +1129,22 @@ void cDlgPreferences::on_chkLicenceCheckStatus_toggled(bool /*checked*/)
 {
     lblLicenceCheckEnabled->setVisible( chkLicenceCheckStatus->isChecked() );
     lblLicenceCheckDisabled->setVisible( !chkLicenceCheckStatus->isChecked() );
+}
+
+void cDlgPreferences::on_pbWebSyncDir_clicked()
+{
+    QString qsFilename = QFileDialog::getOpenFileName(
+                             this,
+                             tr("Select executable file"),
+                             "C:/",
+                             tr("Executable files (*.exe)"),
+                             0,
+                             QFileDialog::DontResolveSymlinks );
+
+    if( qsFilename.length() > 0 )
+    {
+        qsFilename.replace( '\\', '/' );
+        ledWebSyncFilename->setText( qsFilename );
+        g_poPrefs->setWebAppFullname( ledWebSyncFilename->text() );
+    }
 }

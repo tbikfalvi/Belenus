@@ -34,20 +34,22 @@ const char *Logger::levelName(Level level)
 
 // Mindkét kimenetre ugyanaz a szűrés érvényes: NONE mindent tilt, DEBUG minden eseményt átenged.
 // A fájlt minden rekord után lemezre ürítjük, írási hiba után bezárjuk.
-void Logger::write(Level level, const char *component, const QString &event)
+void Logger::write(Level level, const char *component, const QString &event, const QString &sessionEvent)
 {
     if (level == Level::None || level > threshold)
         return;
-    const auto line = QStringLiteral("%1 [%2] [%3] %4")
+    const auto prefix = QStringLiteral("%1 [%2] [%3] ")
                           .arg(QDateTime::currentDateTime().toString(Qt::ISODateWithMs),
-                               QString::fromLatin1(levelName(level)), QString::fromLatin1(component), event);
+                               QString::fromLatin1(levelName(level)), QString::fromLatin1(component));
     if (file.isOpen()) {
-        const auto data = (line + QLatin1Char('\n')).toUtf8();
+        const auto data = (prefix + event + QLatin1Char('\n')).toUtf8();
         if (file.write(data) != data.size() || !file.flush()) {
             lastError = file.errorString();
             file.close();
         }
     }
+    // A részletes változat csak a futás memóriájába és a jogosultsággal védett nézetbe kerül.
+    const auto line = prefix + (sessionEvent.isNull() ? event : sessionEvent);
     lines.append(line);
     emit lineAdded(line);
 }

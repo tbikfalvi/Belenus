@@ -12,6 +12,7 @@
 #include <QDateTime>
 #include <QDialog>
 #include <QCoreApplication>
+#include <QTimer>
 
 #include <memory>
 #include <optional>
@@ -41,14 +42,16 @@ public:
     void setTrayAvailable(bool available);
     void bringToFront();
     void quitApplication();
-    void saveWebServerAddress();
+    bool saveWebServerAddress();
     void restoreWindowGeometry(const QByteArray &saved, Logger &logger);
     QByteArray windowGeometryForSave() const;
 
 signals:
     void languageChanged();
+    void settingsSaved();
 
 protected:
+    bool eventFilter(QObject *watched, QEvent *event) override;
     void changeEvent(QEvent *event) override;
     void closeEvent(QCloseEvent *event) override;
     void hideEvent(QHideEvent *event) override;
@@ -83,6 +86,7 @@ private:
     std::unique_ptr<Ui::WebAppWindow> ui;
     LanguageManager &languages;
     UserManager &users;
+    QTimer inactivityTimer;
     ApplicationSettings &settings;
     QString logError;
     QDialog *sessionLog = nullptr;

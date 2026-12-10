@@ -7,6 +7,7 @@
 #include "traycontroller.h"
 
 #include "connectionmonitor.h"
+#include "licencemanager.h"
 #include "mainwindow.h"
 #include "usermanager.h"
 
@@ -15,7 +16,8 @@
 #include <QPainter>
 #include <QPixmap>
 
-TrayController::TrayController(MainWindow &window, ConnectionMonitor &monitor, const UserManager &users)
+TrayController::TrayController(MainWindow &window, ConnectionMonitor &monitor, const UserManager &users,
+                               LicenceManager &licences)
     : openAction(menu.addAction(QString())),
       databaseAction(menu.addAction(QString())),
       serverAction(menu.addAction(QString())),
@@ -53,9 +55,62 @@ TrayController::TrayController(MainWindow &window, ConnectionMonitor &monitor, c
         serverStatus.reset();
         updatePresentation();
     });
+
+    // Az üzleti eseményekből az aktuális nyelven készül értesítés, az ablaktól függetlenül.
+    QObject::connect(&users, &UserManager::signedIn, &icon, [this](const QString &name) {
+        showNotification(tr("Logged-in user: %1").arg(name), QSystemTrayIcon::Information);
+    });
+    QObject::connect(&users, &UserManager::signedOut, &icon, [this](UserManager::LogoutReason reason) {
+        showNotification(reason == UserManager::LogoutReason::Inactivity
+            ? tr("Automatically logged out due to inactivity.") : tr("The user has logged out."),
+            QSystemTrayIcon::Information);
+    });
+    QObject::connect(&monitor, &ConnectionMonitor::databaseAvailabilityChanged, &icon, [this](bool available) {
+        showNotification(available ? tr("Database connection restored.") : tr("Database connection lost."),
+                         available ? QSystemTrayIcon::Information : QSystemTrayIcon::Warning);
+    });
+    QObject::connect(&monitor, &ConnectionMonitor::serverAvailabilityChanged, &icon, [this](bool available) {
+        showNotification(available ? tr("Web server connection restored.") : tr("Web server connection lost."),
+                         available ? QSystemTrayIcon::Information : QSystemTrayIcon::Warning);
+    });
+    QObject::connect(&window, &MainWindow::settingsSaved, &icon, [this] {
+        showNotification(tr("Settings saved successfully."), QSystemTrayIcon::Information);
+    });
+    QObject::connect(&licences, &LicenceManager::notificationRequested, &icon, [this](LicenceManager::Notice notice) {
+        switch (notice) {
+        case LicenceManager::Notice::AutomaticSuccess:
+            showNotification(tr("Automatic licence check successful. The licence is valid."), QSystemTrayIcon::Information);
+            break;
+        case LicenceManager::Notice::AutomaticFailure:
+            showNotification(tr("Automatic licence check failed."), QSystemTrayIcon::Warning);
+            break;
+        case LicenceManager::Notice::ManualSuccess:
+            showNotification(tr("Licence check successful. The licence is valid."), QSystemTrayIcon::Information);
+            break;
+        case LicenceManager::Notice::ManualFailure:
+            showNotification(tr("Licence check failed."), QSystemTrayIcon::Warning);
+            break;
+        case LicenceManager::Notice::ReactivationSuccess:
+            showNotification(tr("Licence key reactivation successful."), QSystemTrayIcon::Information);
+            break;
+        case LicenceManager::Notice::ReactivationFailure:
+            showNotification(tr("Licence key reactivation failed."), QSystemTrayIcon::Warning);
+            break;
+        case LicenceManager::Notice::Invalid:
+            showNotification(tr("The licence is invalid."), QSystemTrayIcon::Critical);
+            break;
+        }
+    });
     updatePresentation();
     if (trayAvailable)
         icon.show();
+}
+
+// A Windows felülbírálhatja az öt másodperces megjelenítési időt.
+void TrayController::showNotification(const QString &message, QSystemTrayIcon::MessageIcon severity)
+{
+    if (icon.isVisible() && QSystemTrayIcon::isSystemTrayAvailable() && QSystemTrayIcon::supportsMessages())
+        icon.showMessage(QStringLiteral("Belenus WebApp"), message, severity, 5000);
 }
 
 bool TrayController::available() const

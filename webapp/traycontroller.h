@@ -13,6 +13,7 @@
 #include <optional>
 
 class ConnectionMonitor;
+class LicenceManager;
 class MainWindow;
 class QAction;
 class UserManager;
@@ -23,11 +24,12 @@ class TrayController {
     Q_DECLARE_TR_FUNCTIONS(TrayController)
 
 public:
-    TrayController(MainWindow &window, ConnectionMonitor &monitor, const UserManager &users);
+    TrayController(MainWindow &window, ConnectionMonitor &monitor, const UserManager &users, LicenceManager &licences);
     bool available() const;
     void stop();
 
 private:
+    void showNotification(const QString &message, QSystemTrayIcon::MessageIcon severity);
     void updatePresentation();
     static QString statusText(std::optional<bool> status);
     static QIcon statusIcon(std::optional<bool> database, std::optional<bool> server);

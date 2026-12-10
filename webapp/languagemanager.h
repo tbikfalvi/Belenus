@@ -17,13 +17,13 @@ class UserManager;
 class LanguageManager {
 public:
     explicit LanguageManager(Logger &logger);
+    static QString selectedLanguage(Logger *logger = nullptr);
     void install();
     // A kézi választás csak a futó példányra érvényes.
     bool changeLanguage(const QString &language, const UserManager &users);
     QString currentLanguage() const;
 
 private:
-    QString selectedLanguage() const;
     bool setLanguage(const QString &language);
 
     Logger &logger;

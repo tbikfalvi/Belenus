@@ -29,6 +29,8 @@ public:
     void refreshDatabase();
 
 signals:
+    void databaseAvailabilityChanged(bool available);
+    void serverAvailabilityChanged(bool available);
     void databaseChecked(DatabaseManager::Status status, const UiMessage &details);
     void serverChecked(bool ok);
     void serverUnavailable(const UiMessage &details);
@@ -36,6 +38,12 @@ signals:
     void webSettingsRead(bool enabled, const QString &address);
 
 private:
+    struct Availability {
+        std::optional<bool> known;
+        bool initialFailure = false;
+        bool update(bool available);
+    };
+    void reportDatabaseAvailability(DatabaseManager::Status status);
     void check();
     DatabaseManager::Status checkDatabase(UiMessage &details);
 
@@ -43,7 +51,8 @@ private:
     WebCommunication &web;
     ApplicationSettings &settings;
     Logger &logger;
-    std::optional<bool> lastServerProbeOk;
+    Availability databaseAvailability;
+    Availability serverAvailability;
     QTimer timer;
     QUrl lastServer;
     bool manualBusy = false;

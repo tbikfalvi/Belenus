@@ -621,32 +621,32 @@ Kérem indítsa el a WampServer alkalmazást, majd indítsa újra a Belenus alka
         <location filename="general.cpp" line="698"/>
         <location filename="general.cpp" line="705"/>
         <location filename="general.cpp" line="712"/>
-        <location filename="wndmain.cpp" line="3627"/>
+        <location filename="wndmain.cpp" line="3631"/>
         <source>Information</source>
         <translation>Információ</translation>
     </message>
     <message>
         <location filename="general.cpp" line="86"/>
-        <location filename="wndmain.cpp" line="3631"/>
+        <location filename="wndmain.cpp" line="3635"/>
         <source>Warning</source>
         <translation>Figyelmeztetés</translation>
     </message>
     <message>
         <location filename="general.cpp" line="90"/>
-        <location filename="wndmain.cpp" line="3635"/>
+        <location filename="wndmain.cpp" line="3639"/>
         <source>Attention</source>
         <translation>Figyelmeztetés</translation>
     </message>
     <message>
         <location filename="general.cpp" line="94"/>
-        <location filename="wndmain.cpp" line="3639"/>
+        <location filename="wndmain.cpp" line="3643"/>
         <source>Error</source>
         <translation>Hiba</translation>
     </message>
     <message>
         <location filename="general.cpp" line="98"/>
         <location filename="general.cpp" line="186"/>
-        <location filename="wndmain.cpp" line="3643"/>
+        <location filename="wndmain.cpp" line="3647"/>
         <source>Question</source>
         <translation>Kérdés</translation>
     </message>
@@ -806,19 +806,19 @@ Kérem indítsa el a WampServer alkalmazást, majd indítsa újra a Belenus alka
         <translation type="obsolete">&lt;br&gt;&lt;b&gt;%1 egység (%2 perc) (%3) érvényes &lt;/b&gt;%4 | %5 - %6</translation>
     </message>
     <message>
-        <location filename="preferences.cpp" line="174"/>
+        <location filename="preferences.cpp" line="176"/>
         <source> NOT STERILE </source>
         <oldsource>NOT STERILE</oldsource>
         <translation>NEM STERIL</translation>
     </message>
     <message>
-        <location filename="preferences.cpp" line="175"/>
+        <location filename="preferences.cpp" line="177"/>
         <source> TUBE REPLACEMENT NEEDED </source>
         <oldsource>TUBE REPLACEMENT NEEDED</oldsource>
         <translation>CSŐCSERE SZÜKSÉGES</translation>
     </message>
     <message>
-        <location filename="preferences.cpp" line="176"/>
+        <location filename="preferences.cpp" line="178"/>
         <source> TUBE CLEAN-UP NEEDED </source>
         <translation> CSŐ TAKARÍTÁS SZÜKSÉGES </translation>
     </message>
@@ -6634,12 +6634,12 @@ El akarja menteni ezt a hármast az adatbázisba?</translation>
         <translation>&amp;Mégsem</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="292"/>
+        <location filename="dlg/dlgpreferences.cpp" line="294"/>
         <source>Licence will be checked in %1 hours</source>
         <translation>A liszensz kulcs %1 órán belül ellenőrzésre kerül</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="296"/>
+        <location filename="dlg/dlgpreferences.cpp" line="298"/>
         <source>Licence will be checked in %1 minutes</source>
         <translation>A liszensz kulcs %1 percen belül ellenőrzésre kerül</translation>
     </message>
@@ -6652,48 +6652,48 @@ El akarja menteni ezt a hármast az adatbázisba?</translation>
         <translation type="obsolete">Hátralévő üzempercek: %1</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="385"/>
+        <location filename="dlg/dlgpreferences.cpp" line="387"/>
         <source>Mon</source>
         <translation>Hé</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="386"/>
+        <location filename="dlg/dlgpreferences.cpp" line="388"/>
         <source>Tue</source>
         <translation>Ke</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="387"/>
+        <location filename="dlg/dlgpreferences.cpp" line="389"/>
         <source>Wed</source>
         <translation>Sze</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="388"/>
+        <location filename="dlg/dlgpreferences.cpp" line="390"/>
         <source>Thu</source>
         <translation>Csü</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="389"/>
+        <location filename="dlg/dlgpreferences.cpp" line="391"/>
         <source>Fri</source>
         <translation>Pé</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="390"/>
+        <location filename="dlg/dlgpreferences.cpp" line="392"/>
         <source>Sat</source>
         <translation>Szo</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="391"/>
+        <location filename="dlg/dlgpreferences.cpp" line="393"/>
         <source>Sun</source>
         <translation>Vas</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="548"/>
-        <location filename="dlg/dlgpreferences.cpp" line="555"/>
-        <location filename="dlg/dlgpreferences.cpp" line="563"/>
-        <location filename="dlg/dlgpreferences.cpp" line="946"/>
-        <location filename="dlg/dlgpreferences.cpp" line="1035"/>
-        <location filename="dlg/dlgpreferences.cpp" line="1081"/>
-        <location filename="dlg/dlgpreferences.cpp" line="1098"/>
+        <location filename="dlg/dlgpreferences.cpp" line="550"/>
+        <location filename="dlg/dlgpreferences.cpp" line="557"/>
+        <location filename="dlg/dlgpreferences.cpp" line="565"/>
+        <location filename="dlg/dlgpreferences.cpp" line="949"/>
+        <location filename="dlg/dlgpreferences.cpp" line="1038"/>
+        <location filename="dlg/dlgpreferences.cpp" line="1084"/>
+        <location filename="dlg/dlgpreferences.cpp" line="1101"/>
         <source>Warning</source>
         <translation>Figyelmeztetés</translation>
     </message>
@@ -6704,29 +6704,29 @@ Please check your server and user settings.</source>
 Kérem ellenőrizze a szerver és felhasználói beállításokat.</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="490"/>
-        <location filename="dlg/dlgpreferences.cpp" line="497"/>
+        <location filename="dlg/dlgpreferences.cpp" line="492"/>
+        <location filename="dlg/dlgpreferences.cpp" line="499"/>
         <source>Attention</source>
         <translation>Figyelmeztetés</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="491"/>
+        <location filename="dlg/dlgpreferences.cpp" line="493"/>
         <source>The specified number of months for deleting log files retrospectively cannot be less than one.</source>
         <translation>A megadott hónapszám a log állományok visszamenőleges törléséhez nem lehet egynél kisebb.</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="498"/>
+        <location filename="dlg/dlgpreferences.cpp" line="500"/>
         <source>Decimal symbol and Digit grouping symbol can not be the same.</source>
         <translation>A Tizedes jel és az Ezres elválasztó nem egyezhet meg.</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="504"/>
-        <location filename="dlg/dlgpreferences.cpp" line="936"/>
+        <location filename="dlg/dlgpreferences.cpp" line="506"/>
+        <location filename="dlg/dlgpreferences.cpp" line="939"/>
         <source>Question</source>
         <translation>Kérdés</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="505"/>
+        <location filename="dlg/dlgpreferences.cpp" line="507"/>
         <source>Are you sure want to increase the length of the barcode of the patientcard?
 
 Please note that the barcodes will be supplemented with additional &apos;0&apos; characters at the beginning of the barcode for every patientcards, where the barcode is shorter than %1 characters.</source>
@@ -6735,12 +6735,12 @@ Please note that the barcodes will be supplemented with additional &apos;0&apos;
 Vegye figyelembe, hogy a vonalkód eleje kiegészül majd &apos;0&apos; karakterekkel minden olyan bérletnél, amelyiknek a vonalkódja rövidebb mint %1 karakter.</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="517"/>
+        <location filename="dlg/dlgpreferences.cpp" line="519"/>
         <source> Cut the beginning | Cut the end | Abort  </source>
         <translation> Levágás az elejéről | Levágás a végéről | Félbeszakít </translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="518"/>
+        <location filename="dlg/dlgpreferences.cpp" line="520"/>
         <source>Are you sure you want to decrease the length of the barcode of the patientcard?
 
 Please note that all of the patientcards will be affectedwhere the length of the barcode is longer than %1 characters</source>
@@ -6749,247 +6749,164 @@ Please note that all of the patientcards will be affectedwhere the length of the
 Vegye figyelembe, hogy a változtatás minden olyan bérletet érint, amelynek a vonalkódja hosszabb, mint %1 karakter</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="522"/>
+        <location filename="dlg/dlgpreferences.cpp" line="524"/>
         <source>If you select &apos;Cut the beginning&apos; the first %1 characters will be removed from the beginning of the barcode
 If you select &apos;Cut the end&apos; the last %1 characters willbe removed at the end of the barcode</source>
         <translation>Ha a &apos;Levágás az elejéről&apos; gombot választja, az első %1 karakter eltűnik a vonalkód elejéről
 Ha a &apos;Levágás a végéről&apos; gombot választja, az utolsó %1 karakter tűnik el a vonalkód végéről</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="549"/>
+        <location filename="dlg/dlgpreferences.cpp" line="551"/>
         <source>&apos;Not sterile&apos; text can not be empty.</source>
         <translation>A &apos;Nem steril&apos; felirat nem lehet üres.</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="556"/>
+        <location filename="dlg/dlgpreferences.cpp" line="558"/>
         <source>&apos;Tube replacement needed&apos; text can not be empty.</source>
         <translation>A &apos;Csőcsere szükséges&apos; felirat nem lehet üres.</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="564"/>
+        <location filename="dlg/dlgpreferences.cpp" line="566"/>
         <source>&apos;Device clean needed&apos; text can not be empty.</source>
         <translation>&apos;Takarítás szükséges&apos; felirat nem lehet üres.</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="679"/>
+        <location filename="dlg/dlgpreferences.cpp" line="682"/>
         <source> Mon</source>
         <translation> Hé</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="680"/>
+        <location filename="dlg/dlgpreferences.cpp" line="683"/>
         <source> Tue</source>
         <translation> Ke</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="681"/>
+        <location filename="dlg/dlgpreferences.cpp" line="684"/>
         <source> Wed</source>
         <translation> Sze</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="682"/>
+        <location filename="dlg/dlgpreferences.cpp" line="685"/>
         <source> Thu</source>
         <translation> Csü</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="683"/>
+        <location filename="dlg/dlgpreferences.cpp" line="686"/>
         <source> Fri</source>
         <translation> Pé</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="684"/>
+        <location filename="dlg/dlgpreferences.cpp" line="687"/>
         <source> Sat</source>
         <translation> Szo</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="685"/>
+        <location filename="dlg/dlgpreferences.cpp" line="688"/>
         <source> Sun</source>
         <translation> Vas</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="754"/>
-        <location filename="dlg/dlgpreferences.cpp" line="761"/>
+        <location filename="dlg/dlgpreferences.cpp" line="757"/>
+        <location filename="dlg/dlgpreferences.cpp" line="764"/>
         <source>(%1 + %2 % VAT)</source>
         <translation>(%1 + %2 % ÁFA)</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="790"/>
-        <location filename="dlg/dlgpreferences.cpp" line="804"/>
+        <location filename="dlg/dlgpreferences.cpp" line="793"/>
+        <location filename="dlg/dlgpreferences.cpp" line="807"/>
         <source>Select Directory</source>
         <translation>Könyvtár kiválasztás</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="817"/>
-        <location filename="dlg/dlgpreferences.cpp" line="821"/>
-        <location filename="dlg/dlgpreferences.cpp" line="826"/>
+        <location filename="dlg/dlgpreferences.cpp" line="820"/>
+        <location filename="dlg/dlgpreferences.cpp" line="824"/>
+        <location filename="dlg/dlgpreferences.cpp" line="829"/>
         <source>Not defined</source>
         <translation>Nincs megadva</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="818"/>
+        <location filename="dlg/dlgpreferences.cpp" line="821"/>
         <source>Younger than 18</source>
         <translation>18-nál fiatalabb</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="819"/>
+        <location filename="dlg/dlgpreferences.cpp" line="822"/>
         <source>Above 60</source>
         <translation>60 fölött</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="822"/>
+        <location filename="dlg/dlgpreferences.cpp" line="825"/>
         <source>Male</source>
         <translation>Férfi</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="823"/>
+        <location filename="dlg/dlgpreferences.cpp" line="826"/>
         <source>Female</source>
         <translation>Nő</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="824"/>
+        <location filename="dlg/dlgpreferences.cpp" line="827"/>
         <source>Prefer not to say</source>
         <translation>Nem akarja megadni</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="828"/>
+        <location filename="dlg/dlgpreferences.cpp" line="831"/>
         <source>Service cards</source>
         <translation>Szervíz kártyák</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="830"/>
+        <location filename="dlg/dlgpreferences.cpp" line="833"/>
         <source>Service card, only for service usage.</source>
         <translation>Szervíz kártya, csak szerviz használatra</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="832"/>
+        <location filename="dlg/dlgpreferences.cpp" line="835"/>
         <source>&lt;No group associated&gt;</source>
         <translation>&lt;Nincs csoporthoz rendelve&gt;</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="834"/>
+        <location filename="dlg/dlgpreferences.cpp" line="837"/>
         <source>Using solarium</source>
         <translation>Géphasználat</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="835"/>
+        <location filename="dlg/dlgpreferences.cpp" line="838"/>
         <source>Selling patientcard</source>
         <translation>Bérlet eladás</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="836"/>
+        <location filename="dlg/dlgpreferences.cpp" line="839"/>
         <source>Filling patientcard</source>
         <translation>Bérlet feltöltés</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="837"/>
+        <location filename="dlg/dlgpreferences.cpp" line="840"/>
         <source>Selling product</source>
         <translation>Termék eladás</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="838"/>
+        <location filename="dlg/dlgpreferences.cpp" line="841"/>
         <source>Replacing lost patientcard</source>
         <translation>Elveszett bérlet csere</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="839"/>
+        <location filename="dlg/dlgpreferences.cpp" line="842"/>
         <source>Assign patientcard</source>
         <translation>Kártya összekapcsolás</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="840"/>
+        <location filename="dlg/dlgpreferences.cpp" line="843"/>
         <source>Selling patientcard online</source>
         <translation>Online bérlet eladás</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="841"/>
+        <location filename="dlg/dlgpreferences.cpp" line="844"/>
         <source>Filling patientcard online</source>
         <translation>Online bérlet feltöltés</translation>
     </message>
     <message>
-        <source>Other</source>
-        <translation type="obsolete">Egyéb</translation>
-    </message>
-    <message>
-        <location filename="dlg/dlgpreferences.cpp" line="842"/>
-        <source>Storage action</source>
-        <translation>Raktár esemény</translation>
-    </message>
-    <message>
-        <location filename="dlg/dlgpreferences.cpp" line="843"/>
-        <source>Casssa expense</source>
-        <translation>Pénztár kiadás</translation>
-    </message>
-    <message>
-        <location filename="dlg/dlgpreferences.cpp" line="845"/>
-        <source>Add product to storage</source>
-        <translation>Termék felvétele raktárba</translation>
-    </message>
-    <message>
-        <location filename="dlg/dlgpreferences.cpp" line="846"/>
-        <source>Product disposal</source>
-        <translation>Termék leselejtezése</translation>
-    </message>
-    <message>
-        <location filename="dlg/dlgpreferences.cpp" line="847"/>
-        <source>Product donate</source>
-        <translation>Termék ajándékozása</translation>
-    </message>
-    <message>
-        <location filename="dlg/dlgpreferences.cpp" line="849"/>
-        <source>Cash</source>
-        <translation>Készpénz</translation>
-    </message>
-    <message>
-        <location filename="dlg/dlgpreferences.cpp" line="850"/>
-        <source>Credit card</source>
-        <translation>Bankkártya</translation>
-    </message>
-    <message>
-        <location filename="dlg/dlgpreferences.cpp" line="852"/>
-        <source>Guest entered into database</source>
-        <translation>Vendég felvétele az adatbázisba</translation>
-    </message>
-    <message>
-        <location filename="dlg/dlgpreferences.cpp" line="853"/>
-        <source>Purchase patientcard</source>
-        <translation>Bérlet vásárlás</translation>
-    </message>
-    <message>
-        <location filename="dlg/dlgpreferences.cpp" line="854"/>
-        <source>Refill patientcard</source>
-        <translation>Bérlet feltöltés</translation>
-    </message>
-    <message>
-        <location filename="dlg/dlgpreferences.cpp" line="855"/>
-        <source>Purchase product</source>
-        <translation>Termék vásárlás</translation>
-    </message>
-    <message>
-        <location filename="dlg/dlgpreferences.cpp" line="856"/>
-        <source>Using device with card</source>
-        <translation>Gép használat kártyával</translation>
-    </message>
-    <message>
-        <location filename="dlg/dlgpreferences.cpp" line="857"/>
-        <source>Using device with cash</source>
-        <translation>Gép használat készpénzzel</translation>
-    </message>
-    <message>
-        <location filename="dlg/dlgpreferences.cpp" line="862"/>
-        <source>(example %1)</source>
-        <translation>(példa: %1)</translation>
-    </message>
-    <message>
-        <location filename="dlg/dlgpreferences.cpp" line="937"/>
-        <source>You just enabled the http synchronization but the WebSync application is not running.
-
-Do you want to start this application now?</source>
-        <translation>Engedélyezte a http kommunikációt, de a WebSync alkalmazás nem működik.
-
-El akarja indítani az alkalmazást most?</translation>
-    </message>
-    <message>
-        <location filename="dlg/dlgpreferences.cpp" line="947"/>
-        <source>Error occured when starting process:WebSync.exe
+        <location filename="dlg/dlgpreferences.cpp" line="950"/>
+        <source>Error occured when starting process:WebApp.exe
 
 Error code: %1
 0 &gt; The process failed to start.
@@ -6998,7 +6915,7 @@ Error code: %1
 4 &gt; An error occurred when attempting to write to the process.
 3 &gt; An error occurred when attempting to read from the process.
 5 &gt; An unknown error occurred.</source>
-        <translation>A WebSync alkalmazás indításakor hiba következett be.
+        <translation>A WebApp alkalmazás indításakor hiba következett be.
 
 Hibakód: %1
 0 &gt; Az alkalmazás nem indult el.
@@ -7009,63 +6926,176 @@ Hibakód: %1
 5 &gt; Ismeretlen hiba következett be.</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="981"/>
+        <location filename="dlg/dlgpreferences.cpp" line="1138"/>
+        <source>Select executable file</source>
+        <translation>Alkalmazás kiválasztása</translation>
+    </message>
+    <message>
+        <location filename="dlg/dlgpreferences.cpp" line="1140"/>
+        <source>Executable files (*.exe)</source>
+        <translation>Alkalmazás állományok (*.exe)</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation type="obsolete">Egyéb</translation>
+    </message>
+    <message>
+        <location filename="dlg/dlgpreferences.cpp" line="845"/>
+        <source>Storage action</source>
+        <translation>Raktár esemény</translation>
+    </message>
+    <message>
+        <location filename="dlg/dlgpreferences.cpp" line="846"/>
+        <source>Casssa expense</source>
+        <translation>Pénztár kiadás</translation>
+    </message>
+    <message>
+        <location filename="dlg/dlgpreferences.cpp" line="848"/>
+        <source>Add product to storage</source>
+        <translation>Termék felvétele raktárba</translation>
+    </message>
+    <message>
+        <location filename="dlg/dlgpreferences.cpp" line="849"/>
+        <source>Product disposal</source>
+        <translation>Termék leselejtezése</translation>
+    </message>
+    <message>
+        <location filename="dlg/dlgpreferences.cpp" line="850"/>
+        <source>Product donate</source>
+        <translation>Termék ajándékozása</translation>
+    </message>
+    <message>
+        <location filename="dlg/dlgpreferences.cpp" line="852"/>
+        <source>Cash</source>
+        <translation>Készpénz</translation>
+    </message>
+    <message>
+        <location filename="dlg/dlgpreferences.cpp" line="853"/>
+        <source>Credit card</source>
+        <translation>Bankkártya</translation>
+    </message>
+    <message>
+        <location filename="dlg/dlgpreferences.cpp" line="855"/>
+        <source>Guest entered into database</source>
+        <translation>Vendég felvétele az adatbázisba</translation>
+    </message>
+    <message>
+        <location filename="dlg/dlgpreferences.cpp" line="856"/>
+        <source>Purchase patientcard</source>
+        <translation>Bérlet vásárlás</translation>
+    </message>
+    <message>
+        <location filename="dlg/dlgpreferences.cpp" line="857"/>
+        <source>Refill patientcard</source>
+        <translation>Bérlet feltöltés</translation>
+    </message>
+    <message>
+        <location filename="dlg/dlgpreferences.cpp" line="858"/>
+        <source>Purchase product</source>
+        <translation>Termék vásárlás</translation>
+    </message>
+    <message>
+        <location filename="dlg/dlgpreferences.cpp" line="859"/>
+        <source>Using device with card</source>
+        <translation>Gép használat kártyával</translation>
+    </message>
+    <message>
+        <location filename="dlg/dlgpreferences.cpp" line="860"/>
+        <source>Using device with cash</source>
+        <translation>Gép használat készpénzzel</translation>
+    </message>
+    <message>
+        <location filename="dlg/dlgpreferences.cpp" line="865"/>
+        <source>(example %1)</source>
+        <translation>(példa: %1)</translation>
+    </message>
+    <message>
+        <location filename="dlg/dlgpreferences.cpp" line="940"/>
+        <source>You just enabled the http synchronization but the WebSync application is not running.
+
+Do you want to start this application now?</source>
+        <translation>Engedélyezte a http kommunikációt, de a WebSync alkalmazás nem működik.
+
+El akarja indítani az alkalmazást most?</translation>
+    </message>
+    <message>
+        <source>Error occured when starting process:WebSync.exe
+
+Error code: %1
+0 &gt; The process failed to start.
+1 &gt; The process crashed some time after starting successfully.
+2 &gt; The last waitFor...() function timed out.
+4 &gt; An error occurred when attempting to write to the process.
+3 &gt; An error occurred when attempting to read from the process.
+5 &gt; An unknown error occurred.</source>
+        <translation type="obsolete">A WebSync alkalmazás indításakor hiba következett be.
+
+Hibakód: %1
+0 &gt; Az alkalmazás nem indult el.
+1 &gt; Az alkalmazás összeomlott indulás után.
+2 &gt; Az utolsó waitFor...() procedúra timeout-ra futott.
+3 &gt; Hiba történt a process írása közben.
+4 &gt; Hiba történt a process olvasása közben.
+5 &gt; Ismeretlen hiba következett be.</translation>
+    </message>
+    <message>
+        <location filename="dlg/dlgpreferences.cpp" line="984"/>
         <source>Error</source>
         <translation>Hiba</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="982"/>
+        <location filename="dlg/dlgpreferences.cpp" line="985"/>
         <source>Values of the Password and Retype Password fields are not the same</source>
         <translation>A Jelszó és a Jelszó megint mezők értéke nem egyezik meg</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="1036"/>
+        <location filename="dlg/dlgpreferences.cpp" line="1039"/>
         <source>The password you entered is not valid
 to modify device admin password.</source>
         <translation>Az Ön által megadott jelszó nem megfelelő
 a Gép adminisztrátori jelszó módosításához.</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="1082"/>
+        <location filename="dlg/dlgpreferences.cpp" line="1085"/>
         <source>You are not allowed to modify application expiration day.</source>
         <translation>Nincs jogosultsága módosítani az alkalmazás érvényességének lejárati dátumát.</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="1099"/>
+        <location filename="dlg/dlgpreferences.cpp" line="1102"/>
         <source>The password you entered is not valid
 to modify application expiration day.</source>
         <translation>Az Ön által megadott jelszó nem megfelelő
 az alkalmazás érvényessége lejárati dátumának módosításához.</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="718"/>
+        <location filename="dlg/dlgpreferences.cpp" line="721"/>
         <source>Information</source>
         <translation>Információ</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="302"/>
+        <location filename="dlg/dlgpreferences.cpp" line="304"/>
         <source>Remaining work hours:</source>
         <translation>Hátralévő üzemidő (óra)</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="307"/>
+        <location filename="dlg/dlgpreferences.cpp" line="309"/>
         <source>Remaining work minutes:</source>
         <translation>Hátralévő üzemidő (perc)</translation>
     </message>
     <message>
-        <location filename="dlg/dlgpreferences.cpp" line="719"/>
+        <location filename="dlg/dlgpreferences.cpp" line="722"/>
         <source>Some of the changes you made will only be applied after the application is restarted.</source>
         <translation>A változtatások életbe léptetéséhez az alkalmazást újra kell indítani.</translation>
     </message>
     <message>
         <location filename="dlg/dlgpreferences.cpp" line="90"/>
-        <location filename="dlg/dlgpreferences.cpp" line="728"/>
+        <location filename="dlg/dlgpreferences.cpp" line="731"/>
         <source>Visible</source>
         <translation>Látható</translation>
     </message>
     <message>
         <location filename="dlg/dlgpreferences.cpp" line="95"/>
-        <location filename="dlg/dlgpreferences.cpp" line="734"/>
+        <location filename="dlg/dlgpreferences.cpp" line="737"/>
         <source>Hidden</source>
         <translation>Kikapcsolva</translation>
     </message>
@@ -9967,14 +9997,14 @@ Folytatni akarja ezt a kasszát?
 Megjegyzés: Ha a NEM gombra kattint, új kassza nyílik az Ön nevére és ehhez a kasszához az egyenlegének megfelelő pénztárkivét lekönyvelésre kerül.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="1598"/>
-        <location filename="wndmain.cpp" line="2289"/>
-        <location filename="wndmain.cpp" line="2519"/>
-        <location filename="wndmain.cpp" line="2727"/>
-        <location filename="wndmain.cpp" line="2820"/>
-        <location filename="wndmain.cpp" line="3037"/>
-        <location filename="wndmain.cpp" line="3329"/>
-        <location filename="wndmain.cpp" line="3366"/>
+        <location filename="wndmain.cpp" line="1602"/>
+        <location filename="wndmain.cpp" line="2293"/>
+        <location filename="wndmain.cpp" line="2523"/>
+        <location filename="wndmain.cpp" line="2731"/>
+        <location filename="wndmain.cpp" line="2824"/>
+        <location filename="wndmain.cpp" line="3041"/>
+        <location filename="wndmain.cpp" line="3333"/>
+        <location filename="wndmain.cpp" line="3370"/>
         <source>Attention</source>
         <translation>Figyelmeztetés</translation>
     </message>
@@ -9992,19 +10022,19 @@ Figyelem: a regisztrációhoz élő internet kapcsolatra van szükség.</transla
     </message>
     <message>
         <location filename="wndmain.cpp" line="908"/>
-        <location filename="wndmain.cpp" line="1607"/>
-        <location filename="wndmain.cpp" line="1746"/>
-        <location filename="wndmain.cpp" line="1863"/>
-        <location filename="wndmain.cpp" line="1897"/>
-        <location filename="wndmain.cpp" line="2101"/>
-        <location filename="wndmain.cpp" line="2115"/>
-        <location filename="wndmain.cpp" line="2660"/>
-        <location filename="wndmain.cpp" line="2673"/>
-        <location filename="wndmain.cpp" line="2743"/>
-        <location filename="wndmain.cpp" line="2765"/>
-        <location filename="wndmain.cpp" line="2788"/>
-        <location filename="wndmain.cpp" line="3382"/>
-        <location filename="wndmain.cpp" line="4236"/>
+        <location filename="wndmain.cpp" line="1611"/>
+        <location filename="wndmain.cpp" line="1750"/>
+        <location filename="wndmain.cpp" line="1867"/>
+        <location filename="wndmain.cpp" line="1901"/>
+        <location filename="wndmain.cpp" line="2105"/>
+        <location filename="wndmain.cpp" line="2119"/>
+        <location filename="wndmain.cpp" line="2664"/>
+        <location filename="wndmain.cpp" line="2677"/>
+        <location filename="wndmain.cpp" line="2747"/>
+        <location filename="wndmain.cpp" line="2769"/>
+        <location filename="wndmain.cpp" line="2792"/>
+        <location filename="wndmain.cpp" line="3386"/>
+        <location filename="wndmain.cpp" line="4240"/>
         <source>Question</source>
         <translation>Kérdés</translation>
     </message>
@@ -10014,17 +10044,17 @@ Figyelem: a regisztrációhoz élő internet kapcsolatra van szükség.</transla
     </message>
     <message>
         <location filename="wndmain.cpp" line="506"/>
-        <location filename="wndmain.cpp" line="1925"/>
-        <location filename="wndmain.cpp" line="3397"/>
-        <location filename="wndmain.cpp" line="3556"/>
-        <location filename="wndmain.cpp" line="3898"/>
-        <location filename="wndmain.cpp" line="3930"/>
-        <location filename="wndmain.cpp" line="4105"/>
-        <location filename="wndmain.cpp" line="4145"/>
-        <location filename="wndmain.cpp" line="4153"/>
-        <location filename="wndmain.cpp" line="4246"/>
-        <location filename="wndmain.cpp" line="4266"/>
-        <location filename="wndmain.cpp" line="4427"/>
+        <location filename="wndmain.cpp" line="1929"/>
+        <location filename="wndmain.cpp" line="3401"/>
+        <location filename="wndmain.cpp" line="3560"/>
+        <location filename="wndmain.cpp" line="3902"/>
+        <location filename="wndmain.cpp" line="3934"/>
+        <location filename="wndmain.cpp" line="4109"/>
+        <location filename="wndmain.cpp" line="4149"/>
+        <location filename="wndmain.cpp" line="4157"/>
+        <location filename="wndmain.cpp" line="4250"/>
+        <location filename="wndmain.cpp" line="4270"/>
+        <location filename="wndmain.cpp" line="4431"/>
         <source>Warning</source>
         <translation>Figyelmeztetés</translation>
     </message>
@@ -10276,28 +10306,28 @@ Kérem ellenőrizze az internet kapcsolatot és próbálja meg újraindítani az
 Kérem ellenőrizze azt is, hogy a liszensz kulcs nincs elgépelve és valódi-e illetve nincs-e más által használva. Ennek ellenőrzésére kérem lépjen kapcsolatba a franchise szolgáltatójával.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="1550"/>
+        <location filename="wndmain.cpp" line="1554"/>
         <source>Reading card data failed or this card is not registered in database.</source>
         <oldsource>This card is not registered in database.</oldsource>
         <translation>Nem sikerült a kártya beolvasása, vagy a kártya nincs regisztrálva az adatbázisban.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="1747"/>
+        <location filename="wndmain.cpp" line="1751"/>
         <source>Are you sure you want to close the current shift?</source>
         <translation>Biztos benne, hogy lezárja az aktuális műszakot?</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="1898"/>
+        <location filename="wndmain.cpp" line="1902"/>
         <source>Do you want to prepare the device from the waiting queue?</source>
         <translation>Elő akarja készíteni a gépet használatra a várakozó listából?</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="1979"/>
+        <location filename="wndmain.cpp" line="1983"/>
         <source>Actual guest is: %1</source>
         <translation>Aktuális vendég: %1</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2102"/>
+        <location filename="wndmain.cpp" line="2106"/>
         <source>The actual guest is different than the owner of the selected patientcard.
 If you continue with this patientcard, the actual guest will be changed.
 
@@ -10308,15 +10338,15 @@ Ha ezt a bérletet akarja használni, az aktuális vendég meg fog változni.
 Biztos benne, hogy ezt a bérletet akarja használni és megváltozatja az aktuális vendéget?</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2141"/>
-        <location filename="wndmain.cpp" line="2233"/>
+        <location filename="wndmain.cpp" line="2145"/>
+        <location filename="wndmain.cpp" line="2237"/>
         <source> &amp;Add as new patient | &amp;Select existing patient | &amp;Continue </source>
         <oldsource> Add as new patient | Select existing patient | Continue </oldsource>
         <translation> &amp;Uj vendég felvétele | &amp;Vendég kikeresése | &amp;Folytatás </translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2142"/>
-        <location filename="wndmain.cpp" line="2234"/>
+        <location filename="wndmain.cpp" line="2146"/>
+        <location filename="wndmain.cpp" line="2238"/>
         <source>Do you want to add adhoc patient to patient database?
 
 PLEASE ASK THE PATIENT if willing to add name and email address!
@@ -10328,8 +10358,8 @@ Ha a vendég adatai már megvannak, kikeresheti név alapján.
 </translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2145"/>
-        <location filename="wndmain.cpp" line="2237"/>
+        <location filename="wndmain.cpp" line="2149"/>
+        <location filename="wndmain.cpp" line="2241"/>
         <source>Click the &apos;Add as new patient&apos; if the guest agreed to add his/her name.
 Click the &apos;Select existing patient&apos; if guest data already in database and you want to find it by name.
 Click the &apos;Continue&apos; if you don&apos;t want to take record adhoc guest visit.</source>
@@ -10338,19 +10368,50 @@ Kattintson a &apos;Vendég kikeresése&apos; gombra, ha a vendég már szerepel 
 Kattintson a &apos;Folytatás&apos; gombra, ha nem akarja menteni az alkalmi vendég adatait.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2338"/>
+        <location filename="wndmain.cpp" line="2342"/>
         <source>Using device later</source>
         <translation>Géphasználat később</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2354"/>
+        <location filename="wndmain.cpp" line="2358"/>
         <source>Enter comment</source>
         <translation>Megjegyzés</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2674"/>
+        <location filename="wndmain.cpp" line="2678"/>
         <source>Do you want to start the device cooling process?</source>
         <translation>El akarja indítani a gép hűtését?</translation>
+    </message>
+    <message>
+        <location filename="wndmain.cpp" line="4241"/>
+        <source>The http synchronization is enabled but the WebApp application is not running.
+
+Do you want to start this application now?</source>
+        <translation>A http kommunikáció engedélyezve van, de a WebApp alkalmazás nem működik.
+
+El akarja indítani az alkalmazást most?</translation>
+    </message>
+    <message>
+        <location filename="wndmain.cpp" line="4251"/>
+        <location filename="wndmain.cpp" line="4432"/>
+        <source>Error occured when starting process:WebApp.exe
+
+Error code: %1
+0 &gt; The process failed to start.
+1 &gt; The process crashed some time after starting successfully.
+2 &gt; The last waitFor...() function timed out.
+4 &gt; An error occurred when attempting to write to the process.
+3 &gt; An error occurred when attempting to read from the process.
+5 &gt; An unknown error occurred.</source>
+        <translation>A WebApp alkalmazás indításakor hiba következett be.
+
+Hibakód: %1
+0 &gt; Az alkalmazás nem indult el.
+1 &gt; Az alkalmazás összeomlott indulás után.
+2 &gt; Az utolsó waitFor...() procedúra timeout-ra futott.
+3 &gt; Hiba történt a process írása közben.
+4 &gt; Hiba történt a process olvasása közben.
+5 &gt; Ismeretlen hiba következett be.</translation>
     </message>
     <message>
         <source>You are not authorized to activate or modify
@@ -10375,22 +10436,22 @@ Az alkalmazás liszensz kulcsa érvénytelen, vagy lejárt.
 Kérem lépjen kapcsolatba a franchise szolgáltatóval!</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2728"/>
-        <location filename="wndmain.cpp" line="3367"/>
+        <location filename="wndmain.cpp" line="2732"/>
+        <location filename="wndmain.cpp" line="3371"/>
         <source>This patientcard has been lost and replaced
 and can not be used or sold again.</source>
         <translation>Ez a bérlet elveszett és lecserélték másik bérletre ezért nem lehet használni vagy eladni újra.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2789"/>
+        <location filename="wndmain.cpp" line="2793"/>
         <source>This patientcard still can be used.
 Do you want to refill anyway?</source>
         <translation>Ez a bérlet még nincs elhasználva.
 Biztos, hogy fel akarja tölteni?</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3970"/>
-        <location filename="wndmain.cpp" line="3979"/>
+        <location filename="wndmain.cpp" line="3974"/>
+        <location filename="wndmain.cpp" line="3983"/>
         <source>Send custom e-mail</source>
         <translation>Egyedi e-mail küldés</translation>
     </message>
@@ -10421,7 +10482,7 @@ Az alkalmazás megfelelő működése nem garantált.
 Ajánlott kilépni az alkalmazásból és kapcsolatba lépni a rendszer adminisztrátorral.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4106"/>
+        <location filename="wndmain.cpp" line="4110"/>
         <source>The version numbers in the database do not match those in the application.
 
 There is a possibility that the application may not function properly.
@@ -10437,26 +10498,26 @@ Megfelelő verziószámok: AP_%1 - DB_%2
 Adatbázisban tárolt verziószámok:  AP_%3 - DB_%4</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4135"/>
-        <location filename="wndmain.cpp" line="4191"/>
+        <location filename="wndmain.cpp" line="4139"/>
+        <location filename="wndmain.cpp" line="4195"/>
         <source>The application runs in DEMO mode.</source>
         <translation>Az alkalmazás DEMÓ módban működik.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4136"/>
-        <location filename="wndmain.cpp" line="4192"/>
+        <location filename="wndmain.cpp" line="4140"/>
+        <location filename="wndmain.cpp" line="4196"/>
         <source>Please note, in DEMO mode you are not able to control the real hardware devices (solarium machines etc.) from the application. Every action related to hardware devices are virtual.</source>
         <translation>Kérem vegye figyelembe, hogy DEMÓ módban nem tudja vezérelni a hardver eszközöket (szolárium gépek stb.) az alkalmazásból. Minden hardver eszközhöz kapcsolódó folyamat virtuális, nem valós.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4146"/>
+        <location filename="wndmain.cpp" line="4150"/>
         <source>The licence key of the application is not registered.
 Please contact your franchise provider to register and activate your licence!</source>
         <translation>Az alkalmazás liszensz kulcsa nincs regisztrálva.
 Kérem lépjen kapcsolatba a franchise szolgáltatóval, hogy regisztrálja és érvényesítse a liszenszét!</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4154"/>
+        <location filename="wndmain.cpp" line="4158"/>
         <source>The licence key of the application is not validated.
 Please make sure your internet connection is active,
 the WebSync application is running and http connection is enabled.
@@ -10471,29 +10532,29 @@ Ha minden pontosan a fent leírtak szerint van beállítva
 kérem lépjen kapcsolatba a franchise szolgáltatóval és aktiváltassa a liszenszét!</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4169"/>
+        <location filename="wndmain.cpp" line="4173"/>
         <source>The application&apos;s licence validity EXPIRED</source>
         <translation>Az alkalmazás liszensz érvényessége LEJÁRT</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4170"/>
+        <location filename="wndmain.cpp" line="4174"/>
         <source>The licence key of the application is invalid or expired. Please contact your franchise provider to activate your licence!</source>
         <translation>Az alkalmazás liszensz kulcsa nem megfelelő, vagy az érvényessége lejárt. Kérem lépjen kapcsolatba a franchise szolgáltatójával és érvényesíttesse a liszenszét!</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4173"/>
+        <location filename="wndmain.cpp" line="4177"/>
         <source>The licence key of the application is invalid or expired.
 Please contact your franchise provider to activate your licence!</source>
         <translation>Az alkalmazás liszensz kulcsa nem megfelelő, vagy az érvényessége lejárt.
 Kérem lépjen kapcsolatba a franchise szolgáltatójával és érvényesíttesse a liszenszét!</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4178"/>
+        <location filename="wndmain.cpp" line="4182"/>
         <source>Error</source>
         <translation>Hiba</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4179"/>
+        <location filename="wndmain.cpp" line="4183"/>
         <source>Licence state can not be read from database.
 Please contact your franchise provider to activate your licence!
 
@@ -10504,17 +10565,14 @@ Kérem lépjen kapcsolatba a frachise szolgáltatójával és aktiváltassa a li
 Az alkalmazás most bezár ...</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4237"/>
         <source>The http synchronization is enabled but the WebSync application is not running.
 
 Do you want to start this application now?</source>
-        <translation>A http kommunikáció engedélyezve van, de a WebSync alkalmazás nem működik.
+        <translation type="obsolete">A http kommunikáció engedélyezve van, de a WebSync alkalmazás nem működik.
 
 El akarja indítani az alkalmazást most?</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4247"/>
-        <location filename="wndmain.cpp" line="4428"/>
         <source>Error occured when starting process:WebSync.exe
 
 Error code: %1
@@ -10524,7 +10582,7 @@ Error code: %1
 4 &gt; An error occurred when attempting to write to the process.
 3 &gt; An error occurred when attempting to read from the process.
 5 &gt; An unknown error occurred.</source>
-        <translation>A WebSync alkalmazás indításakor hiba következett be.
+        <translation type="obsolete">A WebSync alkalmazás indításakor hiba következett be.
 
 Hibakód: %1
 0 &gt; Az alkalmazás nem indult el.
@@ -10535,7 +10593,7 @@ Hibakód: %1
 5 &gt; Ismeretlen hiba következett be.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4267"/>
+        <location filename="wndmain.cpp" line="4271"/>
         <source>The path of the application and the path of the archive directory is located on the same base directory.
 For safety point of view it is recommended to separate archive directory from the application environment.
 Please select a different directory path for &apos;archive&apos; and manually move the content of the archive directory to the newly selected directory!
@@ -10553,12 +10611,12 @@ Példa az alkalmazás elérési útvonalára: c:/Kiwisun/Belenus
 Példa az archív könyvtár elérési útvonalára: c:/Archive/BelenusDB</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4339"/>
+        <location filename="wndmain.cpp" line="4343"/>
         <source>Windows</source>
         <translation>Ablakok</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4347"/>
+        <location filename="wndmain.cpp" line="4351"/>
         <source>Advertisements</source>
         <translation>Hírdetések</translation>
     </message>
@@ -10571,7 +10629,7 @@ Példa az archív könyvtár elérési útvonalára: c:/Archive/BelenusDB</trans
         <translation type="obsolete">Hírdetés ablakok</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4352"/>
+        <location filename="wndmain.cpp" line="4356"/>
         <source>WebSync application</source>
         <translation>WebSync alkalmazás</translation>
     </message>
@@ -10580,7 +10638,7 @@ Példa az archív könyvtár elérési útvonalára: c:/Archive/BelenusDB</trans
         <translation type="obsolete">Kérem adja meg az elvezett bérlet vonalkódját.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3600"/>
+        <location filename="wndmain.cpp" line="3604"/>
         <source>&lt;h2&gt;Belenus Software Application System&lt;/h2&gt;&lt;p&gt;Application version : %1&lt;br&gt;Database version : %2&lt;p&gt;Copyright 2013 Tamas Bikfalvi. All rights reserved.&lt;p&gt;Application Licence : %3&lt;p&gt;The application and all of its related products&lt;br&gt;is the property of KiwiSun Franchise.&lt;br&gt;For more information visit the &lt;a href=&quot;%4&quot;&gt;KiwiSun website&lt;/a&gt;</source>
         <translation>&lt;h2&gt;Belenus Szoftver Rendszer&lt;/h2&gt;&lt;p&gt;Alkalmazás verzió : %1&lt;br&gt;Adatbázis verzió : %2&lt;p&gt;Copyright 2013 Bikfalvi Tamás. Minden jog fenntartva.&lt;p&gt;Alkalmazás liszenszkulcs : %3&lt;p&gt;Az alkalmazás és minden hozzá kapcsolódó eszköz&lt;br&gt;a KiwiSun Franchise kizárólagos tulajdona.&lt;br&gt;További információkért látogasson el a &lt;a href=&quot;%4&quot;&gt;KiwiSun honlapjára&lt;/a&gt;</translation>
     </message>
@@ -10714,8 +10772,8 @@ This process may take long time and slow down the appliation.</oldsource>
 A folyamat hosszabb ideig is eltarthat és lelassíthatja az alkalmazást.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3899"/>
-        <location filename="wndmain.cpp" line="3931"/>
+        <location filename="wndmain.cpp" line="3903"/>
+        <location filename="wndmain.cpp" line="3935"/>
         <source>Error occured when starting process:Advertisement.exe
 
 Error code: %1
@@ -10740,20 +10798,20 @@ Hibakód: %1
         <translation type="obsolete">Kérem vegye figyelembe, hogy újra kell indítani az alkalmazást a változások életbelépéséhez.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3993"/>
-        <location filename="wndmain.cpp" line="4022"/>
+        <location filename="wndmain.cpp" line="3997"/>
+        <location filename="wndmain.cpp" line="4026"/>
         <source>Disable HW Debug</source>
         <translation>HW nyomkövetés kikapcsolása</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3998"/>
-        <location filename="wndmain.cpp" line="4018"/>
+        <location filename="wndmain.cpp" line="4002"/>
+        <location filename="wndmain.cpp" line="4022"/>
         <source>Enable HW Debug</source>
         <translation>HW nyomkövetés bekapcsolása</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="4002"/>
-        <location filename="wndmain.cpp" line="4013"/>
+        <location filename="wndmain.cpp" line="4006"/>
+        <location filename="wndmain.cpp" line="4017"/>
         <source>Reset communication</source>
         <translation>Kommunikáció újraindítása</translation>
     </message>
@@ -10812,19 +10870,19 @@ Do you want to save it and sell it now?</source>
 Ěl akarja menteni és utána eladni a bérletet?</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2865"/>
-        <location filename="wndmain.cpp" line="2925"/>
+        <location filename="wndmain.cpp" line="2869"/>
+        <location filename="wndmain.cpp" line="2929"/>
         <source>Reset device|Add to wait list ...|Cancel</source>
         <translation>Géphasználat törlés|Várakozó sorba ...|Mégsem</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2926"/>
+        <location filename="wndmain.cpp" line="2930"/>
         <source>This device already prepared with a time period.</source>
         <translation>Ez a gép már elő lett készítve készpénzes használatra.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2867"/>
-        <location filename="wndmain.cpp" line="2927"/>
+        <location filename="wndmain.cpp" line="2871"/>
+        <location filename="wndmain.cpp" line="2931"/>
         <source>To start the device with other conditions, please
 reset the device first with pushing the ESC button.</source>
         <translation>Ha más paraméterekkel akarja indítani a gépet,
@@ -10985,14 +11043,14 @@ Kattintson a &apos;Készpénz kivét&apos; gombra ha a kasszát automatikus kés
 Kattintson a &apos;Készpénz kasszában marad&apos; gombra, ha úgy zárja le a kasszát, hogy a készpénzt benne hagyja</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2866"/>
+        <location filename="wndmain.cpp" line="2870"/>
         <source>This device already prepared with a patientcard.</source>
         <translation>Ez a gép már elő lett készítve bérletegységes használatra.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2828"/>
-        <location filename="wndmain.cpp" line="2836"/>
-        <location filename="wndmain.cpp" line="3348"/>
+        <location filename="wndmain.cpp" line="2832"/>
+        <location filename="wndmain.cpp" line="2840"/>
+        <location filename="wndmain.cpp" line="3352"/>
         <source>Request</source>
         <translation>Kérés</translation>
     </message>
@@ -11044,34 +11102,34 @@ PLEASE ASK THE PATIENT if willing to add name and email address !</source>
 KÉRDEZZE MEG A VENDÉGET hogy hajlandó-e megadni a nevét és email címét !</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2828"/>
+        <location filename="wndmain.cpp" line="2832"/>
         <source>Please select the guest from the list</source>
         <translation>Kérem válassza ki a vendéget a listából</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2836"/>
+        <location filename="wndmain.cpp" line="2840"/>
         <source>Please select the patientcard from the list</source>
         <translation>Kérem válassza ki a bérletet a listából</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3348"/>
+        <location filename="wndmain.cpp" line="3352"/>
         <source>Please enter the new patientcard&apos;s barcode.</source>
         <translation>Kérem adja meg az új bérlet vonalkódját.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3397"/>
+        <location filename="wndmain.cpp" line="3401"/>
         <source>This patientcard already in use.
 Please select a non-active patientcard.</source>
         <translation>Ez a bérlet már használatban van.
 Kérem válasszon egy másik, inaktív bérletet.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3437"/>
+        <location filename="wndmain.cpp" line="3441"/>
         <source>Replace patientcard [%1]-&gt;[%2]</source>
         <translation>Elveszett bérlet csere [%1]-&gt;[%2]</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3478"/>
+        <location filename="wndmain.cpp" line="3482"/>
         <source>Lost and replaced with card: %1</source>
         <translation>Elveszett és lecserélték erre: %1</translation>
     </message>
@@ -11096,7 +11154,7 @@ Társkártya: %2</translation>
         <translation type="obsolete">Társkártya kapcsolás [%1]&lt;-[%2]</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3557"/>
+        <location filename="wndmain.cpp" line="3561"/>
         <source>Error occured when starting process:ReportViewer.exe
 
 Error code: %1
@@ -11117,7 +11175,7 @@ Hibakód: %1
 5 &gt; Ismeretlen hiba következett be.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3599"/>
+        <location filename="wndmain.cpp" line="3603"/>
         <source>About</source>
         <translation>Névjegy</translation>
     </message>
@@ -11136,14 +11194,14 @@ Kattintson az Ignore gombra, ha egy korábban elmentett,
 a vendéghez tartozó kezelést akar kiválasztani aktuálisnak.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="1599"/>
+        <location filename="wndmain.cpp" line="1603"/>
         <source>At least one Panel is still working.
 Please stop them before closing the application.</source>
         <translation>Az összes gépnek alap állapotban kell lennie.
 Kérem állítsa le a gépeket, mielőtt kilépne az alkalmazásból.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="1608"/>
+        <location filename="wndmain.cpp" line="1612"/>
         <source>Are you sure you want to close the application?</source>
         <translation>Biztos benne, hogy ki akar lépni az alkalmazásból?</translation>
     </message>
@@ -11154,9 +11212,9 @@ Do you want to synchronize database with server?</source>
 Akarja most szinkronizálni az adatbázist a szerverrel?</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="1720"/>
-        <location filename="wndmain.cpp" line="2040"/>
-        <location filename="wndmain.cpp" line="3283"/>
+        <location filename="wndmain.cpp" line="1724"/>
+        <location filename="wndmain.cpp" line="2044"/>
+        <location filename="wndmain.cpp" line="3287"/>
         <source>Information</source>
         <translation>Információ</translation>
     </message>
@@ -11169,17 +11227,17 @@ Akarja most szinkronizálni az adatbázist a szerverrel?</translation>
         <translation type="obsolete">A Belenus szerver nem elérhető.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="1721"/>
+        <location filename="wndmain.cpp" line="1725"/>
         <source>This area is restricted for system administrators only!</source>
         <translation>A megadott szolgáltatás csak Rendszer adminisztrátorok számára elérhető!</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="1864"/>
+        <location filename="wndmain.cpp" line="1868"/>
         <source>Do you want to select the created patient as actual?</source>
         <translation>Ki akarja választani aktuálisnak a létrehozott vendéget?</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="1926"/>
+        <location filename="wndmain.cpp" line="1930"/>
         <source>The device usage has to be payed.
 Please process the payment first.</source>
         <translation>A géphasználatot ki kell fizetni.
@@ -11190,7 +11248,7 @@ Kérem először fejezze be a pénztár műveletet.</translation>
         <translation type="obsolete">Ki akarja választani a létrehozott kezelést aktuálisnak?</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2041"/>
+        <location filename="wndmain.cpp" line="2045"/>
         <source>Some of the changes you made will only be applied after the application is restarted.</source>
         <translation>A változtatások életbe léptetéséhez az alkalmazást újra kell indítani.</translation>
     </message>
@@ -11215,18 +11273,18 @@ Do you want to sell a patientcard for the actual patient?</source>
 El akar adni egy bérletet a vendégnek?</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2661"/>
+        <location filename="wndmain.cpp" line="2665"/>
         <source>Do you want to jump to the next status of the device?</source>
         <translation>Biztos benne, hogy át akar ugrani a gép következő státuszára?</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2763"/>
+        <location filename="wndmain.cpp" line="2767"/>
         <source>
 Due to there is no time left, the patientcard will be reseted and deactivated.</source>
         <translation>A bérleten nincs felhasználható idő, ezért a bérlet deaktiválásra kerül.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2766"/>
+        <location filename="wndmain.cpp" line="2770"/>
         <source>This patientcard has the following settings:
 
 Available units: %1
@@ -11295,7 +11353,7 @@ Are you sure you want to use this patientcard?</source>
 Biztos, hogy ezt a bérletet akarja használni?</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2116"/>
+        <location filename="wndmain.cpp" line="2120"/>
         <source>There is no patient assigned to this patientcard.
 Do you want to assign this patientcard to the actual patient?</source>
         <translation>Ehhez a bérlethez nincs vendég társítva.
@@ -11330,11 +11388,11 @@ Ha más paraméterekkel akarja indítani a gépet,
 kérem az ESC gomb lenyomásával törölje a géphasználatot.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2290"/>
-        <location filename="wndmain.cpp" line="2520"/>
-        <location filename="wndmain.cpp" line="2821"/>
-        <location filename="wndmain.cpp" line="3038"/>
-        <location filename="wndmain.cpp" line="3330"/>
+        <location filename="wndmain.cpp" line="2294"/>
+        <location filename="wndmain.cpp" line="2524"/>
+        <location filename="wndmain.cpp" line="2825"/>
+        <location filename="wndmain.cpp" line="3042"/>
+        <location filename="wndmain.cpp" line="3334"/>
         <source>Cassa is disabled!
 
 Please relogin to enable cassa.</source>
@@ -11343,24 +11401,24 @@ Please relogin to enable cassa.</source>
 Kérem jelentkezzen ki és vissza a pénztárműveletek engedélyezéséhez.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2326"/>
-        <location filename="wndmain.cpp" line="3066"/>
+        <location filename="wndmain.cpp" line="2330"/>
+        <location filename="wndmain.cpp" line="3070"/>
         <source>Using panel</source>
         <translation>Géphasználat</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3079"/>
+        <location filename="wndmain.cpp" line="3083"/>
         <source>Using device: %1</source>
         <oldsource>Using device: %1 - </oldsource>
         <translation>Géphasználat: %1</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3124"/>
+        <location filename="wndmain.cpp" line="3128"/>
         <source>Selling product: %1</source>
         <translation>Termék eladás: %1</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="3284"/>
+        <location filename="wndmain.cpp" line="3288"/>
         <source>Deleting data attached to DEMO licence key has been finished.</source>
         <translation>A DEMO kulcshoz tartozó adatok törlése befejeződött.</translation>
     </message>
@@ -11455,7 +11513,7 @@ Meg akar adni egy regisztrált liszensz kulcsot és ellenőrizni azt a szerverre
 Fontos: a liszensz kulcs ellenőrzéséhez élő internet kapcsolat szükséges.</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="1855"/>
+        <location filename="wndmain.cpp" line="1859"/>
         <source>New Patient</source>
         <translation>Új vendég</translation>
     </message>
@@ -11482,8 +11540,8 @@ Akarja aktiválni most?</translation>
         <translation type="obsolete">Hozzá akarja rendelni ezt a bérletet az aktuális vendéghez?</translation>
     </message>
     <message>
-        <location filename="wndmain.cpp" line="2744"/>
-        <location filename="wndmain.cpp" line="3383"/>
+        <location filename="wndmain.cpp" line="2748"/>
+        <location filename="wndmain.cpp" line="3387"/>
         <source>This barcode has not found in the database.
 Do you want to register it for a new patientcard?</source>
         <translation>Ez a vonalkód nincs elmentve az adatbázisban.
@@ -15854,51 +15912,57 @@ eltérő hosszúságú :</translation>
     </message>
     <message>
         <location filename="dlgpreferences.ui" line="2089"/>
-        <source>Auto start WebSync application</source>
-        <translation>WebSync alkalmazás automatikus indítása</translation>
+        <source>Auto start web synchronization application</source>
+        <oldsource>Auto start WebSync application</oldsource>
+        <translation>Webes szinkronizáló alkalmazás automatikus indítása</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2114"/>
+        <location filename="dlgpreferences.ui" line="2113"/>
+        <source>Application location :</source>
+        <translation>Alkalmazás elérési útvonal :</translation>
+    </message>
+    <message>
+        <location filename="dlgpreferences.ui" line="2145"/>
         <source> Licence check settings </source>
         <translation> Liszensz ellenőrzés beállítások </translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2122"/>
+        <location filename="dlgpreferences.ui" line="2153"/>
         <source>Checking licence validity after </source>
         <translation>Liszensz kulcs ellenőrzés </translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2145"/>
+        <location filename="dlgpreferences.ui" line="2176"/>
         <source>work hours</source>
         <translation>üzemórák</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2176"/>
+        <location filename="dlgpreferences.ui" line="2207"/>
         <source>Maximum work hours without licence check</source>
         <translation>Maximum üzemórák száma liszensz ellenőrzés nélkül</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2203"/>
+        <location filename="dlgpreferences.ui" line="2234"/>
         <source>Remaining work hours:</source>
         <translation>Hátralévő üzemidő (óra)</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2243"/>
+        <location filename="dlgpreferences.ui" line="2274"/>
         <source> Validate licence key </source>
         <translation> Liszensz kulcs aktiválás </translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2268"/>
+        <location filename="dlgpreferences.ui" line="2299"/>
         <source> Disable licence check </source>
         <translation> Liszensz ellenőrzés kikapcsolása </translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2274"/>
+        <location filename="dlgpreferences.ui" line="2305"/>
         <source>Licence check enabled</source>
         <translation>A liszensz ellenőrzés aktív</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2154"/>
+        <location filename="dlgpreferences.ui" line="2185"/>
         <source>Licence will be checked in %1 hours</source>
         <translation>Liszensz ellenőrzés % óra múlva</translation>
     </message>
@@ -15907,18 +15971,18 @@ eltérő hosszúságú :</translation>
         <translation type="obsolete">Hátralévő üzemórák: %1</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2816"/>
+        <location filename="dlgpreferences.ui" line="2847"/>
         <source>Allow obsolete patientcard units to be deleted automatically. </source>
         <oldsource>Allow obsolete patientcard units to be deleted automatically</oldsource>
         <translation>Lejárt érvényességű bérlet egységek automatikus törlése engedélyezve. </translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2823"/>
+        <location filename="dlgpreferences.ui" line="2854"/>
         <source>Obsolete units older than </source>
         <translation>A </translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2846"/>
+        <location filename="dlgpreferences.ui" line="2877"/>
         <source>days can be deleted.</source>
         <translation>nappal korábban lejárt egységek törölhetőek.</translation>
     </message>
@@ -15985,117 +16049,118 @@ eltérő hosszúságú :</translation>
         <translation type="obsolete">a stúdió független adatokat induláskor.</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2361"/>
+        <location filename="dlgpreferences.ui" line="2392"/>
         <source>Hardware</source>
         <translation>Hardver</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2367"/>
+        <location filename="dlgpreferences.ui" line="2398"/>
         <source> Communication </source>
         <translation> Kommunikáció </translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2373"/>
+        <location filename="dlgpreferences.ui" line="2404"/>
         <source>Through serial port</source>
         <oldsource>Serial port</oldsource>
         <translation>Soros porton keresztül </translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2385"/>
+        <location filename="dlgpreferences.ui" line="2416"/>
         <source>COM Port:</source>
         <translation>COM Port :</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2392"/>
-        <location filename="dlgpreferences.ui" line="2524"/>
+        <location filename="dlgpreferences.ui" line="2423"/>
+        <location filename="dlgpreferences.ui" line="2555"/>
         <source>COM</source>
         <translation>COM</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2423"/>
+        <location filename="dlgpreferences.ui" line="2454"/>
         <source> Force application to ... </source>
         <translation> Az alkalmazás ...</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2431"/>
+        <location filename="dlgpreferences.ui" line="2462"/>
         <source>send current time value to modul</source>
         <translation>küldje el rendszeresen az aktuális időt a moduloknak</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2470"/>
+        <location filename="dlgpreferences.ui" line="2501"/>
         <source>seconds from beginning of preparation time.</source>
         <translation>másodpercig az előkészítés kezdetétől.</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2492"/>
+        <location filename="dlgpreferences.ui" line="2523"/>
         <source>check modul buttons state</source>
         <translation>ellenőrizze rendszeresen a modul gombok állapotát</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2502"/>
+        <location filename="dlgpreferences.ui" line="2533"/>
         <source> RFID device </source>
         <translation> RFID eszköz </translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2510"/>
+        <location filename="dlgpreferences.ui" line="2541"/>
         <source>RFID device connected and enabled</source>
         <translation>RFID olvasó csatlakoztatva és engedélyezve</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2517"/>
+        <location filename="dlgpreferences.ui" line="2548"/>
         <source>on COM Port:</source>
         <translation>a következő COM Port-on</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2569"/>
+        <location filename="dlgpreferences.ui" line="2600"/>
         <source>Database</source>
         <translation>Adatbázis</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2575"/>
+        <location filename="dlgpreferences.ui" line="2606"/>
         <source> Database server </source>
         <translation> Adatbázis szerver </translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2583"/>
+        <location filename="dlgpreferences.ui" line="2614"/>
         <source>Location of binaries :</source>
         <translation>Program könyvtár :</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2603"/>
-        <location filename="dlgpreferences.ui" line="2639"/>
+        <location filename="dlgpreferences.ui" line="2133"/>
+        <location filename="dlgpreferences.ui" line="2634"/>
+        <location filename="dlgpreferences.ui" line="2670"/>
         <source>...</source>
         <translation>...</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2615"/>
+        <location filename="dlgpreferences.ui" line="2646"/>
         <source> Database backup </source>
         <translation> Adatbázis archiválás </translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2623"/>
+        <location filename="dlgpreferences.ui" line="2654"/>
         <source>Backup location :</source>
         <translation>Archivált adatbázisok könyvtára :</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2648"/>
+        <location filename="dlgpreferences.ui" line="2679"/>
         <source>Force to backup database on exit (activated only once)</source>
         <translation>Adatbázis archiválás kényszerítése kilépéskor (csak egyszer aktiválódik)</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2655"/>
+        <location filename="dlgpreferences.ui" line="2686"/>
         <source>Enable automatic database backup if confirmed</source>
         <oldsource>Enable automatic database backup</oldsource>
         <translation>Automatikus adatbázis archiválás jóváhagyás után</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2682"/>
+        <location filename="dlgpreferences.ui" line="2713"/>
         <source>after every exit</source>
         <oldsource>after every exit if confirmed</oldsource>
         <translation>alkalmazás bezárása után mindig</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2689"/>
+        <location filename="dlgpreferences.ui" line="2720"/>
         <source>after exit if cassa is closed</source>
         <translation>alkalmazás bezárása után, ha a pénztár le van zárva</translation>
     </message>
@@ -16104,54 +16169,54 @@ eltérő hosszúságú :</translation>
         <translation type="obsolete">minden pénztár zárás után, ha egyik gép sincs használatban</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2696"/>
+        <location filename="dlgpreferences.ui" line="2727"/>
         <source>after exit on the last day of the week</source>
         <oldsource>after exit on the last day of the week if confirmed</oldsource>
         <translation>alkalmazás bezárása után a hét utolsó napján</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2703"/>
+        <location filename="dlgpreferences.ui" line="2734"/>
         <source>after exit on the last day of the month</source>
         <oldsource>after exit on the last day of the month if confirmed</oldsource>
         <translation>alkalmazás bezárása után a hónap utolsó napján</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2710"/>
+        <location filename="dlgpreferences.ui" line="2741"/>
         <source>after exit on the selected day(s)</source>
         <translation>alkalmazás bezárása után a kiválasztott napokon</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2719"/>
+        <location filename="dlgpreferences.ui" line="2750"/>
         <source>Monday</source>
         <translation>Hétfő</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2729"/>
+        <location filename="dlgpreferences.ui" line="2760"/>
         <source>Tuesday</source>
         <translation>Kedd</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2736"/>
+        <location filename="dlgpreferences.ui" line="2767"/>
         <source>Wednesday</source>
         <translation>Szerda</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2743"/>
+        <location filename="dlgpreferences.ui" line="2774"/>
         <source>Thursday</source>
         <translation>Csütörtök</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2750"/>
+        <location filename="dlgpreferences.ui" line="2781"/>
         <source>Friday</source>
         <translation>Péntek</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2774"/>
+        <location filename="dlgpreferences.ui" line="2805"/>
         <source>Saturday</source>
         <translation>Szombat</translation>
     </message>
     <message>
-        <location filename="dlgpreferences.ui" line="2781"/>
+        <location filename="dlgpreferences.ui" line="2812"/>
         <source>Sunday</source>
         <translation>Vasárnap</translation>
     </message>

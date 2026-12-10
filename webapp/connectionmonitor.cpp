@@ -16,6 +16,36 @@ namespace {
 constexpr int checkIntervalMs = 10000;
 }
 
+// Az első siker a kiindulópont. A kezdeti hibát a második sikertelen próba erősíti meg.
+bool ConnectionMonitor::Availability::update(bool available)
+{
+    if (!known.has_value()) {
+        if (available) {
+            known = true;
+            return false;
+        }
+        if (!initialFailure) {
+            initialFailure = true;
+            return false;
+        }
+    } else if (*known == available) {
+        return false;
+    }
+    known = available;
+    return true;
+}
+
+// A műszaki próba és a felület jelzése mellett csak a megerősített változást küldjük a tálcára.
+void ConnectionMonitor::reportDatabaseAvailability(DatabaseManager::Status status)
+{
+    const bool available = status == DatabaseManager::Status::Connected;
+    if (!databaseAvailability.update(available))
+        return;
+    logger.write(available ? Logger::Level::Info : Logger::Level::Warning, "ConnectionMonitor",
+                 available ? QStringLiteral("Database connection restored.") : QStringLiteral("Database connection lost."));
+    emit databaseAvailabilityChanged(available);
+}
+
 ConnectionMonitor::ConnectionMonitor(DatabaseManager &database, WebCommunication &web,
                                      ApplicationSettings &settings, Logger &logger)
     : database(database), web(web), settings(settings), logger(logger)
@@ -52,6 +82,7 @@ void ConnectionMonitor::refreshDatabase()
     const auto status = checkDatabase(details);
     database.close();
     emit databaseChecked(status, details);
+    reportDatabaseAvailability(status);
 }
 
 // A nyitott kapcsolat mellé tényleges SQL-választ is megkövetel.
@@ -90,7 +121,9 @@ void ConnectionMonitor::check()
     }
     database.close();
     emit databaseChecked(status, databaseDetails);
+    reportDatabaseAvailability(status);
     if (!settings.webConnectionSettings().communicationEnabled) {
+        serverAvailability = {};
         emit serverUnavailable(ApplicationSettings::httpDisabledMessage());
         return;
     }
@@ -110,12 +143,12 @@ void ConnectionMonitor::check()
         if (!timer.isActive())
             return;
         if (settings.webConnectionSettings().communicationEnabled) {
-            // A sikeres és sikertelen szerverpróba közötti átmenetet naplózzuk.
-            if (lastServerProbeOk != result.ok) {
-                lastServerProbeOk = result.ok;
+            // A szándékos kikapcsolás külön állapot. Csak a tényleges próbákból jelzünk kiesést.
+            if (serverAvailability.update(result.ok)) {
                 logger.write(result.ok ? Logger::Level::Info : Logger::Level::Warning, "ConnectionMonitor",
-                             result.ok ? QStringLiteral("Web server probe succeeded.")
-                                       : QStringLiteral("Web server probe failed."));
+                             result.ok ? QStringLiteral("Web server connection restored.")
+                                       : QStringLiteral("Web server connection lost."));
+                emit serverAvailabilityChanged(result.ok);
             }
             emit serverChecked(result.ok);
         }
